@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MBZ Nature Foundation | ADSW Stand 3D</title>
+<style>
+/* VOICE: clean, technical
+   IDEA: the stand model sitting on the 14.14 m plot
+   PICTURE: layered roof and tree surface, full bleed, orbitable
+   COLOUR and TYPE: warm grey surround #b6b2ae, warm white surfaces; no type
+   LAYOUT: canvas only, small loading note */
+html,body{margin:0;height:100%;background:#b6b2ae;overflow:hidden;font:14px/1.4 system-ui,sans-serif;color:#3a3936}
+html,body{background:#8f8b87}
+#c{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);display:block;touch-action:none;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+#camui{position:fixed;display:flex;gap:8px;align-items:center;z-index:2}
+#camui button{font:600 12px/1 system-ui,sans-serif;padding:8px 12px;border:0;border-radius:6px;background:rgba(255,255,255,.92);color:#2e2d2b;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+#camui button:hover{background:#fff}
+#camtip{font:12px/1.3 ui-monospace,Menlo,monospace;background:rgba(30,29,27,.85);color:#fff;padding:7px 10px;border-radius:6px;opacity:0;transition:opacity .25s;pointer-events:none;user-select:all;white-space:nowrap}
+#camtip.on{opacity:1;pointer-events:auto}
+#msg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="msg">Loading model…</div>
+<div id="camui" style="display:none"><span id="camtip"></span><button id="camcopy" type="button"></button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/BufferGeometryUtils.js"></script>
+<script src="ghaf.js"></script>
+<script src="island.js"></script>
+<script src="islands_data.js"></script>
+<script src="openings.js"></script>
+<script src="screens_data.js"></script>
+<script src="screens.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/SVGLoader.js"></script>
+<script src="logo.js"></script>
+<script src="slatpods_data.js"></script>
+<script src="slatpods.js"></script>
+<script src="bench_data.js"></script>
+<script src="bench.js"></script>
+<script src="neon.js"></script>
+<script src="edges.js"></script>
+<script>
+{
+const lin=h=>new THREE.Color(h).convertSRGBToLinear();
+const cv=document.getElementById('c'),msg=document.getElementById('msg');
+const r=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;
+const sc=new THREE.Scene();sc.background=new THREE.Color('#b6b2ae');
+const cam=new THREE.PerspectiveCamera(40,1,0.1,500);
+const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.97;ctl.minDistance=0.5;ctl.maxDistance=80;
+
+sc.add(new THREE.HemisphereLight(0xffffff,0x9a958c,0.6));
+const sun=new THREE.DirectionalLight(0xffffff,0.9);sun.position.set(-6,20,9);sun.castShadow=true;
+sun.shadow.mapSize.set(4096,4096);Object.assign(sun.shadow.camera,{left:-11,right:11,top:11,bottom:-11,near:1,far:60});
+sun.shadow.bias=-0.0005;sun.shadow.normalBias=0.02;sc.add(sun);
+const f1=new THREE.DirectionalLight(0xffffff,0.35);f1.position.set(-12,6,12);sc.add(f1);
+const f2=new THREE.DirectionalLight(0xffffff,0.25);f2.position.set(12,5,-6);sc.add(f2);
+
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({opacity:0.16}));
+ground.rotation.x=-Math.PI/2;ground.position.y=-0.003;ground.receiveShadow=true;sc.add(ground);
+
+const surf=new THREE.MeshStandardMaterial({color:lin('#f4ebd9'),roughness:0.85,side:THREE.DoubleSide});
+const wall=new THREE.MeshStandardMaterial({color:lin('#f4ebd9'),roughness:0.75,side:THREE.DoubleSide});
+// fascia and walls win the depth test where the ceiling layers meet them (no flicker along the joint)
+const fasciaM=new THREE.MeshStandardMaterial({color:lin('#f4ebd9'),roughness:0.85,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-8});
+const wallM2=wall.clone();Object.assign(wallM2,{polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-8});
+const floorM=new THREE.MeshStandardMaterial({color:lin('#f4ebd9'),roughness:0.9,side:THREE.DoubleSide});
+// fluted finish: rounded ribs with a fine shadow groove, one rib per texture repeat in u
+const FL=(()=>{const W=512,H=4,cn=document.createElement('canvas'),cc=document.createElement('canvas');cn.width=cc.width=W;cn.height=cc.height=H;
+ const xn=cn.getContext('2d'),xc=cc.getContext('2d'),dn=xn.createImageData(W,H),dc=xc.createImageData(W,H);
+ const g=0.10; // groove width share
+ const h=u=>{if(u<g/2||u>1-g/2)return -0.15;const t=(u-g/2)/(1-g);return Math.sqrt(Math.max(0,1-(2*t-1)**2))};
+ for(let x=0;x<W;x++){const u=(x+0.5)/W,e=1/W,d=(h(Math.min(1,u+e))-h(Math.max(0,u-e)))/(2*e);
+  const k=0.055,nx=-d*k,len=Math.hypot(nx,1),r=Math.round(((nx/len)*0.5+0.5)*255),b=Math.round((1/len*0.5+0.5)*255);
+  const sh=Math.max(0,h(u)),ao=Math.round(255*(0.80+0.20*Math.pow(sh,0.6)));
+  for(let y=0;y<H;y++){const i=(y*W+x)*4;dn.data.set([r,128,b,255],i);dc.data.set([ao,ao,ao,255],i)}}
+ xn.putImageData(dn,0,0);xc.putImageData(dc,0,0);
+ const tn=new THREE.CanvasTexture(cn),tc=new THREE.CanvasTexture(cc);
+ for(const t of [tn,tc]){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=r.capabilities.getMaxAnisotropy();t.minFilter=THREE.LinearMipmapLinearFilter}
+ tc.encoding=THREE.sRGBEncoding;return{tn,tc}})();
+const fluted=(base,offset)=>{const m=new THREE.MeshStandardMaterial({color:base,roughness:0.82,side:THREE.DoubleSide,normalMap:FL.tn,normalScale:new THREE.Vector2(1.6,1.6),map:FL.tc});
+ if(offset)Object.assign(m,{polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-8});return m};
+const flFascia=fluted(lin('#f4ebd9'),true),flWall=fluted(lin('#f4ebd9'),true),flTrunk=fluted(lin('#f4ebd9'),false);
+const FLUTED=/^(fascia|back_wall_niche|back_wall_band|tree_sheet_1|tree_sheet_2|trunk_panel_1|trunk_panel_2)$/;
+window.patchOpenings(THREE,[flFascia,flWall]);
+const pick=n=>/^floor/.test(n)?floorM:n==='fascia'?flFascia:/back_wall/.test(n)?flWall:/^(tree_sheet|trunk_panel)/.test(n)?flTrunk:surf;
+
+cam.position.set(-14,2.6,14);ctl.target.set(0,1.7,0);ctl.update();
+
+fetch('model_o1.obj.txt').then(x=>{if(!x.ok)throw new Error(x.status);return x.text()}).then(txt=>{
+  const obj=new THREE.OBJLoader().parse(txt);
+  obj.traverse(o=>{if(!o.isMesh)return;
+    let g=o.geometry;g.deleteAttribute('normal');if(!FLUTED.test(o.name)||!g.attributes.uv)g.deleteAttribute('uv');
+    g=THREE.BufferGeometryUtils.mergeVertices(g,1e-4);g.computeVertexNormals();o.geometry=g;
+    o.material=pick(o.name);o.castShadow=!/^floor/.test(o.name);o.receiveShadow=true;});
+  sc.add(obj);try{window.buildIsland(THREE,sc,obj);for(const sp of window.ISLANDS)window.buildIsland(THREE,sc,obj,sp);window.buildPitFloor(THREE,sc,obj)}catch(e){console.log('island error '+e.stack)}try{console.log('edges',window.buildEdgeLights(THREE,sc,obj))}catch(e){console.log('edge err '+e.stack)}try{window.buildNeon(THREE,sc)}catch(e){console.log('neon err '+e.stack)}try{window.buildBenches(THREE,sc)}catch(e){console.log('bench err '+e.stack)}try{window.buildSlatPods(THREE,sc)}catch(e){console.log('slat err '+e.stack)}try{window.buildLogo(THREE,sc).then(b=>console.log('logo',JSON.stringify(b)))}catch(e){console.log('logo err '+e.stack)}try{window.buildScreens(THREE,sc)}catch(e){console.log('screen err '+e.stack)}try{window.buildOpeningReveals(THREE,sc)}catch(e){console.log('reveal err '+e.stack)}msg.remove();
+}).catch(e=>{msg.textContent='Model could not load ('+e.message+')'});
+
+function size(){let w=innerWidth,h=Math.round(w*9/16);if(h>innerHeight){h=innerHeight;w=Math.round(h*16/9)}r.setSize(w,h,false);cv.style.width=w+'px';cv.style.height=h+'px';cam.aspect=16/9;cam.updateProjectionMatrix();
+ const ui=document.getElementById('camui');ui.style.right=(innerWidth-w)/2+12+'px';ui.style.bottom=(innerHeight-h)/2+12+'px'}
+addEventListener('resize',size);size();
+(function loop(){ctl.update();if(cam.position.y<0.15)cam.position.y=0.15;r.render(sc,cam);requestAnimationFrame(loop)})();
+window.__cam=(x,y,z,tx,ty,tz,fv)=>{if(fv){cam.fov=fv;cam.updateProjectionMatrix()}cam.position.set(x,y,z);ctl.target.set(tx,ty,tz);ctl.update()};
+{const f=v=>v.toFixed(2),tip=document.getElementById('camtip');let tt;
+ document.getElementById('camcopy').onclick=()=>{const p=cam.position,t=ctl.target;
+  const s='Camera '+[p.x,p.y,p.z].map(f).join(', ')+' | Target '+[t.x,t.y,t.z].map(f).join(', ')+' | FOV '+Math.round(cam.fov)+' | 16:9';
+  const done=ok=>{tip.textContent=(ok?'Copied: ':'Select and copy: ')+s;tip.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>tip.classList.remove('on'),ok?2600:9000)};
+  const fall=()=>{const ta=document.createElement('textarea');ta.value=s;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();done(ok)};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s).then(()=>done(true),fall);else fall()}}
+}
+</script>
+</body>
+</html>
