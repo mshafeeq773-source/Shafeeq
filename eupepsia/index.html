@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eupepsia Wellness Resort</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="An all-inclusive wellness resort and working farm in Virginia's Blue Ridge Mountains, guided by Ayurveda and modern wellness science.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
+<style>
+/* every size below is the number from the 1920 x 1080 artboards, times --u */
+:root{color-scheme:light;--u:min(100vw/1920,100svh/960)}*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#4a4b4d;font:300 18px/1.65 Poppins,"Avenir Next","Century Gothic",sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid #31b4e7;outline-offset:4px}
+#track{position:relative;height:calc(100svh + 300vh)}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#5d6a66;color:#fff}
+#bar{position:absolute;left:0;right:0;top:0;z-index:4;min-height:calc(46.2*var(--u));display:grid;place-items:center;background:rgba(87,87,87,.996);text-align:center;font-size:max(11px,calc(19.52*var(--u)));line-height:1.3;padding:.3em 16px;text-wrap:balance;transition:opacity .4s}
+#film{position:absolute;inset:0;overflow:hidden}
+#flat{position:absolute;left:0;top:0;width:4024px;height:3018px;max-width:none;transform-origin:0 0;will-change:transform}
+#live{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s}#live.on{opacity:1}#film.blink #flat,#film.blink #live{opacity:0;transition:opacity .25s}
+#tone{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,.32),rgba(0,0,0,0) 66.5%)}
+header{position:absolute;left:calc(110*var(--u));right:calc(110*var(--u));top:calc(102*var(--u));height:calc(137.8*var(--u));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;z-index:3}
+#menu{justify-self:start;position:relative;width:calc(45.1*var(--u));height:calc(39.3*var(--u));padding:0;background:none;border:0;cursor:pointer;display:grid;align-content:space-between;color:#fff}
+#menu::before,#nav button::before{content:"";position:absolute;inset:-12px}
+#menu i{display:block;height:max(1px,calc(1.78*var(--u)));background:currentColor}
+header img{display:block;width:calc(160*var(--u));height:auto}
+.btn{display:inline-grid;place-items:center;height:calc(45.4*var(--u));width:calc(259.4*var(--u));border:max(1px,calc(1.78*var(--u))) solid #fff;border-radius:calc(7.3*var(--u));font-size:calc(23.46*var(--u));font-weight:500;line-height:1;text-transform:uppercase;white-space:nowrap;transition:background .25s,color .25s}
+header .btn{justify-self:end}.btn:hover{background:#fff;color:#0e1a18}
+.solid{background:#fff;color:#0e1a18;font-size:calc(22*var(--u))}.solid:hover{background:#31b4e7;border-color:#31b4e7;color:#fff}
+.copy{position:absolute;left:50%;width:max-content;text-align:center;opacity:0;visibility:hidden;z-index:2;transform:translate(-50%,calc(-50% + 22px));transition:opacity .25s,transform .25s,visibility 0s .25s}
+.copy.on{opacity:1;visibility:visible;transform:translate(-50%,-50%);transition:opacity .65s,transform .8s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.copy h1,.copy h2{margin:0;font-weight:400;font-size:calc(45.27*var(--u));line-height:1.2;letter-spacing:.08em;text-transform:uppercase}
+/* text sits on the calm part of each frame: forest, lawn, sky, lawn */
+#c1{top:80%}#c2{left:46%;top:58.6%}#c3{top:37%}#c4{top:86%}
+#c4 div{display:flex;justify-content:center;gap:calc(48.9*var(--u));margin-top:calc(33.6*var(--u))}#c4 .btn+.btn{width:calc(429.4*var(--u))}
+#c4 p{margin:calc(34.6*var(--u)) 0 0;font-size:max(12px,calc(20.91*var(--u)));line-height:1.2}#c4 p a:hover{text-decoration:underline;text-underline-offset:.25em}
+#nav{position:absolute;inset:0;z-index:5;visibility:hidden;transition:visibility 0s .5s}
+#shut{position:absolute;inset:0;background:rgba(0,0,0,.16);opacity:0;transition:opacity .5s}
+#panel{position:absolute;left:0;top:0;bottom:0;width:calc(658.4*var(--u));background:rgba(255,255,255,.93);color:#575757;transform:translateX(-101%);transition:transform .55s cubic-bezier(.22,.8,.25,1);overflow:auto;overscroll-behavior:contain}
+.open #nav{visibility:visible;transition-delay:0s}.open #shut{opacity:1}.open #panel{transform:none}.open #bar{opacity:0}
+#nav button{position:absolute;left:calc(116.6*var(--u));top:calc(154*var(--u));width:calc(32*var(--u));height:calc(32*var(--u));padding:0;background:none;border:0;color:#575757;cursor:pointer}
+#nav button svg{display:block;width:100%;height:100%;overflow:visible}
+#nav ul{list-style:none;margin:0;padding:0;position:absolute;left:calc(115.6*var(--u));top:calc(244.7*var(--u))}
+#nav li a{display:block;font-size:calc(28.13*var(--u));font-weight:400;line-height:calc(62.47*var(--u));transition:color .2s}#nav li a:hover{color:#31b4e7}
+#kin{position:absolute;left:calc(112*var(--u));top:calc(736*var(--u));display:grid;grid-template-columns:repeat(2,calc(180*var(--u)));gap:calc(40*var(--u)) calc(72*var(--u))}#kin img{display:block;width:100%;height:auto}
+/* ---- below the film. Every size is the number from Section 2.ai, times --v */
+.below{--v:min(100vw/1920,1.4px);--blue:#33b5e8;background:#fff;color:#717171;font-size:max(15px,calc(22*var(--v)));line-height:1.2;font-weight:300}
+.below :is(p,h2,h3,ul,figure){margin:0;padding:0}.below p+p{margin-top:1.2em}.below img{display:block}
+.eye{font-size:max(15px,calc(25*var(--v)));font-weight:400}
+.duo{display:grid;grid-template-columns:calc((1710 - 206 - var(--pw))*var(--v)) calc(var(--pw)*var(--v));width:calc(1920*var(--v));margin:0 auto;padding:calc(var(--pt)*var(--v)) calc(var(--pr)*var(--v)) calc(var(--pb)*var(--v)) calc(206*var(--v))}
+.duo h2{margin-top:calc(26*var(--v));font-size:max(27px,calc(54*var(--v)));font-weight:300;line-height:var(--lh)}.duo h2 b{display:block;font-weight:500;color:var(--blue)}
+.duo .txt{margin-top:calc(var(--tt)*var(--v))}.duo .run{margin-top:max(16px,calc(26*var(--v)));max-width:max(300px,calc(var(--rw)*var(--v)))}.duo img{width:100%;height:100%;object-fit:cover;aspect-ratio:var(--pw)/745}
+.said{text-align:center;padding:calc(var(--pt)*var(--v)) 24px calc(var(--pb)*var(--v))}.said svg{display:block;width:max(76px,calc(114*var(--v)));margin:0 auto;fill:none;stroke:var(--blue);stroke-width:2;overflow:visible}
+.said p{max-width:calc(var(--mw)*var(--v));margin:calc(51*var(--v)) auto 0;font-size:max(16px,calc(25*var(--v)));font-weight:400;line-height:1.242}.said cite{display:block;margin-top:calc(33*var(--v));font-style:normal;font-weight:500;font-size:max(18px,calc(30.52*var(--v)));color:var(--blue)}
+/* three photos, one pinned screen */
+#story{position:relative;background:#0d2b38;color:#fff}.panel{position:relative;height:calc(1080*var(--v));overflow:hidden}.pic{position:absolute;inset:0;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover;object-position:var(--at) 50%}
+.panel h2{position:absolute;z-index:3;top:var(--y);left:calc(206*var(--v));font-size:max(19px,calc(31.14*var(--v)));font-weight:400;line-height:1.2;text-shadow:0 1px 24px rgba(0,0,0,.35)}.panel.r h2{left:auto;right:calc(208.6*var(--v));text-align:right}
+.panel h2 span{display:block;clip-path:inset(-.16em -.5em)}.panel h2 i{display:block;font-style:normal;white-space:nowrap}
+#veil{display:none}
+.pin{height:calc(3*100vh);height:calc(3*100lvh)}.pin #shot{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;isolation:isolate}.pin .panel{position:absolute;inset:0;height:auto;overflow:visible}.pin .pic{z-index:1}.pin .pic img{will-change:transform}.pin .panel:not(:first-child) .pic{opacity:0;visibility:hidden}.pin .panel:not(:first-child) i{transform:translateY(140%)}
+.pin #veil{display:block;position:absolute;inset:0;z-index:2;background:#0f4a63;opacity:0;pointer-events:none}
+/* treatments: photo on one side, turning list on the other */
+.treat{--v:min(100vw/1920,100svh/960,1.4px);display:grid;grid-template-columns:62.734% 1fr;min-height:min(100svh,100vw*1150/1920);overflow:clip;font-size:max(13.5px,calc(22*var(--v)))}.treat.flip{grid-template-columns:37.266% 1fr}.flip .pics{order:2}
+.pics{position:relative;overflow:hidden;background:#d9d5cf}.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at,50%) 50%;opacity:0;transition:opacity .5s ease-out}.pics img.on{opacity:1}
+.side{display:flex;flex-direction:column;background:#f3f3f3;padding:calc(47*var(--v)) calc(90*var(--v)) 0 calc(70.5*var(--v))}.flip .side{padding:calc(47*var(--v)) calc(64*var(--v)) 0 calc(129*var(--v))}
+.side .eye{color:var(--blue)}.side h3{margin-top:calc(12.7*var(--v));font-size:max(22px,calc(45*var(--v)));font-weight:400;line-height:1.2}.side h3+p{margin-top:calc(var(--g1)*var(--v))}.side .run{max-width:calc(517.4*var(--v))}
+.wheel{--row:max(33px,calc(53.05*var(--v)));position:relative;flex:none;width:calc(506*var(--v));height:calc(4*var(--row));margin-top:calc(var(--g2)*var(--v));touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}.wheel.held{cursor:grabbing}
+.wheel::before{content:"";position:absolute;left:0;right:0;top:calc(1.5*var(--row) - 27.65/53.05*var(--row));height:calc(55.3/53.05*var(--row));border:solid #717171;border-width:.5px 0;pointer-events:none}
+.wheel ul{list-style:none;position:absolute;inset:0}.wheel li{position:absolute;left:0;top:0;height:var(--row);display:flex;align-items:center;font-size:max(16px,calc(25*var(--v)))}
+.wheel li button{font:inherit;font-size:1em;line-height:1.2;color:#5f5f5f;background:none;border:0;padding:.35em 0;margin:0;white-space:nowrap;cursor:pointer;transition:color .25s ease-out}.wheel li.on button,.wheel li button:hover{color:var(--blue)}
+.turn{position:absolute;right:calc(12*var(--v) + 7.8px - 22px);width:44px;height:44px;display:grid;place-items:center;padding:0;background:none;border:0;color:#717171;cursor:pointer;transition:color .25s}.turn svg{width:max(13px,calc(15.7*var(--v)));fill:none;stroke:currentColor;overflow:visible;transition:transform .25s ease-out}.turn:hover{color:var(--blue)}
+.up{top:calc(.5*var(--row) - 22px)}.down{top:calc(2.5*var(--row) - 22px)}.up:hover svg{transform:translateY(-2px)}.down:hover svg{transform:translateY(2px)}
+.say{display:grid;margin-top:auto;min-height:calc(287.3*var(--v));padding:0 0 calc(28*var(--v))}.say>div{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .16s,visibility 0s .16s}.say>div.on{opacity:1;visibility:visible;transition:opacity .45s ease-out .16s,visibility 0s .16s}
+.say h4{margin:0 calc(-20*var(--v)) calc(12.5*var(--v)) 0;font-size:max(16px,calc(25*var(--v)));font-weight:500;line-height:1.2;color:var(--blue)}.say p{max-width:calc(519*var(--v))}
+/* tablets and phones: stacked, the list turns sideways */
+@media(max-width:1023px){
+.below{font-size:16px;line-height:1.45}.below p+p{margin-top:1em}
+.duo{display:block;width:auto;padding:64px max(24px,7vw)}.duo .txt{margin:0}.duo h2{margin-top:12px;font-size:clamp(30px,7.4vw,44px);line-height:1.12}.duo .run{margin-top:20px;max-width:620px}.duo img{margin-top:36px;height:auto;aspect-ratio:1/1}
+.said{padding:56px max(24px,7vw) 60px}.said p{margin-top:28px;max-width:640px;font-size:17px;line-height:1.45}.said cite{margin-top:20px}.last{padding-bottom:90px}
+.panel{height:130vw;max-height:900px}.pic img{object-position:var(--am) 50%}.panel h2,.panel.r h2{left:max(24px,7vw);right:auto;text-align:left;top:auto;bottom:40px;font-size:clamp(21px,5.6vw,32px)}.pic::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.62))}.pin .panel{height:auto;max-height:none}.pin .panel h2{bottom:calc(100lvh - 100svh + 56px)}.panel.r h2,.pin .panel.r h2{top:11%;bottom:auto}.panel.r .pic::after{inset:0 0 55%;background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,0))}.duo h2,.side h3{text-wrap:balance}
+
+.treat,.treat.flip{min-height:0;font-size:16px}.side,.flip .side{padding:48px max(24px,7vw) 0}.side h3{margin-top:8px;font-size:clamp(25px,6.4vw,36px)}.side h3+p{margin-top:16px}.side .run{max-width:620px}
+.wheel{--row:54px;width:auto;height:var(--row);margin:26px calc(-1*max(24px,7vw)) 0;touch-action:pan-y;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}.wheel::before{display:none}.wheel li{left:50%;font-size:17px!important}.wheel li button{padding:.7em 0}.turn{display:none}
+.pics{height:min(84vw,620px);touch-action:pan-y}.treat{background:#f3f3f3}.treat .side{display:contents}.treat .side>*{margin-left:max(24px,7vw);margin-right:max(24px,7vw)}.treat .wheel{margin-left:0;margin-right:0}.treat{display:flex!important;flex-direction:column}.side .eye{order:1;margin-top:48px}.side h3{order:2}.side .run{order:3}.wheel{order:4}.pics,.flip .pics{order:5;margin-top:8px;opacity:1}.say{order:6}
+.pics img{opacity:1;visibility:hidden;transition:none;object-position:var(--am,var(--at,50%)) 50%}.say{min-height:0;padding:26px 0 52px;margin-top:0}.say h4{margin:0 0 8px;font-size:18px}.say p{max-width:620px}}
+@media(prefers-reduced-motion:reduce){.pics img,.say>div,.wheel li button,.turn svg{transition:none!important}}
+/* upright tablets */
+@media(min-width:701px) and (max-aspect-ratio:1/1){:root{--u:calc(100vw/1280)}header{left:calc(60*var(--u));right:calc(60*var(--u))}#c1{top:83%}#c2{left:50%;top:61%}#c3{top:36%}#c4{top:27%}.open .copy{visibility:hidden!important}}
+/* phones: same parts, stacked */
+@media(max-width:700px){
+:root{--u:min(100vw/780,1px)}
+#bar{padding:.55em 14px}header{left:22px;right:22px;top:calc(104*var(--u))}header .btn{width:auto;height:30px;padding:0 12px;border-radius:5px;font-size:12px}header img{width:88px}#menu{width:26px;height:20px}
+.copy h1,.copy h2{font-size:clamp(18px,5.7vw,26px);text-wrap:balance}#c1{width:88vw;top:83%}#c2{left:50%;top:61%}#c3{top:38%}#c4{width:calc(100vw - 44px);top:max(34%,256px)}
+#c4 div{flex-direction:column;align-items:center;gap:12px;margin-top:20px}#c4 .btn,#c4 .btn+.btn{width:min(300px,100%);height:46px;border-radius:6px;font-size:14px}#c4 p{margin-top:18px;font-size:14px}
+#panel{width:min(86vw,380px);background:rgba(255,255,255,.96)}.open .copy,.open header{visibility:hidden!important}#nav button{left:24px;top:64px;width:22px;height:22px}#nav ul{left:24px;top:108px}#nav li a{font-size:19px;line-height:43px}#kin{left:22px;top:432px;grid-template-columns:repeat(2,130px);gap:22px 24px}}
+@media(prefers-reduced-motion:reduce){#panel,#shut{transition:none}.copy,.copy.on{transform:translate(-50%,-50%)}}
+</style></head><body>
+<main id="track"><div id="stage">
+<div id="film">
+<img id="flat" src="images/flat.webp" alt="Eupepsia from the air: the wooded Blue Ridge slope, the red roofed resort below it, the valley in evening sun and the stone labyrinth by the stream"><canvas id="live" aria-hidden="true"></canvas>
+<div id="tone"></div>
+<section class="copy on" id="c1"><h1>There are places that change how you feel</h1></section>
+<section class="copy" id="c2"><h2>A wellness resort and<br>working farm in Virginia's<br>Blue Ridge Mountains</h2></section>
+<section class="copy" id="c3"><h2>Guided by Ayurveda and<br>modern wellness science.</h2></section>
+<section class="copy" id="c4"><h2>Start designing your stay</h2><div><a class="btn solid" href="https://bookings.eupepsia.com/" target="_blank" rel="noopener">Design my stay</a><a class="btn solid" href="tel:+12767220584">Speak with a wellness advisor</a></div><p>Or call us at <a href="tel:+12767220584">(276) 722-0584</a>, 9am–9pm ET</p></section>
+</div>
+<div id="bar">Eupepsia Fall Offers : Special offers and wellness gifts with every stay</div>
+<header><button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button><a href="https://eupepsia.com/" target="_blank" rel="noopener"><img src="images/logo.svg" alt="Eupepsia Wellness Resort" width="723" height="623"></a><a class="btn" href="https://bookings.eupepsia.com/" target="_blank" rel="noopener">Design my stay</a></header>
+<div id="nav"><div id="shut"></div><nav id="panel" aria-label="Main"><button aria-label="Close menu"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.78"><path d="M0 0 32 32M32 0 0 32"/></svg></button><ul><li><a href="https://eupepsia.com/" target="_blank" rel="noopener">Stay</a></li><li><a href="https://eupepsia.com/#treatments" target="_blank" rel="noopener">Spa Treatments</a></li><li><a href="https://eupepsia.com/#retreats" target="_blank" rel="noopener">Retreats</a></li><li><a href="https://eupepsia.com/#experience" target="_blank" rel="noopener">Experience</a></li><li><a href="https://eupepsia.com/#farm" target="_blank" rel="noopener">Farm-to-Table</a></li><li><a href="https://eupepsia.com/#resorts" target="_blank" rel="noopener">Resorts</a></li><li><a href="https://eupepsiaboutique.com/" target="_blank" rel="noopener">Boutique</a></li></ul><div id="kin"><img src="images/logo-golf.webp" alt="Eupepsia Wellness Resort Golf Sanctuary" width="900" height="460"><img src="images/logo-farm.webp" alt="Eupepsia Wellness Resort The Farm" width="900" height="460"><img src="images/logo-village.webp" alt="Eupepsia Wellness Resort The Village" width="900" height="460"><img src="images/logo-hive.webp" alt="Eupepsia Wellness Resort The Hive" width="900" height="460"></div></nav></div>
+</div></main>
+<div class="below">
+<section class="duo" style="--pw:762;--pt:121;--pb:122;--pr:210;--tt:31;--lh:1.052;--rw:640"><div class="txt"><p class="eye">Arrive. Exhale. Let go.</p><h2><b>Feel the peace.</b>Nature, ancient wisdom and wellness science, together</h2><p class="run">Nestled in Virginia's beautiful Blue Ridge Mountains, Eupepsia is an award-winning, pioneering wellness destination where nature, ancient wisdom and the latest advances in wellness science come together to restore balance and support lifelong vitality.</p><p class="run">Welcoming up to 18 guests at a time, you settle in quickly. Life moves at a gentler pace, and behind the scenes our team is always there, quietly caring for you while allowing you the space to simply be.</p></div><img src="images/peace.webp" alt="The Eupepsia Wellness Center at sunset" width="1524" height="1490" loading="lazy" decoding="async"></section>
+<section id="story" aria-label="Move, nourish, be cared for"><div id="shot"><article class="panel r" style="--y:47.3%;--at:50%;--am:41%"><div class="pic"><img src="images/story1.webp" alt="A guest walking a forest path in morning light" width="2560" height="1440" loading="lazy" decoding="async"></div><h2 aria-label="Some inspire you to move, explore and reconnect with nature."><span aria-hidden="true"><i>Some inspire you to move,</i></span><span aria-hidden="true"><i>explore and reconnect</i></span><span aria-hidden="true"><i>with nature.</i></span></h2></article><article class="panel" style="--y:37.8%;--at:50%;--am:62%"><div class="pic"><img src="images/story2.webp" alt="Guests sharing a farm-to-table meal on the terrace" width="2560" height="1440" loading="lazy" decoding="async"></div><h2 aria-label="Some remind you how good nourishing food can taste."><span aria-hidden="true"><i>Some remind you how good</i></span><span aria-hidden="true"><i>nourishing food can taste.</i></span></h2></article><article class="panel" style="--y:63.5%;--at:50%;--am:56%"><div class="pic"><img src="images/story3.webp" alt="A guest receiving a warm-oil massage" width="2560" height="1440" loading="lazy" decoding="async"></div><h2 aria-label="And how wonderful it feels to be genuinely cared for."><span aria-hidden="true"><i>And how wonderful it feels</i></span><span aria-hidden="true"><i>to be genuinely cared for.</i></span></h2></article><div id="veil"></div></div></section>
+<section class="said" style="--pt:68;--pb:99;--mw:1240"><svg viewBox="2.98 6.9 114.04 73.3" aria-hidden="true"><path d="M30.65 7.9C45.38 7.9 57.32 19.84 57.32 34.57C57.32 55.47 42.96 67.4 27.31 77.95C25.54 79.15 23.33 77.15 24.35 75.26C26.81 70.73 28.49 66.06 28.91 61.18C14.99 60.28 3.98 48.71 3.98 34.57C3.98 19.84 15.92 7.9 30.65 7.9ZM89.35 7.9C104.08 7.9 116.02 19.84 116.02 34.57C116.02 55.47 101.66 67.4 86.02 77.95C84.24 79.15 82.03 77.15 83.05 75.26C85.51 70.73 87.2 66.06 87.61 61.18C73.69 60.28 62.68 48.71 62.68 34.57C62.68 19.84 74.62 7.9 89.35 7.9Z"/></svg><p>I spent a week at Eupepsia Wellness Resort in June, and while I don't say this lightly, it was life changing. I haven't felt this good in ten years. The Eupepsia team immediately makes you feel like part of the family… The surprising thing is that I have carried it home with me.</p><cite>Darlene W. · TripAdvisor</cite></section>
+<section class="duo" style="--pw:751;--pt:0;--pb:110;--pr:210;--tt:111.5;--lh:1.126;--rw:653"><div class="txt"><p class="eye">The heart of Eupepsia</p><h2><b>Feel the balance.</b>Five thousand years old, and startlingly new</h2><p class="run">Ayurveda, the world's oldest science of healing, has guided this place from the beginning. It is practiced here quietly, the way it was meant to be: daily treatments designed and selected around your needs, time-honored therapies handed down through generations, paired with modern ways of understanding the body, each deepening the impact of the other.</p></div><img src="images/heart.webp" alt="Hands holding a marble bowl of fresh Ayurvedic herbs" width="1502" height="1492" loading="lazy" decoding="async"></section>
+<section class="treat" data-start="1" style="--g1:25;--g2:17"><div class="pics"><img src="images/anc-abhyanga.webp" alt="Abhyanga, a warm-oil massage" loading="lazy" decoding="async" draggable="false"><img class=on src="images/ancient.webp" alt="Shirodhara, warm oil poured across the forehead" loading="lazy" decoding="async" draggable="false"><img src="images/anc-bundle.webp" alt="Warm herbal bundles pressed along the back" style="--at:42%" loading="lazy" decoding="async" draggable="false"><img src="images/anc-nasyam.webp" alt="A gentle treatment along the nose and sinuses" style="--at:62%" loading="lazy" decoding="async" draggable="false"></div><div class="side"><p class="eye">The Ancient</p><h3>Balance your nervous system. Ground your body.</h3><p class="run">Rooted in the timeless healing of Ayurveda, our classic treatments soothe the mind, nourish the body, and restore harmony to the nervous system while easing away toxins and stagnation.</p>
+<div class="wheel" role="group" aria-label="Ancient therapies"><ul><li><button type="button">Abhyanga</button></li><li class=on><button type="button">Shirodhara</button></li><li><button type="button">The herbal bundle</button></li><li><button type="button">Nasyam</button></li></ul><button type="button" class="turn up" aria-label="Previous"><svg viewBox="0 0 15.66 7.83" aria-hidden="true"><path d="M15.66 7.83 7.83 0 0 7.83"/></svg></button><button type="button" class="turn down" aria-label="Next"><svg viewBox="0 0 15.66 7.83" aria-hidden="true"><path d="M0 0 7.83 7.83 15.66 0"/></svg></button></div>
+<div class="say" aria-live="polite"><div><h4>Full Body Abhyanga Massage</h4><p>A warm-oil massage of the whole body, slow and rhythmic, with long strokes that ease circulation, settle the nervous system, quiet the mind and support the body's natural detoxification. The warm oils are chosen for you.</p></div><div class=on><h4>Shirodhara, the mind-calming oil therapy</h4><p>A fine, unbroken stream of warm oil poured gently across the forehead. It calms the nervous system, eases stress and anxiety, and quiets an overactive mind; guests describe it as the deepest stillness they have experienced.</p></div><div><h4>The herbal bundle massage</h4><p>Warm bundles of aromatic botanicals, gently pressed and glided along the body with steam. The warmth eases tired muscles and joints as the herbs release their properties into the skin, leaving you calm, restored and renewed.</p></div><div><h4>Nasyam: sinus decongesting</h4><p>Warm herbal oils placed gently into the nasal passages to clear congestion, ease sinus discomfort and support easy breathing. Guests often notice a clearer head too: a quiet reset for sinuses modern life keeps congested.</p></div></div></div></section>
+<section class="treat flip" data-start="1" style="--g1:19;--g2:31"><div class="pics"><img src="images/mod-redlight.webp" alt="A guest in the red-light therapy bed" loading="lazy" decoding="async" draggable="false"><img class=on src="images/cutting.webp" alt="The HOCATT infrared-ozone sauna pod" style="--am:30%" loading="lazy" decoding="async" draggable="false"><img src="images/mod-oxygen.webp" alt="A guest smiling inside the oxygen pod" style="--at:80%" loading="lazy" decoding="async" draggable="false"><img src="images/mod-magneto.webp" alt="Magneto-therapy applied to the back" style="--at:65%" loading="lazy" decoding="async" draggable="false"></div><div class="side"><p class="eye">The cutting edge</p><h3>Understanding the body. Helping it heal.</h3><p class="run">Innovative therapies designed for a full-body reset: advanced assessments paired with synergistic therapies for deep detoxification, healthy aging, bone health and lasting vitality.</p><p class="run">Select a therapy below — a sample of what's waiting, and every one is chosen with you, one on one.</p>
+<div class="wheel" role="group" aria-label="Cutting-edge therapies"><ul><li><button type="button">Red-light therapy</button></li><li class=on><button type="button">HOCATT</button></li><li><button type="button">The oxygen pod</button></li><li><button type="button">Magneto-therapy</button></li></ul><button type="button" class="turn up" aria-label="Previous"><svg viewBox="0 0 15.66 7.83" aria-hidden="true"><path d="M15.66 7.83 7.83 0 0 7.83"/></svg></button><button type="button" class="turn down" aria-label="Next"><svg viewBox="0 0 15.66 7.83" aria-hidden="true"><path d="M0 0 7.83 7.83 15.66 0"/></svg></button></div>
+<div class="say" aria-live="polite"><div><h4>Restorative red-light therapy</h4><p>Light at wavelengths that support the cells' own energy production, used for recovery in muscles, joints and skin, and for keeping bones strong.</p></div><div class=on><h4>HOCATT: the infrared-ozone sauna</h4><p>Short for Hyperthermic Ozone and Carbonic Acid Transdermal Technology: a personal sauna pod that layers steam, far-infrared warmth, ozone and carbonic acid in a single thirty-minute session. It reaches further than a conventional sauna, supporting deep detox, circulation and cellular renewal while you simply sit back and breathe.</p></div><div><h4>The oxygen pod</h4><p>Oxygen under gentle pressure, for cellular recovery, supporting mental clarity, healthy aging and the body's own quiet repair work.</p></div><div><h4>Magneto-therapy</h4><p>Advanced magnetic-field technology that boosts circulation and overall energy, enabling faster conditioning and recovery.</p></div></div></div></section>
+<section class="treat" data-start="1" style="--g1:18;--g2:61"><div class="pics"><img src="images/sig-deeptissue.webp" alt="A deep tissue massage in the therapy room" loading="lazy" decoding="async" draggable="false"><img class=on src="images/signature.webp" alt="Warm volcanic stones placed along the back" style="--am:35%" loading="lazy" decoding="async" draggable="false"><img src="images/sig-swedish.webp" alt="A Swedish massage with long, easy strokes" style="--at:38%" loading="lazy" decoding="async" draggable="false"><img src="images/sig-aroma.webp" alt="An aromatherapy massage with lavender oil" style="--at:88%" loading="lazy" decoding="async" draggable="false"></div><div class="side"><p class="eye">The signatures</p><h3>Staples guests return for</h3><p class="run">Select a treatment below — timeless favorites, ready to add to any stay.</p>
+<div class="wheel" role="group" aria-label="Signature treatments"><ul><li><button type="button">Deep tissue</button></li><li class=on><button type="button">Hot stone massage</button></li><li><button type="button">Swedish massage</button></li><li><button type="button">Aromatherapy</button></li></ul><button type="button" class="turn up" aria-label="Previous"><svg viewBox="0 0 15.66 7.83" aria-hidden="true"><path d="M15.66 7.83 7.83 0 0 7.83"/></svg></button><button type="button" class="turn down" aria-label="Next"><svg viewBox="0 0 15.66 7.83" aria-hidden="true"><path d="M0 0 7.83 7.83 15.66 0"/></svg></button></div>
+<div class="say" aria-live="polite"><div><h4>Deep tissue massage</h4><p>Slow, firm pressure into the deeper layers of muscle and connective tissue. For bodies that hold on: chronic tension, stubborn knots, stiffness and stress that has settled in.</p></div><div class=on><h4>Hot stone massage</h4><p>Smooth volcanic stones, warmed and glided along the body in long, flowing strokes. The heat loosens tight muscles so the work goes deeper without heavy pressure, easing tension and settling the nervous system.</p></div><div><h4>Swedish massage</h4><p>Medium pressure and long, easy strokes that ease everyday stress and muscle tension. The massage to choose when you simply want to let go.</p></div><div><h4>Aromatherapy massage</h4><p>A light-to-medium full-body massage carried by calming lavender essential oil. Fluid strokes, a quiet room; mind and body settle together.</p></div></div></div></section>
+<section class="said last" style="--pt:126;--pb:170;--mw:880"><svg viewBox="2.98 6.9 114.04 73.3" aria-hidden="true"><path d="M30.65 7.9C45.38 7.9 57.32 19.84 57.32 34.57C57.32 55.47 42.96 67.4 27.31 77.95C25.54 79.15 23.33 77.15 24.35 75.26C26.81 70.73 28.49 66.06 28.91 61.18C14.99 60.28 3.98 48.71 3.98 34.57C3.98 19.84 15.92 7.9 30.65 7.9ZM89.35 7.9C104.08 7.9 116.02 19.84 116.02 34.57C116.02 55.47 101.66 67.4 86.02 77.95C84.24 79.15 82.03 77.15 83.05 75.26C85.51 70.73 87.2 66.06 87.61 61.18C73.69 60.28 62.68 48.71 62.68 34.57C62.68 19.84 74.62 7.9 89.35 7.9Z"/></svg><p>I have never had an experience as unbelievably relaxing as this. I wish I could have stayed longer! From the Abyanga massage… I left there feeling pain free and a light, clear mind.</p><cite>Cheryl F.</cite></section>
+</div>
+<script type="x-shader" id="fs">#version 300 es
+precision highp float;
+in vec2 uv;out vec4 col;
+uniform sampler2D master,masks,skyp,c0,c1,c2,c3;
+uniform vec4 view,box[4],ready;uniform vec2 drift;uniform float t,life,seen;
+const vec2 SZ=vec2(4024.,3018.),SUN=vec2(3347.,564.);
+float h(vec2 p){p=fract(p*vec2(127.1,311.7));p+=dot(p,p+34.23);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float edge(vec2 q){vec2 d=min(q,1.-q);return smoothstep(0.,.012,min(d.x,d.y));}
+vec3 photo(vec2 p){                                     // the master, with its sharper close-ups laid in where they exist
+  vec3 c=texture(master,p/SZ).rgb;vec2 q;
+  if(ready.x>0.){q=(p-box[0].xy)/box[0].zw;c=mix(c,texture(c0,q).rgb,edge(q)*ready.x);}
+  if(ready.y>0.){q=(p-box[1].xy)/box[1].zw;c=mix(c,texture(c1,q).rgb,edge(q)*ready.y);}
+  if(ready.z>0.){q=(p-box[2].xy)/box[2].zw;c=mix(c,texture(c2,q).rgb,edge(q)*ready.z);}
+  if(ready.w>0.){q=(p-box[3].xy)/box[3].zw;c=mix(c,texture(c3,q).rgb,edge(q)*ready.w);}
+  return c;}
+void main(){
+  vec2 p=view.xy+uv*view.zw;float near=clamp((p.y-1330.)/1688.,0.,1.);
+  p+=drift*near*near;                                   // while the camera moves, the foreground slides a touch faster than the hills
+  vec3 m=texture(masks,p/SZ).rgb;
+  // wind: slow gusts crossing the land, leaves answering them
+  float gust=.35+.65*smoothstep(.3,.8,n(p*.0016+vec2(-t*.11,t*.02))),a=m.g*life*mix(.55,1.9,near)*gust,w=6.28*n(p*.011);
+  vec2 q=p+a*vec2(sin(p.x*.021+p.y*.013-t*1.25+w)+.45*sin(p.x*.06-t*2.1+w*1.7),.5*sin(p.y*.027-t*1.05+w*1.3));
+  // water: fine ripples running across the stream
+  float wt=m.b*life;q+=wt*vec2(.8*sin(p.y*.16-t*1.1+3.*n(p*.03)),1.3*sin(p.y*.34+p.x*.05+t*1.5+4.*n(p*.035+t*.1)));
+  vec3 c=photo(q);
+  // clouds: the real ones, drifting. Still around the sun and slower towards the horizon
+  if(m.r>.004){
+    float hold=smoothstep(130.,620.,distance(p,SUN)),up=mix(1.,.45,clamp(p.y/1330.,0.,1.));
+    vec2 s=p-vec2(1.,-.06)*44.*sin(t*.04)*life*hold*up;float cl=smoothstep(.55,.98,texture(masks,s/SZ).r);
+    vec3 k=mix(texture(skyp,vec2(s.x/SZ.x,s.y/1841.)).rgb,photo(s),cl);c=mix(c,k,smoothstep(.02,.98,m.r));}
+  // soft cloud shade passing over the land
+  float sh=smoothstep(.42,.78,n(p*.00105+vec2(-t*.02,t*.004)));c*=1.-.085*sh*(1.-m.r)*life;
+  // evening sun
+  float r=distance(p,SUN)/1000.;vec3 g=vec3(1.,.90,.74)*(.15*exp(-r*r*2.6)+.20*exp(-r*7.5))*(.86+.14*sin(t*.45)*life);c=1.-(1.-c)*(1.-g);
+  c+=(h(gl_FragCoord.xy+fract(t)*61.)-.5)*.008;col=vec4(c,1.);}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],track=$('#track'),stage=$('#stage'),film=$('#film'),flat=$('#flat'),live=$('#live'),copy=all('.copy');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,LAST=3,MW=4024,MH=3018;
+// the four frames, in pixels of the master photo: left, top, width, height. Exactly the boxes drawn on it.
+const FRAMES=[[381,752,1230,692],[0,1317,2040,1146],[1540,644,2391,1345],[1700,1712,2302,1293]];
+// upright phones look at the same four places through a tall window: centre x, centre y, height
+const TALL=[[1000,1010,1080],[1010,1790,1800],[3290,1210,1760],[3330,1848,2340]];
+const CLOSE=[[341,712,1310,772],[0,1277,2080,1226],[1500,604,2471,1425],[1660,1672,2364,1346]];
+const TIME=[2.1,2.5,2.1],HURRY=1.6;                      // seconds for each camera move, and the speed-up when someone scrolls again meanwhile
+let fine=1,slow=0,W=1,H=1,at=0,trip=null,landed=0,still=1,cam=null,cut=0;
+const anchor=k=>track.offsetTop+(track.offsetHeight-stage.offsetHeight)*k/LAST,floor=()=>anchor(LAST);
+
+// camera: centre x, centre y, zoom (log of the width seen)
+function spot(k){const a=W/H;let x,y,w;
+  if(a<1){const[cx,cy,h]=TALL[k];w=Math.min(h*a,MW);x=cx;y=cy}else{const[l,t,bw,bh]=FRAMES[k];w=Math.min(bw,bh*a);x=l+bw/2;y=t+bh/2}
+  const h=w/a;return[Math.min(MW-w/2,Math.max(w/2,x)),Math.min(MH-h/2,Math.max(h/2,y)),Math.log(w)]}
+const size=()=>{W=film.clientWidth;H=film.clientHeight;const d=Math.min(devicePixelRatio||1,2),c=Math.min(1,Math.sqrt(4.2e6/(W*H*d*d)))*fine;live.width=Math.round(W*d*c);live.height=Math.round(H*d*c);if(!trip)cam=spot(at)};
+function words(k){copy.forEach((c,i)=>c.classList.toggle('on',i==k))}
+const sync=()=>{const y=anchor(at);if(scrollY<floor()+1&&Math.abs(scrollY-y)>1)scrollTo({top:y,behavior:'instant'})};
+function jump(to){trip=null;at=to;landed=performance.now();words(-1);film.classList.add('blink');clearTimeout(cut);cut=setTimeout(()=>{cam=spot(at);words(at);film.classList.remove('blink')},260);sync()}
+// one smooth curve per move: leaves from wherever the camera is, at whatever speed it has, and comes to rest exactly on the frame
+function go(to){
+  if(to==at&&!trip)return;if(calm||Math.abs(to-at)>1)return jump(to);
+  const now=trip?motion(trip,trip.u):{p:cam,v:[0,0,0]},T=trip?1.9:TIME[Math.min(at,to)],end=spot(to);
+  const c=now.p.map((p,i)=>{const d=end[i]-p,v=now.v[i]*T;return[p,v,10*d-6*v,-15*d+8*v,6*d-3*v]});
+  trip={c,T,u:0,from:at,to,rate:1,dx:end[0]-now.p[0],dy:end[1]-now.p[1],turned:!!trip};at=to;words(-1);sync()}
+function motion({c,T},u){return{p:c.map(([a,b,e,f,g])=>a+u*(b+u*u*(e+u*(f+u*g)))),v:c.map(([a,b,e,f,g])=>(b+u*u*(3*e+u*(4*f+u*5*g)))/T)}}
+function step(d){
+  if(trip){if(d==Math.sign(trip.to-trip.from))trip.rate=HURRY;else{const b=trip.from;go(b)}return}
+  if(performance.now()-landed<180)return;const to=at+d;if(to>=0&&to<=LAST)go(to)}
+
+// ---- drawing
+let gl=null,U={},ready=[0,0,0,0],onGl=false,clock=0,last=0,shown=true;
+function draw(){
+  let w=Math.exp(cam[2]),k=1-.011*still*(.5-.5*Math.cos(clock*.36)),h;w*=k;h=w*H/W;                       // at rest the camera breathes in very slightly
+  const x=Math.min(MW-w,Math.max(0,cam[0]-w/2)),y=Math.min(MH-h,Math.max(0,cam[1]-h/2));
+  if(onGl){let px=0,py=0;if(trip&&!trip.turned){const b=Math.sin(Math.PI*trip.u)**2;px=Math.max(-1,Math.min(1,trip.dx/1700))*30*b;py=Math.max(-1,Math.min(1,trip.dy/1000))*14*b}
+    gl.viewport(0,0,live.width,live.height);gl.uniform4f(U.view,x,y,w,h);gl.uniform2f(U.drift,px,py);gl.uniform1f(U.t,clock);gl.uniform1f(U.life,calm?0:1);gl.uniform4fv(U.ready,ready);gl.drawArrays(gl.TRIANGLES,0,3)}
+  if(onGl&&clock>seenAt+1){if(!flat.hidden)flat.hidden=true}else{flat.hidden=false;flat.style.transform=`translate3d(${-x*W/w}px,${-y*W/w}px,0) scale(${W/w})`}}
+let seenAt=1e9;
+function tick(now){requestAnimationFrame(tick);const raw=now-last,dt=Math.min(.05,raw/1000);last=now;
+  if(document.hidden||!shown||raw>400)return;clock+=dt;
+  if(onGl&&clock>seenAt+1.5){slow+=(raw>30?1:-1);if(slow<0)slow=0;if(slow>45&&fine>.5){slow=0;fine*=.8;size()}}      // weak graphics card: draw fewer pixels, keep it smooth
+  if(trip){trip.u=Math.min(1,trip.u+dt*trip.rate/trip.T);cam=motion(trip,trip.u).p;if((1-trip.u)*trip.T/trip.rate<.6)words(trip.to);if(trip.u>=1){trip=null;cam=spot(at);landed=now;sync()}}
+  still+=((trip?0:1)-still)*(1-Math.exp(-dt*(trip?5:.7)));ready.forEach((r,i)=>{if(r&&r<1)ready[i]=Math.min(1,r+dt*2)});draw()}
+
+async function start(){
+  gl=live.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'});if(!gl||gl.getParameter(gl.MAX_TEXTURE_SIZE)<4096)return;
+  const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o},P=gl.createProgram();
+  gl.attachShader(P,sh(gl.VERTEX_SHADER,'#version 300 es\nout vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0,1);}'));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,$('#fs').textContent.trim()));gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(P));gl.useProgram(P);
+  for(const n of['view','drift','t','life','ready'])U[n]=gl.getUniformLocation(P,n);gl.uniform4fv(gl.getUniformLocation(P,'box'),CLOSE.flat());
+  ['master','masks','skyp','c0','c1','c2','c3'].forEach((n,i)=>{gl.uniform1i(gl.getUniformLocation(P,n),i);gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([120,130,120]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)});
+  const aniso=gl.getExtension('EXT_texture_filter_anisotropic'),put=async(i,u,mip)=>{const m=new Image();m.src=u;await m.decode();gl.activeTexture(gl.TEXTURE0+i);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,m);if(mip){gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(aniso)gl.texParameterf(gl.TEXTURE_2D,aniso.TEXTURE_MAX_ANISOTROPY_EXT,4)}};
+  live.addEventListener('webglcontextlost',e=>{e.preventDefault();onGl=false;live.classList.remove('on')});
+  await Promise.all([put(0,'images/master.webp',1),put(1,'images/mask.webp'),put(2,'images/sky.webp')]);onGl=true;draw();seenAt=clock;live.classList.add('on');
+  if(W/H>=1||W>900)for(const k of[at,0,1,2,3])if(!ready[k]){if(trip)await new Promise(r=>{const f=()=>trip?setTimeout(f,120):r();f()});await put(3+k,`images/close${k+1}.webp`,1);ready[k]=.01}}
+// one gesture, one move. The page itself only scrolls once the last frame is reached.
+const inside=()=>scrollY<floor()-1,edge=()=>scrollY<=floor()+1,open=()=>stage.classList.contains('open');
+const leaves=d=>(d>0&&at==LAST&&!trip)||(d<0&&at==0&&!trip);   // past the last frame, or above the first: the page scrolls as normal
+let wheelAt=0,size0=0,dir0=0,used=false,pass=false,sum=0;
+addEventListener('wheel',e=>{
+  if(e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;
+  const d=Math.sign(e.deltaY);if(!d)return;
+  // a new gesture: the wheel was quiet, changed direction, or clearly surged again after fading out
+  const now=e.timeStamp,big=Math.abs(e.deltaY)*(e.deltaMode==1?30:1),fresh=now-wheelAt>150||d!=dir0||(big>size0*2+14&&now-landed>350&&!trip);
+  wheelAt=now;dir0=d;size0=big;
+  if(!edge()){used=true;pass=false;return}                // reading the page below: leave it alone
+  if(open()){if(!e.target.closest('#panel'))e.preventDefault();return}
+  if(fresh){used=false;sum=0;pass=leaves(d)&&now-landed>200}
+  if(pass)return;
+  if(e.cancelable)e.preventDefault();if(used)return;sum+=big;if(sum>=6){used=true;step(d)}
+},{passive:false});
+let ty=0,mode='';
+stage.addEventListener('touchstart',e=>{held=false;ty=e.touches[0].clientY;mode=e.touches.length>1||open()?'free':''},{passive:true});
+stage.addEventListener('touchmove',e=>{
+  if(mode=='free')return;if(!edge()){mode='free';return}const dy=ty-e.touches[0].clientY,d=Math.sign(dy);if(!d)return;
+  if(!mode&&leaves(d)){mode='free';return}
+  if(e.cancelable)e.preventDefault();if(mode!='done'){mode='hold';if(Math.abs(dy)>18){mode='done';step(d)}}
+},{passive:false});
+addEventListener('keydown',e=>{
+  if(open()||e.altKey||e.ctrlKey||e.metaKey||!edge()||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  const d=e.key=='ArrowDown'||e.key=='PageDown'||(e.key==' '&&!e.shiftKey&&!e.target.closest('a,button'))?1:e.key=='ArrowUp'||e.key=='PageUp'||(e.key==' '&&e.shiftKey)?-1:0;
+  if(!d||leaves(d))return;e.preventDefault();if(!e.repeat)step(d)});
+// anything else that moves the page (scrollbar, Home and End, coming back up from below) also ends on a frame
+let idle,below=false,held=false,hold;
+addEventListener('scroll',()=>{
+  const y=scrollY,f=floor();if(y>f+1){below=true;if(at!=LAST||trip)jump(LAST);return}
+  if(below){below=false;used=true;pass=false;held=true}if(held){clearTimeout(hold);hold=setTimeout(()=>held=false,300);return sync()}        // back up from below: stop at the last frame first
+  clearTimeout(idle);if(Math.abs(y-anchor(at))<2)return;if(performance.now()-wheelAt<200&&!pass)return sync();idle=setTimeout(()=>{if(scrollY>floor()+1)return;const k=Math.max(0,Math.min(LAST,Math.round((scrollY-track.offsetTop)/(floor()-track.offsetTop)*LAST)));if(k!=at)go(k);sync()},140)},{passive:true});
+
+{const y=scrollY-track.offsetTop;at=Math.max(0,Math.min(LAST,Math.round(y/(floor()-track.offsetTop)*LAST)||0));below=scrollY>floor()+1}
+words(at);size();draw();new ResizeObserver(()=>{size();if(!trip)sync()}).observe(film);new IntersectionObserver(e=>shown=e[0].isIntersecting).observe(stage);requestAnimationFrame(tick);
+start().catch(e=>{onGl=false;console.warn('Live picture unavailable, showing the still photo.',e)});
+
+const burger=$('#menu'),shut=$('#nav button'),menu=on=>{stage.classList.toggle('open',on);burger.setAttribute('aria-expanded',on);(on?shut:burger).focus({preventScroll:true})};
+burger.onclick=()=>menu(true);shut.onclick=$('#shut').onclick=()=>menu(false);addEventListener('keydown',e=>{if(e.key=='Escape'&&open())menu(false)});
+}
+
+// ---------------------------------------------------------------- everything below the film
+{
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(a,b,v)=>Math.max(a,Math.min(b,v)),mod=(a,n)=>((a%n)+n)%n;
+const wide=matchMedia('(min-width:1024px)'),filmEnd=()=>$('#track').offsetTop+$('#track').offsetHeight-$('#stage').offsetHeight;
+// glide the page to a place, gently
+const glide={on:false,to(y,ms=1000,done){cancelAnimationFrame(this.id);y=Math.round(clamp(0,document.documentElement.scrollHeight-innerHeight,y));const a=scrollY,t0=performance.now();if(calm||Math.abs(a-y)<1){scrollTo(0,y);done&&done();return}
+  this.on=true;const f=t=>{const k=clamp(0,1,(t-t0)/ms);scrollTo({top:a+(y-a)*(1-(1-k)**4),behavior:'instant'});if(k<1)this.id=requestAnimationFrame(f);else{this.on=false;done&&done()}};this.id=requestAnimationFrame(f)},
+  stop(){if(this.on){cancelAnimationFrame(this.id);this.on=false}}};
+
+// 1. the three photos: a slow dissolve tied to the scroll, text lines lifting out and rising in, and a glide to the nearest photo
+const story=$('#story'),shot=$('#shot'),veil=$('#veil'),panels=[...story.querySelectorAll('.panel')],pics=panels.map(p=>p.querySelector('.pic')),imgs=panels.map(p=>p.querySelector('img')),lines=panels.map(p=>[...p.querySelectorAll('i')]),n=panels.length;
+const top0=()=>story.offsetTop,span=()=>story.offsetHeight-shot.offsetHeight;
+let lastY=scrollY,way=1,touching=false;
+if(!calm){
+  story.classList.add('pin');
+  let shown=0,seen=-1,active=0,settled=0,timer=0,live=false,prev=0;
+  const where=()=>(scrollY-top0())/span();
+  const paint=p=>{const v=p*(n-1);let dark=0;const u=k=>k<1||k>=n?(k<1?1:0):clamp(0,1,(v-(k-.75))/.5);
+    for(let k=0;k<n;k++){const a=u(k),b=u(k+1);const o=k?(a<.5?2*a*a:1-2*(1-a)**2):1;pics[k].style.opacity=o;pics[k].style.visibility=o>0&&!(k+1<n&&b>=1)?'visible':'hidden';imgs[k].style.transform=`scale(${(k?1.1-.1*a:1)+.07*b})`;
+      if(k&&a>0&&a<1)dark=.55*(a<.5?1-Math.cos(Math.PI*a):1-Math.sin(Math.PI*(a-.5)))}
+    veil.style.opacity=dark};
+  const IN='cubic-bezier(.4,0,.8,.3)',OUT='cubic-bezier(.22,1,.36,1)';let moves=[];
+  function swap(from,to){const d=to>from?1:-1,list=k=>d>0?lines[k]:[...lines[k]].reverse(),now=lines.map(l=>l.map(e=>getComputedStyle(e).transform));active=to;moves.forEach(m=>m.cancel());moves=[];
+    const run=(e,a,b,ms,delay,ease)=>moves.push(e.animate([{transform:a},{transform:b}],{duration:ms,delay,easing:ease,fill:'both'}));
+    lines.forEach((l,k)=>l.forEach(e=>e.style.transform=k==to?'none':'translateY(140%)'));
+    list(from).forEach((e,i)=>run(e,now[from][lines[from].indexOf(e)],`translateY(${-140*d}%)`,460,45*i,IN));
+    list(to).forEach((e,i)=>run(e,`translateY(${140*d}%)`,'translateY(0)',1100,620+80*i,OUT))}
+  const loop=t=>{const dt=Math.min(.05,(t-prev)/1000);prev=t;const p=clamp(0,1,where());shown+=(p-shown)*(1-Math.exp(-dt*4.6));if(Math.abs(p-shown)<.0004)shown=p;if(shown!=seen){seen=shown;paint(shown)}if(live)requestAnimationFrame(loop)};
+  const place=()=>{const v=clamp(0,1,where())*(n-1),k=clamp(0,n-1,way>0?Math.ceil(v-.22):Math.floor(v+.22));if(k!=active)swap(active,k)};   // words leave as soon as a move is clearly under way
+  function settle(){if(touching||glide.on)return;const y=scrollY,a=top0(),b=a+span(),H=innerHeight;
+    if(y<=filmEnd()+1)return;
+    const p=(y-a)/span(),from=settled;let k;                                             // settled: the photo at rest, -1 above the story, n below it
+    if(y<a-1){if((from>0&&from<n&&a-y<H*.6)||(way>0&&a-y<H*.3))k=0;else{settled=-1;return}}                // nearly there, or a flick that overshot: land on the first photo
+    else if(y>b+1){if((from>=0&&from<n-1&&y-b<H*.6)||(way<0&&y-b<H*.3))k=n-1;else{settled=n;return}}
+    else{k=Math.round(p*(n-1));
+      if(from<0&&p<.6)k=0;else if(from>=n&&p>.4)k=n-1;                                                     // arriving: never skip the first one
+      else if(k==from&&Math.abs(p-from/(n-1))>.06)k=clamp(0,n-1,from+(p>from/(n-1)?1:-1))}                 // a short flick is enough for the next photo
+    const g=a+k/(n-1)*span();if(Math.abs(g-y)<2){settled=k;return}glide.to(g,1000,()=>settled=k)}
+  const wait=()=>{clearTimeout(timer);timer=setTimeout(settle,150)};
+  addEventListener('scroll',()=>{place();if(!glide.on)wait()},{passive:true});
+  addEventListener('touchstart',()=>{touching=true;glide.stop()},{passive:true});for(const e of['touchend','touchcancel'])addEventListener(e,()=>{touching=false;wait()},{passive:true});
+  addEventListener('resize',()=>{if(where()>0&&where()<1)wait()});
+  addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const d=e.key=='ArrowDown'||e.key=='PageDown'||(e.key==' '&&!e.shiftKey)?1:e.key=='ArrowUp'||e.key=='PageUp'||(e.key==' '&&e.shiftKey)?-1:0,p=where();if(!d||p<-.004||p>1.004||e.target.closest('button,a,input'))return;
+    const k=Math.round(clamp(0,1,p)*(n-1))+d;if(k<0||k>=n)return;e.preventDefault();if(!e.repeat)glide.to(top0()+k/(n-1)*span(),1000,()=>settled=k)});
+  new IntersectionObserver(([e])=>{const was=live;live=e.isIntersecting;if(live&&!was){prev=performance.now();requestAnimationFrame(loop)}},{rootMargin:'20%'}).observe(story);
+  new IntersectionObserver(([e],o)=>{if(e.isIntersecting){imgs.forEach(i=>{i.loading='eager';i.decode().catch(()=>{})});o.disconnect()}},{rootMargin:'150%'}).observe(story);
+  {const q=where(),p=clamp(0,1,q);shown=p;active=Math.round(p*(n-1));settled=q<-.01?-1:q>1.01?n:active;paint(p);if(active){lines.forEach((l,k)=>l.forEach(e=>e.style.transform=k==active?'none':'translateY(140%)'))}}
+}
+addEventListener('scroll',()=>{const y=scrollY;if(y!=lastY)way=Math.sign(y-lastY);lastY=y},{passive:true,capture:true});
+
+// 2. treatments: an endless list that turns under a fixed line. Wheel, drag, swipe, arrows, click or keys
+function list(sec){
+  const ring=sec.querySelector('.wheel'),rows=[...ring.querySelectorAll('li')],photos=[...sec.querySelectorAll('.pics img')],says=[...sec.querySelectorAll('.say>div')],box=sec.querySelector('.pics'),N=rows.length;
+  let pos=+sec.dataset.start,target=pos,vel=0,busy=false,on=-1,K=420,C=38,prev=0,rowH=53,mids=[],total=1,flat=!wide.matches;
+  const measure=()=>{flat=!wide.matches;rowH=rows[0].offsetHeight;rows.forEach(r=>r.style.fontSize='');const w=rows.map(r=>r.offsetWidth),gap=30;mids=[0];for(let i=0;i<N;i++)mids.push(mids[i]+(w[i]+w[(i+1)%N])/2+gap);total=mids[N];on=-1;draw()};
+  const off=i=>{const d=mod(i-pos,N);return d>=(flat?N/2:N-1.5)?d-N:d};                                  // rows from the line. Upright list shows one above and two below, as designed
+  const along=p=>{const i=Math.floor(p),a=p-i,j=mod(i,N);return Math.floor(i/N)*total+mids[j]+a*(mids[j+1]-mids[j])};
+  function draw(){
+    rows.forEach((r,i)=>{const d=off(i);let o;
+      if(flat){const x=mod(mids[i]-along(pos)+.36*total,total)-.36*total;o=clamp(0,1,Math.min(x+.36*total,.64*total-x)/30);r.style.transform=`translate(-50%,0) translateX(${x.toFixed(2)}px)`}
+      else{const a=Math.abs(d);o=clamp(0,1,Math.min(d+1.5,N-1.5-d)*2);r.style.transform=`translateY(${((d+1)*rowH).toFixed(2)}px)`;r.firstChild.style.fontSize=(a<1?1-.2*a:Math.max(.6,.8-.12*(a-1))).toFixed(4)+'em'}
+      r.style.opacity=o;r.style.visibility=o?'visible':'hidden';
+      if(flat){const h=Math.abs(d)<1;photos[i].style.transform=h?`translateX(${(d*100).toFixed(2)}%)`:'';photos[i].style.visibility=h?'visible':'hidden'}else{photos[i].style.transform=photos[i].style.visibility=''}});
+    const k=mod(Math.round(pos),N);if(k!=on){on=k;[rows,photos,says].forEach(l=>l.forEach((e,i)=>e.classList.toggle('on',i==k)));rows.forEach((r,i)=>r.firstChild.setAttribute('aria-current',i==k));says.forEach((e,i)=>e.inert=i!=k);photos.forEach((e,i)=>e.setAttribute('aria-hidden',i!=k))}}
+  const tick=t=>{const dt=Math.min(.05,(t-prev)/1000);prev=t;const m=Math.max(1,Math.ceil(dt*400)),h=dt/m;for(let i=0;i<m;i++){vel+=(-K*(pos-target)-C*vel)*h;pos+=vel*h}
+    if(Math.abs(pos-target)<.002&&Math.abs(vel)<.02){pos=target=mod(target,N);vel=0;busy=false;draw();return}draw();requestAnimationFrame(tick)};
+  const go=(t,k=420,c=38)=>{if(box.dataset.in)photos.forEach(p=>p.loading='eager');target=t;K=k;C=c;if(calm){pos=target=mod(t,N);vel=0;draw();return}if(!busy){busy=true;prev=performance.now();requestAnimationFrame(tick)}};
+  const step=d=>go(Math.round(target)+d);
+  rows.forEach((r,i)=>r.firstChild.addEventListener('click',()=>{const d=mod(i-mod(Math.round(target),N),N);go(Math.round(target)+(d>=N-1?d-N:d))}));
+  ring.querySelector('.up').onclick=()=>step(-1);ring.querySelector('.down').onclick=()=>step(1);
+  ring.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();e.stopPropagation();step(d)}});
+  // drag: up and down on the list, sideways on the list or the photo when stacked
+  for(const el of[ring,box]){let id=null,x0,y0,p0,mine=false,trail=[],ate=false;
+    el.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button||(el==box&&!flat))return;id=e.pointerId;x0=e.clientX;y0=e.clientY;mine=false;ate=false;trail=[]});
+    el.addEventListener('pointermove',e=>{if(e.pointerId!=id)return;const a=flat?e.clientX-x0:e.clientY-y0,b=flat?e.clientY-y0:e.clientX-x0;
+      if(!mine){if(Math.abs(b)>10&&Math.abs(b)>Math.abs(a)){id=null;return}if(Math.abs(a)<6)return;mine=true;el.setPointerCapture(id);ring.classList.add('held');busy=false;vel=0;p0=pos;target=pos;x0=e.clientX;y0=e.clientY;photos.forEach(p=>p.loading='eager');return}
+      const unit=flat?(el==box?box.clientWidth:total/N):rowH;pos=target=p0-a/unit;busy=false;vel=0;trail.push([e.timeStamp,pos]);while(trail.length>1&&e.timeStamp-trail[0][0]>90)trail.shift();draw()});
+    const end=e=>{if(e.pointerId!=id)return;id=null;if(!mine)return;ate=true;ring.classList.remove('held');const a=trail[0],b=trail[trail.length-1],v=trail.length>1&&e.timeStamp-b[0]<90?(b[1]-a[1])/Math.max(1,b[0]-a[0])*1000:0,c=Math.round(pos);let t=clamp(c-3,c+3,Math.round(pos+.12*v));if(Math.abs(v)>2&&Math.sign(t-pos)!=Math.sign(v))t=c+Math.sign(v);vel=v;go(t,150,25)};
+    el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('click',e=>{if(ate){ate=false;e.stopPropagation();e.preventDefault()}},true)}
+  new ResizeObserver(measure).observe(ring);document.fonts?.ready.then(measure);
+  new IntersectionObserver(([e],o)=>{if(e.isIntersecting){photos.forEach(p=>p.loading='eager');o.disconnect()}},{rootMargin:'120%'}).observe(sec);
+  // the scroll wheel turns the list, one treatment per notch. After all of them have passed, the page carries on
+  let run=0,dir=0,spent=false,sum=0,turnAt=0,last=0;
+  const self={take(d,now){const rest=now-last;last=now;const r=sec.getBoundingClientRect(),seen=Math.min(r.bottom,innerHeight)-Math.max(r.top,0);if(seen<Math.min(r.height,innerHeight)*.66)return false;
+      if(spent&&rest<1200)return false;if(spent||d!=dir||rest>4000){run=0;spent=false;dir=d}
+      if(run>=N-1&&now-turnAt>380){spent=true;return false}
+      sum=0;const q=ring.getBoundingClientRect(),y=scrollY+(r.height<=innerHeight+2?r.top-(innerHeight-r.height)/2:clamp(r.top,r.bottom-innerHeight,q.top+q.height*.6-innerHeight/2));if(Math.abs(y-scrollY)>3)glide.to(y,700);return true},
+    feed(d,big,now){last=now;const a=sum;sum+=big;const cut=x=>x<16?0:1+Math.floor((x-16)/150);let k=cut(sum)-cut(a);while(k-->0&&run<N-1){run++;turnAt=now;step(d)}},gone(){run=0;dir=0;spent=false}};
+  new IntersectionObserver(([e])=>{if(!e.isIntersecting)self.gone()}).observe(sec);sec.querySelector('.side').list=self;
+  measure();return self}
+document.querySelectorAll('.treat').forEach(list);
+
+// one listener decides who a scroll gesture belongs to: the list under the pointer, or the page
+let at=0,dir0=0,big0=0,own=null;
+addEventListener('wheel',e=>{
+  if(e.ctrlKey||Math.abs(e.deltaY)<=Math.abs(e.deltaX)||scrollY<=filmEnd()+1){own=null;return}
+  const d=Math.sign(e.deltaY),now=e.timeStamp,big=Math.abs(e.deltaY)*(e.deltaMode==1?30:1),fresh=now-at>150||d!=dir0||big>big0*2+14;at=now;dir0=d;big0=big;
+  if(fresh){const s=wide.matches&&e.target.closest&&e.target.closest('.side');own=s&&s.list.take(d,now)?s.list:null;if(!own)glide.stop()}
+  if(own){e.preventDefault();own.feed(d,big,now)}else if(glide.on)e.preventDefault();
+},{passive:false});
+}
+</script></body></html>
