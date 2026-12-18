@@ -104,15 +104,14 @@ header .btn{justify-self:end}.btn:hover{background:#fff;color:#0e1a18}
 #c4 div{flex-direction:column;align-items:flex-start;gap:12px;margin-top:24px}#c4 .btn,#c4 .btn+.btn{width:min(310px,100%);height:50px;padding:0 12px;border-radius:6px;font-size:14px;letter-spacing:.04em}#c4 p{margin-top:18px;font-size:15px}#c4 p span{white-space:nowrap}
 #panel{width:min(86vw,380px);background:rgba(255,255,255,.96)}.open .copy,.open header{visibility:hidden!important}#nav button{left:24px;top:64px;width:22px;height:22px}#nav ul{left:24px;top:108px}#nav li a{font-size:19px;line-height:43px}}
 @media(prefers-reduced-motion:reduce){#panel,#shut{transition:none}.copy{transform:none;transition:none}}
-/* ---- the two introductions: content within 1500 px; the photo opens full screen, then settles into its frame */
+/* ---- the two introductions: content within 1500 px */
 .below .duo{--gw:min(1500px,calc(100vw - 2*var(--m)));display:block;min-height:0;padding:0}
 .below .duo .stage{position:relative;width:var(--gw);margin:0 auto;display:grid;grid-template-columns:minmax(0,62fr) minmax(0,77fr);column-gap:calc(var(--gw)*.0733);align-items:center;padding:calc(130*var(--k)) 0}
 .below .said+.duo .stage{padding-top:0}.below .duo .txt{display:block;padding:0}.below .duo .run{max-width:none}
-.below .duo figure{position:relative;z-index:2;overflow:visible;margin:0;width:100%;aspect-ratio:770/750;max-height:calc(100svh - 160*var(--k));min-height:360px}
-.below .duo figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.below .duo figure{position:relative;overflow:hidden;margin:0;width:100%;aspect-ratio:770/750;max-height:calc(100svh - 160*var(--k));min-height:360px;background:#eef1f2}
+.below .duo figure img{position:absolute;inset:-5% 0 auto 0;width:100%;height:110%;object-fit:cover;will-change:transform}
 @media(min-width:1024px){.below .duo{--kk:min(100vw/1920,100svh/880,1px);--display:max(34px,calc(60*var(--kk)));--lead:max(17px,calc(21*var(--kk)));--text:max(16px,calc(18.5*var(--kk)));font-size:var(--text)}.below .duo .stage{padding:calc(130*var(--kk)) 0}.below .duo figure{max-height:calc(100svh - 160*var(--kk))}}
-@media(min-width:1024px) and (prefers-reduced-motion:no-preference){.below .duo.grow{height:190svh;overflow:clip}.below .duo.grow .stage{position:sticky;top:0;height:100svh;padding:0}.below .duo.grow figure img{will-change:transform}}
-@media(max-width:1023px){.below .duo{overflow:clip}.below .duo .stage{display:block;padding:72px 0 64px}.below .said+.duo .stage{padding-top:0}.below .duo figure{margin-top:44px;aspect-ratio:4/5;max-height:80svh;min-height:0}}
+@media(max-width:1023px){.below .duo .stage{display:block;padding:72px 0 64px}.below .said+.duo .stage{padding-top:0}.below .duo figure{margin-top:44px;aspect-ratio:4/5;max-height:80svh;min-height:0}}
 </style></head><body>
 <main id="track"><div id="stage">
 <div id="film">
@@ -410,26 +409,27 @@ if(MOVES&&'IntersectionObserver'in window){
   add((PIN?'':'.duo h2,')+'.side h3',e=>rise(e,60));add('.said p',ink);if(wide){add((PIN?'':'.duo .eye,')+'.side .eye,.said cite',e=>fade(e,0,10));add((PIN?'':'.duo .run,')+'.side .run',e=>fade(e,140))}
   const seen=new IntersectionObserver(list=>list.forEach(({target:e,isIntersecting:here,boundingClientRect:r})=>{if(!here&&r.top>0)return;seen.unobserve(e);here?jobs.get(e)(e):e.style.opacity=''}),{rootMargin:'0px 0px -12% 0px'});
   jobs.forEach((f,e)=>seen.observe(e));
+  // a fast jump can carry text past the screen without it ever being seen: show it plainly
+  let late=0;addEventListener('scroll',()=>{if(late)return;late=1;requestAnimationFrame(()=>{late=0;for(const e of jobs.keys())if(e.style.opacity==='0'&&e.getBoundingClientRect().bottom<0){seen.unobserve(e);e.style.opacity=''}})},{passive:true});
 }
 
-// ---- the two introductions: the photo starts full screen and shrinks into its frame as you scroll; the words arrive as it settles
-{const cut=v=>Math.min(1,Math.max(0,v)),ease=t=>t<.5?4*t*t*t:1-Math.pow(2-2*t,3)/2,
-  one=[...document.querySelectorAll('.duo.grow')].map(s=>({s,g:s.querySelector('.stage'),f:s.querySelector('figure'),i:s.querySelector('figure img'),t:[...s.querySelectorAll('.txt>*')],seen:!PIN,last:''})),
-  show=o=>{o.seen=true;const[e,h,...r]=o.t;fade(e,0,10);rise(h,60);r.forEach((x,n)=>fade(x,280+120*n))};
-  if(PIN)one.forEach(o=>{if(o.s.getBoundingClientRect().top>-.5*innerHeight)o.t.forEach(x=>x.style.opacity=0);else o.seen=true});
-  let busy=0;
-  function draw(){busy=0;const vw=document.documentElement.clientWidth,vh=innerHeight,pin=WIDE.matches;
-    for(const o of one){const R=o.s.getBoundingClientRect();if(R.bottom<-40||R.top>vh+40)continue;
-      const F=o.f.getBoundingClientRect();let p,A;
-      if(pin){const g=o.g.getBoundingClientRect();p=cut(-R.top/(.75*vh));A=[0,g.top,vw,g.height]}     // the stage holds still while the photo shrinks
-      else{p=cut((vh-F.top)/(.8*vh));A=[0,F.top,vw,F.height]}                                             // phones: edge to edge, narrowing into the margins
-      const e=ease(p),C=[A[0]+(F.left-A[0])*e,A[1]+(F.top-A[1])*e,A[2]+(F.width-A[2])*e,A[3]+(F.height-A[3])*e],key=C.map(Math.round).join()+e.toFixed(3);
-      if(key!=o.last){o.last=key;
-        if(e>=1){o.f.style.clipPath='';o.i.style.transform=''}
-        else{o.f.style.clipPath=`inset(${C[1]-F.top}px ${F.right-C[0]-C[2]}px ${F.bottom-C[1]-C[3]}px ${C[0]-F.left}px)`;
-          const u=Math.max(C[2]/F.width,C[3]/F.height)*(1+.1*(1-e));o.i.style.transform=`translate(${C[0]+C[2]/2-F.left-F.width/2}px,${C[1]+C[3]/2-F.top-F.height/2}px) scale(${u})`}}
-      if(pin&&!o.seen&&p>.8)show(o)}}
-  const ask=()=>{if(!busy){busy=1;requestAnimationFrame(draw)}};
-  if(MOVES){addEventListener('scroll',ask,{passive:true});addEventListener('resize',()=>{if(!WIDE.matches)one.forEach(o=>{o.seen=true;o.t.forEach(x=>x.style.opacity='')});ask()});ask()}
+// ---- the two introductions: the photo rises into its frame from the bottom with a soft edge, like evening light, and settles from a slight zoom.
+// Then it drifts a little slower than the page. Plays once; nothing is held back if motion is reduced or the browser can't animate masks
+if(MOVES){
+  const one=[...document.querySelectorAll('.duo.grow')].map(s=>({s,f:s.querySelector('figure'),i:s.querySelector('figure img'),t:[...s.querySelectorAll('.txt>*')],wide:PIN})),
+    edge='linear-gradient(#0000 0%,#0000 40%,#000 60%,#000 100%)',
+    open=o=>{o.f.style.opacity='';
+      o.f.animate([{maskImage:edge,webkitMaskImage:edge,maskSize:'100% 250%',webkitMaskSize:'100% 250%',maskPosition:'0 0%',webkitMaskPosition:'0 0%'},
+                   {maskImage:edge,webkitMaskImage:edge,maskSize:'100% 250%',webkitMaskSize:'100% 250%',maskPosition:'0 100%',webkitMaskPosition:'0 100%'}],{duration:1500,easing:'cubic-bezier(.4,.1,.25,1)'});
+      o.i.animate([{scale:1.14},{scale:1}],{duration:2600,easing:'cubic-bezier(.22,1,.36,1)'});
+      if(o.wide&&WIDE.matches){const[e,h,...r]=o.t;fade(e,200,10);rise(h,300);r.forEach((x,n)=>fade(x,640+130*n))}};
+  const look=new IntersectionObserver(l=>l.forEach(({target:f,isIntersecting:here})=>{if(!here)return;look.unobserve(f);open(one.find(o=>o.f==f))}),{rootMargin:'0px 0px -16% 0px'});
+  for(const o of one){if(o.f.getBoundingClientRect().top<innerHeight*.84){o.wide=false;continue}   // already on screen when the page opened: leave it be
+    o.f.style.opacity=0;if(o.wide)o.t.forEach(x=>x.style.opacity=0);look.observe(o.f)}
+  addEventListener('resize',()=>{if(!WIDE.matches)one.forEach(o=>{if(o.wide){o.wide=false;o.t.forEach(x=>x.style.opacity='')}})});
+  let busy=0;const drift=()=>{busy=0;const vh=innerHeight;for(const o of one)if(o.f.style.opacity==='0'&&o.f.getBoundingClientRect().bottom<0){look.unobserve(o.f);o.f.style.opacity='';o.t.forEach(x=>x.style.opacity='')}   // jumped past: just show it
+    for(const o of one){const F=o.f.getBoundingClientRect();if(F.bottom<0||F.top>vh)continue;
+      const p=Math.min(1,Math.max(0,(vh-F.top)/(vh+F.height)));o.i.style.translate=`0 ${((p-.5)*.08*F.height).toFixed(1)}px`}};
+  addEventListener('scroll',()=>{if(!busy){busy=1;requestAnimationFrame(drift)}},{passive:true});drift();
 }
 </script></body></html>
