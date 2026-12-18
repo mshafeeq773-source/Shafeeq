@@ -130,9 +130,10 @@ header .btn{justify-self:end}.btn:hover{background:#fff;color:#0e1a18}
   background:radial-gradient(52% 70% at 77% -14%,rgba(255,232,196,.6),rgba(255,214,160,.24) 40%,rgba(255,206,150,0) 72%),radial-gradient(9% 12% at 64% 21%,rgba(255,226,190,.09),rgba(255,226,190,0) 70%),radial-gradient(5% 7% at 55% 37%,rgba(200,226,255,.07),rgba(200,226,255,0) 70%)}
 #film.sun #flare{opacity:1;transition:opacity 1.6s ease .3s;animation:breathe 7s ease-in-out infinite alternate}
 @keyframes breathe{from{filter:brightness(.82)}to{filter:brightness(1.08)}}
-#top{position:absolute;inset:0;z-index:1;opacity:0;visibility:hidden;transition:opacity .2s linear,visibility 0s .2s}
-#top.on{opacity:1;visibility:visible;transition:opacity .2s linear}#top.now{transition:none}
-#top video{position:absolute;left:0;top:0;transform-origin:0 0;display:block;max-width:none;object-fit:fill}
+#top{position:absolute;inset:0;z-index:1;visibility:hidden}#top.on{visibility:visible}
+#top>video{position:absolute;left:0;top:0;transform-origin:0 0;display:block;max-width:none;object-fit:fill;opacity:0;transition:opacity .2s linear}
+#top>.on{opacity:1}#top>.now{transition:none}
+#film,#top{transition:opacity .22s linear}#stage.dip #film,#stage.dip #top{opacity:0}
 #shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,0) 35%),linear-gradient(rgba(0,0,0,0) 41%,rgba(0,0,0,.22) 74%,rgba(0,0,0,.18))}
 #tone{display:none}
 #bar{background:rgba(0,0,0,.5)}
@@ -166,7 +167,7 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #peace.flow{position:relative;inset:auto;z-index:auto;pointer-events:auto;display:flex;flex-direction:column;gap:36px;padding:56px var(--side) 64px;background:#fff}
 #peace.flow .txt{position:static;width:auto;max-width:640px;transform:none;opacity:1}
 #peace.flow #box{position:relative;order:-1;right:auto;top:auto;width:100%;height:auto;aspect-ratio:880/745;transform:none;overflow:hidden;background:#6f8a3c}
-#peace.flow #box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%}
+#peace.flow #box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%;transition:opacity .2s linear}
 #peace.flow .eye{font-size:15px;margin-bottom:22px}#peace.flow h2{font-size:clamp(28px,7.4vw,40px)}#peace.flow .run{font-size:16px;line-height:1.5;margin-top:18px}
 @media(min-width:700px){#peace.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:6vw;padding:96px var(--side)}#peace.flow #box{order:1}}
 @media(prefers-reduced-motion:reduce){#strip{animation:none;transform:translateX(-75%)}#film.sun #flare{animation:none}}
@@ -217,34 +218,32 @@ function fade(el,delay=0,y=14){el.style.opacity='';if(MOVES)el.animate([{opacity
 {
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const track=$('#track'),stage=$('#stage'),film=$('#film'),reel=$('#reel'),sky=$('#sky'),topw=$('#top'),copy=all('.copy'),peace=$('#peace'),ptxt=$('#peace .txt'),box=$('#box'),shade=$('#shade'),fade_=[$('header'),$('#bar'),shade];
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,LAST=4,FPS=30;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,FPS=30;
 const FXP=[.4,.45,.22,.46,.52],FXL=[.5,0,.5,.5,.5];let FX=FXL;   // where the screen looks when it is narrower than the film: upright phones, and the butterfly kept clear of the words
 const SKY=[[1.0,0.5,0.5,0.0,1.0],[1.0001,0.50006,0.50006,0.0,1.0],[1.0009,0.50044,0.50044,0.0,1.0],[1.0029,0.50143,0.50143,0.0,1.0],[1.0066,0.50329,0.50329,0.0,1.0],[1.0126,0.50621,0.50621,0.0,1.0],[1.0212,0.51036,0.51036,0.0,1.0],[1.0328,0.51586,0.51586,0.0,1.0],[1.0477,0.52278,0.52278,0.0,1.0],[1.0664,0.53114,0.53114,0.0,1.0],[1.0892,0.54093,0.54093,0.0,1.0],[1.1163,0.55208,0.55063,0.0,1.0],[1.1481,0.5645,0.55996,0.0,1.0],[1.185,0.57805,0.56969,0.0,1.0],[1.2273,0.5926,0.5797,0.0,1.0],[1.2754,0.60796,0.58985,0.0,1.0],[1.3296,0.62395,0.6,0.0,1.0],[1.3904,0.64039,0.61003,0.0,1.0],[1.4581,0.65709,0.61984,0.0,1.0],[1.5331,0.67387,0.62933,0.0,1.0],[1.6158,0.69056,0.63842,0.0,1.0],[1.7065,0.70701,0.64704,0.17,1.0],[1.8056,0.7225,0.65514,0.57,1.0],[1.9133,0.73335,0.66271,1.16,1.0],[2.0297,0.74339,0.66971,1.94,1.0],[2.155,0.75262,0.67615,2.89,1.0],[2.2891,0.76106,0.68203,3.98,1.0],[2.4319,0.76871,0.68737,5.2,1.0],[2.5831,0.77562,0.69219,6.52,1.0],[2.7422,0.78183,0.69651,7.93,1.0],[2.9085,0.78737,0.70038,9.4,1.0],[3.081,0.7923,0.70382,10.92,1.0],[3.2588,0.79667,0.70686,12.47,0.999],[3.4404,0.80052,0.70955,14.03,0.9832],[3.6243,0.80391,0.71191,15.57,0.9501],[3.8089,0.80687,0.71397,17.07,0.9022],[3.9922,0.80946,0.71578,18.53,0.8418],[4.1722,0.8117,0.71734,19.91,0.7713],[4.3469,0.81364,0.7187,21.2,0.693],[4.5142,0.81531,0.71986,22.38,0.6093],[4.6722,0.81673,0.72085,23.43,0.5227],[4.8189,0.81793,0.72169,24.33,0.4355],[4.9528,0.81893,0.72238,25.05,0.35],[5.0725,0.81974,0.72295,25.58,0.2686],[5.1771,0.82038,0.7234,25.91,0.1938],[5.2659,0.82086,0.72373,26.0,0.1278],[5.3388,0.82117,0.72395,26.0,0.0731],[5.3963,0.82133,0.72406,26.0,0.032],[5.4392,0.82135,0.72407,26.0,0.007],[5.4688,0.82135,0.72407,26.0,0.0],[5.4871,0.82135,0.72407,26.0,0.0],[5.4965,0.82135,0.72407,26.0,0.0],[5.4997,0.82135,0.72407,26.0,0.0],[5.5004,0.82135,0.72407,26.0,0.0],[5.5154,0.82135,0.72407,26.0,0.0],[5.5489,0.82135,0.72407,26.0,0.0],[5.5976,0.82135,0.72407,26.0,0.0],[5.6579,0.82135,0.72407,26.0,0.0],[5.7266,0.82135,0.72407,26.0,0.0],[5.8,0.82135,0.72407,26.0,0.0],[5.8749,0.82135,0.72407,26.0,0.0],[5.9476,0.82135,0.72407,26.0,0.0],[6.0149,0.82135,0.72407,26.0,0.0],[6.0732,0.82135,0.72407,26.0,0.0],[6.1191,0.82135,0.72407,26.0,0.0],[6.1492,0.82135,0.72407,26.0,0.0],[6.16,0.82135,0.72407,26.0,0.0]];                               // the first camera move, per frame: zoom, centre x, centre y, defocus, how much of the mountain is left
 const STILL=['images/p1.webp','images/p2.webp','images/p3.webp','images/p4.webp','images/p5.webp'];
 const vid=(src,loop,poster)=>{const v=document.createElement('video');v.muted=v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.disablePictureInPicture=true;v.loop=!!loop;v.preload='none';if(poster)v.poster=poster;v.dataset.src=src;return v};
-// four places that keep moving gently, the moves between them (and the same moves backwards), and the labyrinth from above
+// four places that keep moving gently and the moves between them (and the same moves backwards).
+// The banner ends on the labyrinth. Scrolling on, the camera turns to look straight down while the film shrinks into the frame of the next section
 const L=['images/loop1.mp4','images/loop2.mp4','images/loop3.mp4','images/loop4.mp4'].map((f,k)=>vid(f,1,calm||!k?STILL[k]:null)),X=['images/x1.mp4','images/x2.mp4','images/x3.mp4','images/x4.mp4'].map(f=>vid(f)),XR=['images/x1r.mp4','images/x2r.mp4','images/x3r.mp4','images/x4r.mp4'].map(f=>vid(f)),D=vid('images/dji.mp4',1,calm?STILL[4]:null);
-[...L,...X,...XR].forEach(v=>reel.append(v));topw.append(D);
-let W=1,H=1,fw=1,fh=1,at=0,trip=null,landed=0,Z=1,wide=true,S=0,shown=true,fx=FX[0],pp=-1;
+[...L,...X.slice(0,3),...XR.slice(0,3)].forEach(v=>reel.append(v));topw.append(X[3],XR[3],D);
+let W=1,H=1,fw=1,fh=1,at=0,trip=null,landed=0,Z=1,wide=true,LAST=4,shown=true,fx=FX[0],mm=-1;
 const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},smoother=x=>{x=Math.max(0,Math.min(1,x));return x*x*x*(x*(6*x-15)+10)};
 // ---- loading: the first place at once, then each next move and place in the order they are met
 const want=v=>{if(!v||v.src)return;v.src=v.dataset.src;v.preload='auto';v.load()};
-const has=v=>v.readyState>=3;
-let queue=calm?[]:[L[0],X[0],L[1],X[1],L[2],X[2],L[3],X[3],D,XR[0],XR[1],XR[2],XR[3]];
+const has=v=>v.readyState>=3,shrinks=v=>v===X[3]||v===XR[3]||v===D;
+let queue=[];
 function feed(){const v=queue.find(v=>!v.src);if(!v)return;want(v);let t;const next=()=>{clearTimeout(t);v.removeEventListener('canplaythrough',next);feed()};t=setTimeout(next,7000);v.addEventListener('canplaythrough',next)}
-function need(k){const first=[X[k],L[k+1],XR[k-1],L[k],L[k-1],k==3?D:null].filter(Boolean);first.slice(0,3).forEach(want);queue=[...first,...queue.filter(v=>!first.includes(v))]}
+function need(k){const first=[X[k],L[k+1],XR[k-1],L[k],L[k-1],k>=3?D:null].filter(v=>v&&(wide||!shrinks(v)));first.slice(0,3).forEach(want);queue=[...first,...queue.filter(v=>!first.includes(v))]}
 // ---- what is on screen
-const isTop=v=>v===D;
-function front(v,soft){
-  if(isTop(v)){topw.classList.toggle('now',!soft);topw.classList.add('on');D.classList.add('on');return}
-  v.classList.toggle('now',!soft);v.style.zIndex=++Z;v.classList.add('on');film.style.visibility='';
-  if(topw.classList.contains('on')){topw.classList.toggle('now',!soft);topw.classList.remove('on')}}
-function hide(v){if(isTop(v)){topw.classList.add('now');topw.classList.remove('on')}else{v.classList.add('now');v.classList.remove('on')}if(!v.paused)v.pause()}
+const inTop=v=>v.parentNode===topw;
+function front(v,soft){v.classList.toggle('now',!soft);v.style.zIndex=++Z;v.classList.add('on');if(inTop(v))topw.classList.add('on');else film.style.visibility=''}
+function hide(v){v.classList.add('now');v.classList.remove('on');if(!v.paused)v.pause();if(inTop(v)&&![...topw.children].some(c=>c.classList.contains('on')))topw.classList.remove('on')}
 const later=f=>requestAnimationFrame(()=>requestAnimationFrame(f));
-function restOn(k){return k<LAST?L[k]:D}
+function restOn(k){return k<4?L[k]:D}
 function run(v){if(calm)return;want(v);const p=v.play();if(p)p.catch(()=>{if(trip&&trip.v===v){const t=trip;trip=null;at=t.from;jump(t.to)}})}   // a browser that will not play (power saving): a short dip instead
 // the words for each place
-function words(k){copy.forEach((c,i)=>{const was=c.classList.contains('on');c.classList.toggle('on',i==k);if(i==k&&!was){rise(c.firstElementChild);[...c.children].slice(1).forEach((e,n)=>fade(e,420+110*n))}})}
+function words(k){if(k>3)k=-1;copy.forEach((c,i)=>{const was=c.classList.contains('on');c.classList.toggle('on',i==k);if(i==k&&!was){rise(c.firstElementChild);[...c.children].slice(1).forEach((e,n)=>fade(e,420+110*n))}})}
 // ---- the clouds over the mountain follow the first camera move exactly, frame by frame
 function skyAt(i){
   if(i<0){sky.style.transform='';sky.style.opacity='';sky.style.filter='';return}
@@ -255,40 +254,45 @@ function skyAt(i){
 function skyFollow(v,back){
   if(!v.requestVideoFrameCallback)return;
   const f=(now,m)=>{if(!trip||trip.v!==v)return;const i=Math.round(m.mediaTime*FPS);skyAt(back?SKY.length-1-i:i);v.requestVideoFrameCallback(f)};v.requestVideoFrameCallback(f)}
-// ---- layout: the film covers the screen; upright phones look at the interesting part of each picture
+// ---- layout: the film covers the screen; narrower screens look at the interesting part of each picture
 function place(){
   W=stage.clientWidth;H=stage.clientHeight;fw=Math.max(W,H*16/9);fh=fw*9/16;FX=W/H<1?FXP:FXL;if(!trip)fx=FX[at];
   film.style.width=fw+'px';film.style.height=fh+'px';
-  const was=wide;wide=!calm&&W/H>1.05&&W>=900;S=wide?Math.round(H*.9):0;track.style.height=(5*H+S)+'px';
-  if(was!==wide||!peace.dataset.set)setPeace();
-  frame();sizeTop();pp=-1;shrink()}
+  const was=wide;wide=!calm&&W/H>1.05&&W>=900;LAST=wide?4:3;track.style.height=((LAST+1)*H)+'px';
+  if(was!==wide||!peace.dataset.set){setPeace();if(at>LAST)jump(LAST)}
+  frame();sizeTop()}
 function frame(){film.style.transform=`translate(${(W-fw)*fx}px,${(H-fh)/2}px)`}
 const anchor=k=>track.offsetTop+k*H,floor=()=>anchor(LAST);
 const sync=()=>{const y=anchor(at);if(scrollY<floor()+1&&Math.abs(scrollY-y)>1)scrollTo({top:y,behavior:'instant'})};
-// ---- the next section: on wide screens it sits in the banner, the labyrinth film shrinks into its frame as the page scrolls on
-let pv=null;
+// ---- the next section. On wide screens it is the banner's last step: the labyrinth turns to the view from above as it shrinks into its frame.
+// On narrow screens it follows the banner, and the turn plays in its frame when it comes into view
+let pv=null,pv4=null;
 function setPeace(){peace.dataset.set=1;
-  if(wide){if(peace.parentNode!==stage)stage.insertBefore(peace,$('#bar'));peace.classList.remove('flow');if(pv){pv.pause();pv.remove();pv=null}}
+  if(wide){if(peace.parentNode!==stage)stage.insertBefore(peace,$('#bar'));peace.classList.remove('flow');for(const v of[pv,pv4])if(v){v.pause();v.remove()}pv=pv4=null}
   else{const below=$('.below');if(peace.parentNode!==below)below.insertBefore(peace,below.firstChild);peace.classList.add('flow');ptxt.style.opacity='';ptxt.style.transform='';
-    if(!pv){pv=vid('images/dji.mp4',1,STILL[4]);box.append(pv);new IntersectionObserver(([e])=>{if(e.isIntersecting){want(pv);run(pv)}else pv.pause()},{rootMargin:'30%'}).observe(box)}}}
-let rect0=[0,0,1,1],rect1=[0,0,1,1],clip1=[0,0,0,0];
+    fade_.forEach(x=>{x.style.opacity='';x.style.visibility=''});
+    if(!pv){pv=vid('images/dji.mp4',1,STILL[4]);box.append(pv);
+      if(!calm){pv4=vid('images/x4.mp4',0,STILL[3]);box.append(pv4);pv4.addEventListener('ended',()=>{pv.currentTime=0;run(pv);later(()=>pv4.style.opacity=0)})}
+      new IntersectionObserver(([e])=>{if(!pv)return;if(e.isIntersecting){if(pv4&&pv4.style.opacity!=='0'){want(pv);run(pv4)}else run(pv)}else{pv.pause();if(pv4)pv4.pause()}},{threshold:.55}).observe(box)}}}
+let rect0=[0,0,1],rect1=[0,0,1],clip1=[0,0,0,0];
 function sizeTop(){
-  D.style.width=fw+'px';D.style.height=fh+'px';rect0=[(W-fw)*FX[4],(H-fh)/2,fw];
-  if(!wide)return;const s=stage.getBoundingClientRect(),b=box.getBoundingClientRect(),h=b.height*753/745,w=h*16/9;
-  rect1=[b.left-s.left-.19297*w,b.top-s.top-.003984*h,w];clip1=[b.top-s.top,s.right-b.right,s.bottom-b.bottom,b.left-s.left]}
-function shrink(){
-  let p=wide&&at==LAST&&!trip?Math.max(0,Math.min(1,(scrollY-floor())/S)):0;if(p===pp)return;pp=p;
-  const e=smoother(p),r=rect0.map((a,i)=>a+(rect1[i]-a)*e),c=clip1.map(a=>a*e);
-  D.style.transform=`translate(${r[0]}px,${r[1]}px) scale(${r[2]/fw})`;topw.style.clipPath=p>0?`inset(${c[0]}px ${c[1]}px ${c[2]}px ${c[3]}px)`:'';
-  if(wide){const t=ease((p-.7)/.3);ptxt.style.opacity=t;ptxt.style.transform=`translateY(calc(-50% + ${(1-t)*26}px))`;peace.classList.toggle('seen',t>.5)}
-  const f=1-ease(p/.32);fade_.forEach(x=>{x.style.opacity=f<1?f:'';x.style.visibility=f<.02?'hidden':''});
-  if(at==LAST&&!trip)film.style.visibility=p>0?'hidden':''}
+  for(const v of topw.children){v.style.width=fw+'px';v.style.height=fh+'px'}rect0=[(W-fw)*FX[3],(H-fh)/2,fw];
+  if(wide){const s=stage.getBoundingClientRect(),b=box.getBoundingClientRect(),h=b.height*753/745,w=h*16/9;
+    rect1=[b.left-s.left-.19297*w,b.top-s.top-.003984*h,w];clip1=[b.top-s.top,s.right-b.right,s.bottom-b.bottom,b.left-s.left]}
+  mm=-1;morph(trip&&trip.k==3&&trip.m!=null?trip.m:at==4?1:0)}
+// m: 0 = the labyrinth fills the banner, 1 = the drone film sits in its frame beside the words
+function morph(m){
+  if(!wide)m=0;if(m===mm)return;mm=m;
+  const r=rect0.map((a,i)=>a+(rect1[i]-a)*m),c=clip1.map(a=>a*m),tf=`translate(${r[0]}px,${r[1]}px) scale(${r[2]/fw})`;
+  for(const v of topw.children)v.style.transform=tf;topw.style.clipPath=m>0?`inset(${c[0]}px ${c[1]}px ${c[2]}px ${c[3]}px)`:'';
+  if(wide){const t=ease((m-.72)/.28);ptxt.style.opacity=t;ptxt.style.transform=`translateY(calc(-50% + ${(1-t)*26}px))`;peace.classList.toggle('seen',t>.5)}
+  const f=1-ease(m/.35);fade_.forEach(x=>{x.style.opacity=f<1?f:'';x.style.visibility=f<.02?'hidden':''})}
 // ---- a move between two neighbouring places. It starts from whatever is on screen, can be reversed half way, and lands on the next place
 function go(to){
   if(trip){if(to==trip.to){trip.v.playbackRate=1.8;return}if(to==trip.from)return turn();return}
   if(to==at||to<0||to>LAST)return;if(calm||Math.abs(to-at)>1)return jump(to);
   const d=to>at?1:-1,k=d>0?at:to,v=d>0?X[k]:XR[k];need(to);
-  trip={from:at,to,k,d,v,prev:restOn(at),phase:'wait',seek:0,soft:true};at=to;landed=performance.now();words(-1);film.classList.remove('sun');sync();pp=-1;shrink();
+  trip={from:at,to,k,d,v,prev:restOn(at),phase:'wait',seek:0,soft:true};at=to;landed=performance.now();words(-1);film.classList.remove('sun');sync();
   const n=restOn(to);if(n.src){n.pause();if(n.currentTime)n.currentTime=0}else want(n);
   if(trip.k==0&&d<0)sky.classList.remove('off');
   prime(trip)}
@@ -296,15 +300,15 @@ function prime(t){const v=t.v;want(v);v.playbackRate=1;if(Math.abs(v.currentTime
 function turn(){   // scrolled back while moving: carry on from the same picture in the film that runs the other way
   const t=trip,v=t.v,k=t.k,back=v===X[k]?XR[k]:X[k],dur=v.duration||1,pos=Math.min(dur,v.currentTime);
   if(!has(back)){t.after=t.from;want(back);return}               // not loaded yet: finish this move, then come straight back
-  v.pause();trip={from:t.to,to:t.from,k,d:-t.d,v:back,prev:v,phase:'wait',seek:Math.max(0,dur-pos),soft:false};at=trip.to;words(-1);sync();
+  v.pause();trip={from:t.to,to:t.from,k,d:-t.d,v:back,prev:v,phase:'wait',seek:Math.max(0,dur-pos),soft:false,m:t.m};at=trip.to;words(-1);sync();
   const n=restOn(trip.to);if(n.src){n.pause();if(n.currentTime)n.currentTime=0}
   prime(trip)}
 function jump(to){  // far jumps (scrollbar, keys, reduced motion): a short dip between two places
-  if(trip){hide(trip.v);trip=null}const from=at;at=to;words(-1);film.classList.remove('sun');sync();
-  const old=restOn(from),n=restOn(to);if(!n.poster)n.poster=STILL[to];reel.style.transition=topw.style.transition='opacity .22s';reel.style.opacity=0;if(old===D||n===D)topw.style.opacity=0;
-  setTimeout(()=>{if(old!==n)hide(old);if(n!==D&&!calm)n.currentTime=0;front(n,false);run(n);if(to==LAST&&wide)film.style.visibility='hidden';
-    sky.classList.toggle('off',to!=0);skyAt(-1);fx=FX[to];frame();reel.style.opacity=1;topw.style.opacity='';setTimeout(()=>{reel.style.transition=topw.style.transition=''},260);
-    words(to==LAST?-1:to);film.classList.toggle('sun',to==2);landed=performance.now();pp=-1;shrink()},240)}
+  if(trip){const v=trip.v;trip=null;hide(v)}const from=at;at=to;words(-1);film.classList.remove('sun');sync();
+  const old=restOn(from),n=restOn(to);if(!n.poster)n.poster=STILL[to];stage.classList.add('dip');
+  setTimeout(()=>{if(old!==n)hide(old);if(!calm&&n.src)n.currentTime=0;front(n,false);run(n);film.style.visibility=to==4?'hidden':'';mm=-1;morph(to==4?1:0);
+    sky.classList.toggle('off',to!=0);skyAt(-1);fx=FX[to];frame();stage.classList.remove('dip');
+    words(to);film.classList.toggle('sun',to==2);landed=performance.now()},240)}
 function tick(){
   requestAnimationFrame(tick);if(!shown||document.hidden)return;
   const t=trip;if(t){const v=t.v;
@@ -313,21 +317,24 @@ function tick(){
       if(v.readyState>=2&&!v.seeking&&Math.abs(v.currentTime-t.seek)<.02){t.phase='go';t.goAt=performance.now();run(v)}
       else if(performance.now()-t.asked>2600&&!has(v)){trip=null;at=t.from;return jump(t.to)}}     // the file is not there: a short dip instead
     else{
-      if(!t.on&&!v.paused&&v.currentTime>t.seek+.001){t.on=1;front(v,t.soft);if(t.k==0)skyFollow(v,v===XR[0]);const p=t.prev;later(()=>setTimeout(()=>{if(p!==restOn(at)&&!(trip&&trip.v===p))hide(p)},t.soft?220:0))}
+      if(!t.on&&!v.paused&&v.currentTime>t.seek+.001){t.on=1;front(v,t.soft);if(t.k==0)skyFollow(v,v===XR[0]);const p=t.prev;
+        later(()=>setTimeout(()=>{if(p!==restOn(at)&&!(trip&&trip.v===p))hide(p);if(t.k==3&&trip===t)film.style.visibility='hidden'},t.soft?220:0))}
       const dur=v.duration||1,q=Math.min(1,v.currentTime/dur),e=smoother(q);
       fx=FX[t.from]+(FX[t.to]-FX[t.from])*e;frame();
+      if(t.k==3&&t.on){t.m=smoother(v===X[3]?q:1-q);morph(t.m)}
       if(t.k==0&&!v.requestVideoFrameCallback){const i=Math.round(v.currentTime*FPS);skyAt(v===XR[0]?SKY.length-1-i:i)}
-      if((dur-v.currentTime)/v.playbackRate<.55&&!t.said){t.said=1;words(t.to==LAST?-1:t.to)}
+      if((dur-v.currentTime)/v.playbackRate<.55&&!t.said){t.said=1;words(t.to)}
       if(v.ended||v.currentTime>=dur-.04)land(t)}}}
 function land(t){
   const n=restOn(t.to),v=t.v;trip=null;
   const show=()=>{front(n,false);run(n);later(()=>{hide(v);v.currentTime=0});sky.classList.toggle('off',t.to!=0);if(t.to==0)skyAt(-1);
-    film.classList.toggle('sun',t.to==2);if(!t.said)words(t.to==LAST?-1:t.to);fx=FX[t.to];frame();landed=performance.now();pp=-1;shrink();if(t.after!=null)setTimeout(()=>go(t.after),40)};
+    if(t.k==3){mm=-1;morph(t.to==4?1:0);film.style.visibility=t.to==4?'hidden':''}
+    film.classList.toggle('sun',t.to==2);if(!t.said)words(t.to);fx=FX[t.to];frame();landed=performance.now();if(t.after!=null)setTimeout(()=>go(t.after),40)};
   if(n.readyState>=2&&!n.seeking)show();else{const f=()=>{n.removeEventListener('loadeddata',f);n.removeEventListener('seeked',f);if(!trip)show()};n.addEventListener('loadeddata',f);n.addEventListener('seeked',f);want(n);setTimeout(f,900)}}
 function step(d){
   if(trip){go(trip.d===d?trip.to:trip.from);return}
   if(performance.now()-landed<180)return;const to=at+d;if(to>=0&&to<=LAST)go(to)}
-// ---- one gesture, one move. The page itself only scrolls once the last place is reached
+// ---- one gesture, one move. The page itself only scrolls once the last step is reached
 const edge=()=>scrollY<=floor()+1,open=()=>stage.classList.contains('open');
 const leaves=d=>(d>0&&at==LAST&&!trip)||(d<0&&at==0&&!trip);
 let wheelAt=0,size0=0,dir0=0,used=false,pass=false,sum=0;
@@ -353,21 +360,22 @@ addEventListener('keydown',e=>{
   if(open()||e.altKey||e.ctrlKey||e.metaKey||!edge()||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   const d=e.key=='ArrowDown'||e.key=='PageDown'||(e.key==' '&&!e.shiftKey&&!e.target.closest('a,button'))?1:e.key=='ArrowUp'||e.key=='PageUp'||(e.key==' '&&e.shiftKey)?-1:0;
   if(!d||leaves(d))return;e.preventDefault();if(!e.repeat)step(d)});
-// anything else that moves the page (scrollbar, Home and End, coming back up from below) also ends on a place
+// anything else that moves the page (scrollbar, Home and End, coming back up from below) also ends on a step
 let idle,below=false,held=false,hold;
 addEventListener('scroll',()=>{
-  const y=scrollY,f=floor();shrink();if(y>f+1){below=true;if(at!=LAST||trip)jump(LAST);return}
+  const y=scrollY,f=floor();if(y>f+1){below=true;if(at!=LAST||trip)jump(LAST);return}
   if(below){below=false;used=true;pass=false;held=true}if(held){clearTimeout(hold);hold=setTimeout(()=>held=false,300);return sync()}
   clearTimeout(idle);if(Math.abs(y-anchor(at))<2)return;if(performance.now()-wheelAt<200&&!pass)return sync();idle=setTimeout(()=>{if(scrollY>floor()+1)return;const k=Math.max(0,Math.min(LAST,Math.round((scrollY-track.offsetTop)/H)));if(k!=at)go(k);sync()},140)},{passive:true});
 // ---- start
-{const y=scrollY-track.offsetTop;place();at=Math.max(0,Math.min(LAST,Math.round(y/H)||0));below=scrollY>floor()+1}
-sky.classList.toggle('off',at!=0);fx=FX[at];frame();words(at==LAST?-1:at);
-{const n=restOn(at);if(calm){front(n,false)}else{front(n,false);need(at);run(n);if(at==LAST&&wide)film.style.visibility='hidden'}film.classList.toggle('sun',at==2)}
+{place();const y=scrollY-track.offsetTop;at=Math.max(0,Math.min(LAST,Math.round(y/H)||0));below=scrollY>floor()+1}
+queue=calm?[]:[L[0],X[0],L[1],X[1],L[2],X[2],L[3],...(wide?[X[3],D]:[]),XR[0],XR[1],XR[2],...(wide?[XR[3]]:[])];
+sky.classList.toggle('off',at!=0);fx=FX[at];frame();words(at);
+{const n=restOn(at);front(n,false);if(!calm){need(at);run(n)}if(at==4)film.style.visibility='hidden';mm=-1;morph(at==4?1:0);film.classList.toggle('sun',at==2)}
 feed();new ResizeObserver(()=>{place();if(!trip)sync()}).observe(stage);
 new IntersectionObserver(([e])=>{shown=e.isIntersecting;const n=trip?trip.v:restOn(at);if(shown){if(n.paused&&(!trip||trip.phase=='go'))run(n)}else if(!n.paused)n.pause()}).observe(stage);
 document.addEventListener('visibilitychange',()=>{const n=trip?trip.v:restOn(at);if(document.hidden)n.pause();else if(shown)run(n)});
 requestAnimationFrame(tick);
-window.__film={get at(){return at},get trip(){return trip&&{from:trip.from,to:trip.to,phase:trip.phase,t:trip.v.currentTime,src:trip.v.dataset.src}},go,L,X,XR,D,step};
+window.__film={get at(){return at},get trip(){return trip&&{from:trip.from,to:trip.to,phase:trip.phase,t:trip.v.currentTime,src:trip.v.dataset.src}},go,L,X,XR,D,step,get last(){return LAST}};
 
 const burger=$('#menu'),shut=$('#nav button'),menu=on=>{stage.classList.toggle('open',on);burger.setAttribute('aria-expanded',on);(on?shut:burger).focus({preventScroll:true})};
 burger.onclick=()=>menu(true);shut.onclick=$('#shut').onclick=()=>menu(false);addEventListener('keydown',e=>{if(e.key=='Escape'&&open())menu(false)});
