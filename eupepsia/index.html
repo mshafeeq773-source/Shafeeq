@@ -171,6 +171,19 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #peace.flow .eye{font-size:15px;margin-bottom:22px}#peace.flow h2{font-size:clamp(28px,7.4vw,40px)}#peace.flow .run{font-size:16px;line-height:1.5;margin-top:18px}
 @media(min-width:700px){#peace.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:6vw;padding:96px var(--side)}#peace.flow #box{order:1}}
 @media(prefers-reduced-motion:reduce){#strip{animation:none;transform:translateX(-75%)}#film.sun #flare{animation:none}}
+/* the header comes back when the visitor scrolls up anywhere below the banner, and slides away again as they scroll down */
+#nav{position:fixed}#stage.deep #panel{background:rgba(255,255,255,.985)}
+#peek{position:fixed;left:0;right:0;top:0;z-index:60;background:#fff;color:#4d4d4d;transform:translateY(-102%);transition:transform .45s cubic-bezier(.4,0,.2,1),box-shadow .45s;box-shadow:none;will-change:transform}
+#peek.show{transform:none;box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 30px rgba(0,0,0,.06)}
+#peek .pbar{background:#2e2e2e;color:#fff;text-align:center;font-size:max(12px,calc(17*var(--b)));font-weight:300;line-height:1.3;padding:.55em 16px;text-wrap:balance}
+#peek .phead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:max(70px,calc(112*var(--b)));padding:0 var(--side)}
+#peek .phead img{display:block;width:max(70px,calc(104*var(--b)));height:auto;filter:brightness(0) opacity(.74)}
+#peek .pmenu{justify-self:start;position:relative;width:max(26px,calc(36*var(--b)));height:max(19px,calc(26*var(--b)));padding:0;background:none;border:0;cursor:pointer;display:grid;align-content:space-between;color:#4d4d4d}
+#peek .pmenu::before{content:"";position:absolute;inset:-12px}#peek .pmenu i{display:block;height:max(1.5px,calc(2*var(--b)));background:currentColor}
+#peek .btn{justify-self:end;display:inline-grid;place-items:center;height:max(34px,calc(42*var(--b)));padding:0 max(12px,calc(24*var(--b)));border:max(1px,calc(1.5*var(--b))) solid #4d4d4d;border-radius:max(4px,calc(6*var(--b)));color:#4d4d4d;background:none;font-size:max(11.5px,calc(20*var(--b)));font-weight:500;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+#peek .btn:hover{background:#31b4e7;border-color:#31b4e7;color:#fff}
+@media(max-width:700px){#peek .pbar{font-size:11.5px;padding:.5em 14px}#peek .phead{height:64px;padding:0 22px}#peek .phead img{width:64px}#peek .btn{height:32px;padding:0 11px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){#peek{transition:none}}
 /* Feel the balance matches Feel the peace on wide screens: the photo runs the full height of the screen and out to its right edge, words on the same grid */
 @media(min-width:900px) and (min-aspect-ratio:21/20){
 .below .duo.grow .stage{width:auto;margin:0;display:block;min-height:100svh;padding:0}
@@ -194,6 +207,7 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 <header><button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button><a href="https://eupepsia.com/" target="_blank" rel="noopener"><img src="images/logo.svg" alt="Eupepsia Wellness Resort" width="723" height="623"></a><a class="btn" href="https://bookings.eupepsia.com/" target="_blank" rel="noopener">Design my stay</a></header>
 <div id="nav"><div id="shut"></div><nav id="panel" aria-label="Main"><button aria-label="Close menu"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7"><path d="M0 0 32 32M32 0 0 32"/></svg></button><ul><li style="--i:1"><a href="https://eupepsia.com/rooms/" target="_blank" rel="noopener">Stay</a></li><li style="--i:2"><a href="https://eupepsia.com/#treatments" target="_blank" rel="noopener">Spa Treatments</a></li><li style="--i:3"><a href="https://eupepsia.com/#retreats" target="_blank" rel="noopener">Retreats</a></li><li style="--i:4"><a href="https://eupepsia.com/#experience" target="_blank" rel="noopener">Experience</a></li><li style="--i:5"><a href="https://eupepsia.com/farm-to-table/" target="_blank" rel="noopener">Farm-to-Table</a></li><li style="--i:6"><a href="https://eupepsia.com/#resorts" target="_blank" rel="noopener">Resorts</a></li><li style="--i:7"><a href="https://eupepsiaboutique.com/" target="_blank" rel="noopener">Boutique</a></li><li style="--i:8"><a href="https://eupepsia.com/golf/" target="_blank" rel="noopener">Golf Sanctuary</a></li><li style="--i:9"><a href="https://eupepsia.com/the-farm/" target="_blank" rel="noopener">The Farm</a></li><li style="--i:10"><a href="https://eupepsia.com/#resorts" target="_blank" rel="noopener">The Village</a></li><li style="--i:11"><a href="https://eupepsia.com/apitherapy/" target="_blank" rel="noopener">The Hive</a></li></ul></nav></div>
 </div></main>
+<div id="peek" inert><div class="pbar">Eupepsia Fall Offers: Special offers and wellness gifts with every stay</div><div class="phead"><button class="pmenu" aria-label="Open menu" aria-controls="nav"><i></i><i></i><i></i></button><a href="https://eupepsia.com/" target="_blank" rel="noopener"><img src="images/logo.svg" alt="Eupepsia Wellness Resort" width="723" height="623"></a><a class="btn" href="https://bookings.eupepsia.com/" target="_blank" rel="noopener">Design my stay</a></div></div>
 <div class="below">
 <section id="story" aria-label="Move, nourish, be cared for"><div id="shot"><article class="panel" style="--sc:rgba(6,24,14,.72);--at:50%;--am:41%"><div class="pic"><img src="images/story1.webp" alt="A guest walking a forest path in morning light" width="2560" height="1440" loading="lazy" decoding="async"></div><h2 aria-label="Some inspire you to move, explore and reconnect with nature."><span aria-hidden="true"><i>Some inspire you</i></span><span aria-hidden="true"><i>to move, explore and</i></span><span aria-hidden="true"><i>reconnect with nature.</i></span></h2></article><article class="panel" style="--sc:rgba(6,22,20,.7);--at:50%;--am:62%"><div class="pic"><img class="wide" src="images/story2.webp" alt="Guests sharing a farm-to-table meal on the terrace" width="2560" height="1440" loading="lazy" decoding="async"></div><h2 aria-label="Some remind you how good nourishing food can taste."><span aria-hidden="true"><i>Some remind you</i></span><span aria-hidden="true"><i>how good nourishing</i></span><span aria-hidden="true"><i>food can taste.</i></span></h2></article><article class="panel" style="--sc:rgba(52,30,18,.66);--at:50%;--am:56%"><div class="pic"><img src="images/story3.webp" alt="A guest receiving a warm-oil massage" width="2560" height="1440" loading="lazy" decoding="async"></div><h2 aria-label="And how wonderful it feels to be genuinely cared for."><span aria-hidden="true"><i>And how wonderful</i></span><span aria-hidden="true"><i>it feels to be</i></span><span aria-hidden="true"><i>genuinely cared for.</i></span></h2></article><div id="veil"></div></div></section>
 <section class="said"><svg viewBox="2.98 6.9 114.04 73.3" aria-hidden="true"><path d="M30.65 7.9C45.38 7.9 57.32 19.84 57.32 34.57C57.32 55.47 42.96 67.4 27.31 77.95C25.54 79.15 23.33 77.15 24.35 75.26C26.81 70.73 28.49 66.06 28.91 61.18C14.99 60.28 3.98 48.71 3.98 34.57C3.98 19.84 15.92 7.9 30.65 7.9ZM89.35 7.9C104.08 7.9 116.02 19.84 116.02 34.57C116.02 55.47 101.66 67.4 86.02 77.95C84.24 79.15 82.03 77.15 83.05 75.26C85.51 70.73 87.2 66.06 87.61 61.18C73.69 60.28 62.68 48.71 62.68 34.57C62.68 19.84 74.62 7.9 89.35 7.9Z"/></svg><p>I spent a week at Eupepsia Wellness Resort in June, and while I don't say this lightly, it was life changing. I&nbsp;haven't felt this good in ten years. The Eupepsia team immediately makes you feel like part of the family… The&nbsp;surprising thing is that I have carried it home with me.</p><cite>Darlene W. · TripAdvisor</cite></section>
@@ -223,7 +237,7 @@ function ink(el){el.style.opacity='';if(!MOVES)return;play(el,words=>words.map((
 function fade(el,delay=0,y=14){el.style.opacity='';if(MOVES)el.animate([{opacity:0,transform:`translateY(${y}px)`},{opacity:1,transform:'none'}],{duration:450,delay,easing:'cubic-bezier(.2,.7,.3,1)',fill:'backwards'})}
 {
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
-const track=$('#track'),stage=$('#stage'),film=$('#film'),reel=$('#reel'),sky=$('#sky'),topw=$('#top'),copy=all('.copy'),peace=$('#peace'),ptxt=$('#peace .txt'),box=$('#box'),shade=$('#shade'),fade_=[$('header'),$('#bar'),shade];
+const peek=$('#peek'),track=$('#track'),stage=$('#stage'),film=$('#film'),reel=$('#reel'),sky=$('#sky'),topw=$('#top'),copy=all('.copy'),peace=$('#peace'),ptxt=$('#peace .txt'),box=$('#box'),shade=$('#shade'),fade_=[$('header'),$('#bar'),shade];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,FPS=30;
 const FXP=[.4,.45,.22,.46,.52],FXL=[.5,0,.5,.5,.5];let FX=FXL;   // where the screen looks when it is narrower than the film: upright phones, and the butterfly kept clear of the words
 const SKY=[[1.0,0.5,0.5,0.0,1.0],[1.0001,0.50006,0.50006,0.0,1.0],[1.0009,0.50044,0.50044,0.0,1.0],[1.0029,0.50143,0.50143,0.0,1.0],[1.0066,0.50329,0.50329,0.0,1.0],[1.0126,0.50621,0.50621,0.0,1.0],[1.0212,0.51036,0.51036,0.0,1.0],[1.0328,0.51586,0.51586,0.0,1.0],[1.0477,0.52278,0.52278,0.0,1.0],[1.0664,0.53114,0.53114,0.0,1.0],[1.0892,0.54093,0.54093,0.0,1.0],[1.1163,0.55208,0.55063,0.0,1.0],[1.1481,0.5645,0.55996,0.0,1.0],[1.185,0.57805,0.56969,0.0,1.0],[1.2273,0.5926,0.5797,0.0,1.0],[1.2754,0.60796,0.58985,0.0,1.0],[1.3296,0.62395,0.6,0.0,1.0],[1.3904,0.64039,0.61003,0.0,1.0],[1.4581,0.65709,0.61984,0.0,1.0],[1.5331,0.67387,0.62933,0.0,1.0],[1.6158,0.69056,0.63842,0.0,1.0],[1.7065,0.70701,0.64704,0.17,1.0],[1.8056,0.7225,0.65514,0.57,1.0],[1.9133,0.73335,0.66271,1.16,1.0],[2.0297,0.74339,0.66971,1.94,1.0],[2.155,0.75262,0.67615,2.89,1.0],[2.2891,0.76106,0.68203,3.98,1.0],[2.4319,0.76871,0.68737,5.2,1.0],[2.5831,0.77562,0.69219,6.52,1.0],[2.7422,0.78183,0.69651,7.93,1.0],[2.9085,0.78737,0.70038,9.4,1.0],[3.081,0.7923,0.70382,10.92,1.0],[3.2588,0.79667,0.70686,12.47,0.999],[3.4404,0.80052,0.70955,14.03,0.9832],[3.6243,0.80391,0.71191,15.57,0.9501],[3.8089,0.80687,0.71397,17.07,0.9022],[3.9922,0.80946,0.71578,18.53,0.8418],[4.1722,0.8117,0.71734,19.91,0.7713],[4.3469,0.81364,0.7187,21.2,0.693],[4.5142,0.81531,0.71986,22.38,0.6093],[4.6722,0.81673,0.72085,23.43,0.5227],[4.8189,0.81793,0.72169,24.33,0.4355],[4.9528,0.81893,0.72238,25.05,0.35],[5.0725,0.81974,0.72295,25.58,0.2686],[5.1771,0.82038,0.7234,25.91,0.1938],[5.2659,0.82086,0.72373,26.0,0.1278],[5.3388,0.82117,0.72395,26.0,0.0731],[5.3963,0.82133,0.72406,26.0,0.032],[5.4392,0.82135,0.72407,26.0,0.007],[5.4688,0.82135,0.72407,26.0,0.0],[5.4871,0.82135,0.72407,26.0,0.0],[5.4965,0.82135,0.72407,26.0,0.0],[5.4997,0.82135,0.72407,26.0,0.0],[5.5004,0.82135,0.72407,26.0,0.0],[5.5154,0.82135,0.72407,26.0,0.0],[5.5489,0.82135,0.72407,26.0,0.0],[5.5976,0.82135,0.72407,26.0,0.0],[5.6579,0.82135,0.72407,26.0,0.0],[5.7266,0.82135,0.72407,26.0,0.0],[5.8,0.82135,0.72407,26.0,0.0],[5.8749,0.82135,0.72407,26.0,0.0],[5.9476,0.82135,0.72407,26.0,0.0],[6.0149,0.82135,0.72407,26.0,0.0],[6.0732,0.82135,0.72407,26.0,0.0],[6.1191,0.82135,0.72407,26.0,0.0],[6.1492,0.82135,0.72407,26.0,0.0],[6.16,0.82135,0.72407,26.0,0.0]];                               // the first camera move, per frame: zoom, centre x, centre y, defocus, how much of the mountain is left
@@ -298,7 +312,7 @@ function go(to){
   if(trip){if(to==trip.to){trip.v.playbackRate=1.8;return}if(to==trip.from)return turn();return}
   if(to==at||to<0||to>LAST)return;if(calm||Math.abs(to-at)>1)return jump(to);
   const d=to>at?1:-1,k=d>0?at:to,v=d>0?X[k]:XR[k];need(to);
-  trip={from:at,to,k,d,v,prev:restOn(at),phase:'wait',seek:0,soft:true};at=to;landed=performance.now();words(-1);film.classList.remove('sun');sync();
+  trip={from:at,to,k,d,v,prev:restOn(at),phase:'wait',seek:0,soft:true};at=to;peekSet(false);landed=performance.now();words(-1);film.classList.remove('sun');sync();
   const n=restOn(to);if(n.src){n.pause();if(n.currentTime)n.currentTime=0}else want(n);
   if(trip.k==0&&d<0)sky.classList.remove('off');
   prime(trip)}
@@ -347,6 +361,7 @@ let wheelAt=0,size0=0,dir0=0,used=false,pass=false,sum=0;
 addEventListener('wheel',e=>{
   if(e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;
   const d=Math.sign(e.deltaY);if(!d)return;
+  if(open()){if(!e.target.closest('#panel'))e.preventDefault();return}
   const now=e.timeStamp,big=Math.abs(e.deltaY)*(e.deltaMode==1?30:1),fresh=now-wheelAt>150||d!=dir0||(big>size0*2+14&&now-landed>350&&!trip);
   wheelAt=now;dir0=d;size0=big;
   if(!edge()){used=true;pass=false;return}
@@ -368,8 +383,14 @@ addEventListener('keydown',e=>{
   if(!d||leaves(d))return;e.preventDefault();if(!e.repeat)step(d)});
 // anything else that moves the page (scrollbar, Home and End, coming back up from below) also ends on a step
 let idle,below=false,held=false,hold;
+// the header slides back in when scrolling up below the banner (the banner shows its own header, except beside Feel the peace)
+let lastY=scrollY,upBy=0,peekOn=false;
+function peekSet(on){if(on===peekOn)return;peekOn=on;peek.classList.toggle('show',on);peek.inert=!on}
+function peekScroll(){const y=scrollY,dy=y-lastY;lastY=y;
+  if((y<=floor()+H*.3&&!(LAST==4&&at==4&&!trip))||open()){upBy=0;return peekSet(false)}
+  if(dy>0){upBy=0;if(dy>2)peekSet(false)}else if(dy<0){upBy-=dy;if(upBy>6)peekSet(true)}}
 addEventListener('scroll',()=>{
-  const y=scrollY,f=floor();if(y>f+1){below=true;if(at!=LAST||trip)jump(LAST);return}
+  peekScroll();const y=scrollY,f=floor();if(y>f+1){below=true;if(at!=LAST||trip)jump(LAST);return}
   if(below){below=false;used=true;pass=false;held=true}if(held){clearTimeout(hold);hold=setTimeout(()=>held=false,300);return sync()}
   clearTimeout(idle);if(Math.abs(y-anchor(at))<2)return;if(performance.now()-wheelAt<200&&!pass)return sync();idle=setTimeout(()=>{if(scrollY>floor()+1)return;const k=Math.max(0,Math.min(LAST,Math.round((scrollY-track.offsetTop)/H)));if(k!=at)go(k);sync()},140)},{passive:true});
 // ---- start
@@ -383,8 +404,9 @@ document.addEventListener('visibilitychange',()=>{const n=trip?trip.v:restOn(at)
 requestAnimationFrame(tick);
 window.__film={get at(){return at},get trip(){return trip&&{from:trip.from,to:trip.to,phase:trip.phase,t:trip.v.currentTime,src:trip.v.dataset.src}},go,L,X,XR,D,step,get last(){return LAST}};
 
-const burger=$('#menu'),shut=$('#nav button'),menu=on=>{stage.classList.toggle('open',on);burger.setAttribute('aria-expanded',on);(on?shut:burger).focus({preventScroll:true})};
-burger.onclick=()=>menu(true);shut.onclick=$('#shut').onclick=()=>menu(false);addEventListener('keydown',e=>{if(e.key=='Escape'&&open())menu(false)});
+const burger=$('#menu'),pburger=$('#peek .pmenu'),shut=$('#nav button');let opener=burger;
+let lift;const menu=on=>{clearTimeout(lift);if(on)stage.style.zIndex=100;else lift=setTimeout(()=>{if(!open())stage.style.zIndex=''},650);stage.classList.toggle('open',on);document.documentElement.style.overflow=on?'hidden':'';if(on)peekSet(false);[burger,pburger].forEach(b=>b.setAttribute('aria-expanded',on));(on?shut:opener).focus({preventScroll:true})};
+burger.onclick=()=>{opener=burger;stage.classList.remove('deep');menu(true)};pburger.onclick=()=>{opener=pburger;stage.classList.add('deep');menu(true)};shut.onclick=$('#shut').onclick=()=>menu(false);addEventListener('keydown',e=>{if(e.key=='Escape'&&open())menu(false)});
 }
 
 // ---------------------------------------------------------------- everything below the film
