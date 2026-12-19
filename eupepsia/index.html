@@ -219,6 +219,105 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
   #spa .row{flex:none;width:100%;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px var(--side) 0;box-sizing:border-box}
   #spa figure{height:auto;width:min(78vw,640px);aspect-ratio:auto;overflow:visible;scroll-snap-align:center;background:none}#spa figure img{aspect-ratio:3/2;height:auto}
   #spa figcaption{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;margin-top:12px;font-size:18px;font-weight:300;color:#00ace0}}
+
+/* ---- Section 3: one day here. Geometry follows the 1920 x 6013 artboard through --x (screen width), type through --b */
+#s3{--x:calc(100vw/1920);--g:max(24px,calc(210*var(--x)));position:relative;color:#7c7c7c;background:#fff;line-height:1.2}
+#s3 p,#s3 h2,#s3 h3,#s3 figure,#s3 blockquote{margin:0;padding:0}
+#s3 p{text-wrap:wrap}
+#s3 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#s3 .eye{font-size:max(15px,calc(25*var(--b)));font-weight:400;line-height:1.2;color:#7c7c7c;letter-spacing:0;text-transform:none}
+#s3 h2{margin-top:calc(22.6*var(--b));font-size:max(28px,calc(54*var(--b)));font-weight:300;line-height:1.15;letter-spacing:0;color:#7c7c7c;text-wrap:wrap}
+#s3 h2 b{display:block;font-weight:500;color:#00ace0}
+#s3 .run{font-size:max(16px,calc(22*var(--b)));font-weight:300;line-height:1.2;color:#7c7c7c}
+#s3 h2+.run{margin-top:calc(34.5*var(--b))}
+#s3 figure{position:relative;overflow:hidden}
+#s3 figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* a. the split: grey words on the left, the pool at sunset on the right */
+#s3 .s3a{position:relative;display:flex;align-items:center;min-height:100svh;background:#f4f4f4}
+#s3 .s3a .txt{position:relative;z-index:1;box-sizing:border-box;width:50%;padding:calc(90*var(--b)) calc(40*var(--x)) calc(90*var(--b)) var(--g)}
+#s3 .s3a .run{max-width:27.41em}
+#s3 .btn.blue{margin-top:calc(48.8*var(--b));position:relative;overflow:hidden;border-color:#00ace0;color:#00ace0;transition:color .35s}
+#s3 .btn.blue::before{content:"";position:absolute;inset:0;background:#00ace0;transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+#s3 .btn.blue span{position:relative}
+#s3 .btn.blue:hover,#s3 .btn.blue:focus-visible{background:none;color:#fff}
+#s3 .btn.blue:hover::before,#s3 .btn.blue:focus-visible::before{transform:none;transform-origin:0 50%}
+#s3 .s3a figure{position:absolute;left:50%;right:0;top:0;bottom:0}
+#s3 .s3a img{object-position:50% 50%}
+/* b. the mountains at first light, the words in the sky */
+#s3 .s3b{position:relative;z-index:1;height:100svh;min-height:calc(720*var(--b));overflow:hidden;background:#d9d2c4}
+#s3 .s3b figure{position:absolute;inset:0}
+#s3 .s3b img{object-position:79% 50%;transform-origin:28% 30%}
+#s3 .s3b i{position:absolute;inset:0;pointer-events:none;opacity:0}
+#s3 .s3b .glow{background:radial-gradient(ellipse 58% 62% at 24% 26%,rgba(255,238,218,.62),rgba(255,238,218,0) 72%)}
+#s3 .s3b .veil{background:#141615}
+#s3 .s3b .txt{position:relative;padding:calc(238*var(--b)) 0 0 var(--g);width:calc(860*var(--b) + var(--g))}
+#s3 .s3b .run{max-width:27.82em}
+/* c. the collage: three photos and the three words between them */
+#s3 .s3c{position:relative;z-index:2;height:calc(1686.2*var(--x))}
+#s3 .s3c figure{position:absolute;background:#e8ebe4}
+#s3 .s3c img{scale:1.08;transition:scale 1.1s cubic-bezier(.22,1,.36,1)}
+#s3 .s3c figure:hover img{scale:1.13}
+#s3 .f1{left:calc(844.7*var(--x));top:calc(-113.8*var(--x));width:calc(865.3*var(--x));height:calc(757.1*var(--x))}
+#s3 .f2{z-index:1;left:calc(206.3*var(--x));top:calc(370.5*var(--x));width:calc(747.8*var(--x));height:calc(654.3*var(--x))}
+#s3 .f3{left:calc(954.1*var(--x));top:calc(1024.8*var(--x));width:calc(755.9*var(--x));height:calc(661.4*var(--x))}
+#s3 .word{position:absolute;font-size:max(15px,calc(38.8*var(--x)));font-weight:500;line-height:1;letter-spacing:.585em;color:#7c7c7c;text-transform:uppercase;white-space:nowrap}
+#s3 .word span{display:inline-block}
+#s3 .w1{left:calc(383.4*var(--x));top:calc(171.2*var(--x))}
+#s3 .w2{left:calc(1200.2*var(--x));top:calc(826.7*var(--x))}
+#s3 .w3{left:calc(343.2*var(--x));top:calc(1315.8*var(--x))}
+/* d. two columns */
+#s3 .s3d{display:grid;grid-template-columns:calc(1030.1*var(--x) - var(--g)) minmax(0,1fr);padding:calc(121.8*var(--x)) calc(170*var(--x)) calc(132.4*var(--x)) var(--g)}
+#s3 .s3d p{font-size:max(15px,calc(22*var(--b)));font-weight:300;line-height:1.2;color:#7c7c7c}
+#s3 .s3d p:first-child{max-width:min(30.45em,calc(880*var(--x) - var(--g)))}
+#s3 .s3d p+p{max-width:30.77em}
+/* e. the forest trail, white words low on the left */
+#s3 .s3e{position:relative;display:flex;align-items:flex-end;height:100svh;min-height:calc(720*var(--b));overflow:hidden;background:#2f3d25}
+#s3 .s3e figure{position:absolute;inset:0}
+#s3 .s3e img{transform-origin:64% 62%}
+#s3 .s3e figure::after{content:"";position:absolute;inset:0;background:linear-gradient(72deg,rgba(8,14,6,.3) 0%,rgba(8,14,6,.12) 30%,rgba(8,14,6,0) 50%)}
+#s3 .s3e p{position:relative;z-index:1;width:19.64em;margin:0 0 calc(186.3*var(--b)) var(--g);font-size:max(16px,calc(22*var(--b)));font-weight:300;line-height:1.2;color:#fff}
+/* f. Stefanie's words */
+#s3 .s3f{overflow:visible;padding:calc(118.9*var(--x)) var(--g) calc(211.5*var(--x));text-align:center}
+#s3 .s3f svg{display:block;width:max(64px,calc(114*var(--b)));margin:0 auto;fill:none;stroke:#00ace0;stroke-width:2;overflow:visible}
+#s3 .s3f p{max-width:36.72em;margin:calc(50.6*var(--b)) auto 0;font-size:max(18px,calc(25*var(--b)));font-weight:400;line-height:1.242;color:#7c7c7c}
+#s3 .s3f figcaption{margin-top:calc(35*var(--b));font-size:max(19px,calc(30.5*var(--b)));font-weight:500;line-height:1.2;color:#00ace0}
+/* phones, tablets upright and narrow windows: the same story, one thing after another */
+@media not all and (min-width:900px) and (min-aspect-ratio:21/20){
+#s3{--g:24px}
+#s3 br.d{display:none}
+#s3 p{text-wrap:pretty}
+#s3 .eye{font-size:15px}
+#s3 h2{margin-top:12px;font-size:clamp(28px,7.4vw,40px)}
+#s3 .run{font-size:16px;line-height:1.5}
+#s3 h2+.run{margin-top:18px}
+#s3 .s3a{flex-direction:column;align-items:stretch;min-height:0}
+#s3 .s3a figure{position:relative;left:auto;right:auto;top:auto;bottom:auto;order:-1;width:100%;aspect-ratio:4/5;max-height:80svh}
+#s3 .s3a .txt{width:auto;padding:44px var(--g) 52px}
+#s3 .s3a .run,#s3 .s3b .run{max-width:560px}
+#s3 .btn.blue{margin-top:28px}
+#s3 .s3b{height:auto;min-height:max(92svh,560px)}
+#s3 .s3b img{object-position:34% 50%}
+#s3 .s3b .txt{width:auto;max-width:560px;padding:64px var(--g) 0}
+#s3 .s3c{height:auto;display:flex;flex-direction:column;padding:48px 0 0}
+#s3 .s3c figure{position:relative;left:auto;top:auto;height:auto;aspect-ratio:865/757}
+#s3 .word{position:relative;left:auto;top:auto;font-size:clamp(17px,5vw,26px)}
+#s3 .w1{align-self:center;margin:0 0 30px}
+#s3 .f1{align-self:flex-end;width:78vw;margin-right:var(--g)}
+#s3 .f2{width:70vw;margin:-15vw 0 0 var(--g)}
+#s3 .w2{align-self:flex-end;margin:36px var(--g) 30px 0}
+#s3 .f3{align-self:flex-end;width:70vw;margin-right:var(--g)}
+#s3 .w3{align-self:flex-start;margin:36px 0 0 var(--g)}
+#s3 .s3d{display:block;padding:48px var(--g) 56px}
+#s3 .s3d p{max-width:620px!important;font-size:16px;line-height:1.5}
+#s3 .s3d p+p{margin-top:1em}
+#s3 .s3e{height:auto;min-height:max(88svh,520px)}
+#s3 .s3e img{object-position:64% 50%}
+#s3 .s3e figure::after{background:linear-gradient(0deg,rgba(8,14,6,.62) 0%,rgba(8,14,6,.25) 42%,rgba(8,14,6,0) 62%)}
+#s3 .s3e p{width:auto;max-width:420px;margin:0 var(--g) 44px;font-size:16px;line-height:1.5}
+#s3 .s3f{padding:64px var(--g) 88px}
+#s3 .s3f p{margin-top:28px;max-width:640px;font-size:18px;line-height:1.45}
+#s3 .s3f figcaption{margin-top:20px;font-size:19px}
+}
 </style>
 </head><body>
 <main id="track"><div id="stage">
@@ -254,6 +353,31 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 <div class="cap" aria-hidden="true"><p class="on">The endless-stream hydrotherapy pool.</p><p>The jacuzzi, with the valley in the windows.</p><p>The halo-therapy Himalayan salt chalet.</p><p>The heated stone lounges.</p></div><i class="rule" aria-hidden="true"></i>
 <div class="row"><figure><img src="images/spa-pool.webp" alt="A guest resting in the endless-stream hydrotherapy pool, sunlit windows behind" width="1200" height="800" loading="lazy" decoding="async"><figcaption>The endless-stream hydrotherapy pool.</figcaption></figure><figure><img src="images/spa-jacuzzi.webp" alt="A guest relaxing in the jacuzzi, green valley in the windows" width="1200" height="800" loading="lazy" decoding="async"><figcaption>The jacuzzi, with the valley in the windows.</figcaption></figure><figure><img src="images/spa-salt.webp" alt="A guest in a robe resting in the glowing Himalayan salt chalet" width="1200" height="800" loading="lazy" decoding="async"><figcaption>The halo-therapy Himalayan salt chalet.</figcaption></figure><figure><img src="images/spa-lounge.webp" alt="Two guests in robes resting on the heated stone lounges" width="1200" height="800" loading="lazy" decoding="async"><figcaption>The heated stone lounges.</figcaption></figure></div>
 </div></section>
+<section id="s3" aria-label="Every journey is personal">
+<div class="s3a">
+<div class="txt"><p class="eye">Every Journey is Personal</p><h2><b>Feel understood.</b>Discover your retreat</h2><p class="run">Each guest comes to Eupepsia for a different reason.<br class="d"> Every retreat, therapy and meal is thoughtfully designed around you. Select a retreat to see whether it sounds like where you are right now. And if you're not sure, that's genuinely fine: choosing together is what our wellness advisors are for.</p><a class="btn blue" href="https://eupepsia.com/#retreats" target="_blank" rel="noopener"><span>Explore retreats</span></a></div>
+<figure><img src="images/s3-pool.webp" alt="A guest resting in the outdoor pool, watching the sun set over the trees" width="1400" height="1575" loading="lazy" decoding="async"></figure>
+</div>
+<div class="s3b">
+<figure><img src="images/s3-dawn.webp" alt="Morning haze over the Blue Ridge Mountains, seen from the resort" width="4000" height="1746" loading="lazy" decoding="async"><i class="glow"></i><i class="veil"></i></figure>
+<div class="txt"><p class="eye">One Day Here · Morning</p><h2><b>Feel alive.</b>Move the way you love to move</h2><p class="run">The mountains wake slowly. Mist lifts off the valley,<br class="d"> the farm stirs, and some of the purest air in the country fills your first breath of the day.</p></div>
+</div>
+<div class="s3c">
+<h3 class="sr">Morning movement, your way</h3>
+<p class="word w1" aria-hidden="true">Morning</p>
+<figure class="f1"><img src="images/s3-forest.webp" alt="A small group on a guided hike, stopped at a trail sign in the woods" width="1100" height="733" loading="lazy" decoding="async"></figure>
+<figure class="f2"><img src="images/s3-bikes.webp" alt="Guests pedalling the hydro spa bikes, the endless-stream pool behind them" width="1400" height="1225" loading="lazy" decoding="async"></figure>
+<p class="word w2" aria-hidden="true">Movement</p>
+<figure class="f3"><img src="images/s3-gym.webp" alt="A trainer guiding a guest through a resistance-band exercise in the gym" width="1400" height="1225" loading="lazy" decoding="async"></figure>
+<p class="word w3" aria-hidden="true">Your way</p>
+</div>
+<div class="s3d"><p>The gym is serious in the fullest sense: a functional-training zone, cardio machines, an agility area, and an obstacle course with climbing wall, ropes, cargo net and parallel bars. Guests call it a playground for grown-ups. Every morning opens with a group functional-fitness circuit, every level welcome, and one-on-one personal training is there whenever you want it.</p><p>Then movement takes to the water: hydro spa bikes, underwater treadmills, and the endless-stream pool, where you walk or row against a current that meets you at your own level. And there's the multi-purpose sports hall: a full indoor court for pickleball, tennis, badminton, basketball, volleyball and ping pong. With no more than eighteen guests sharing the resort, you'll always find a willing partner or team.</p></div>
+<div class="s3e">
+<figure><img src="images/s3-trail.webp" alt="Guests on a guided hike, walking a woodland trail in single file" width="2560" height="1440" loading="lazy" decoding="async"></figure>
+<p>And beyond the walls, 256 acres of farm and woodland. Daily guided hikes lead to waterfalls, scenic overlooks and a treehouse on the trail; hybrid and mountain bikes slice through the crisp mountain air; the walking labyrinth turns a stroll into meditation.</p>
+</div>
+<figure class="s3f"><svg viewBox="2.98 6.9 114.04 73.3" aria-hidden="true"><path d="M30.65 7.9C45.38 7.9 57.32 19.84 57.32 34.57C57.32 55.47 42.96 67.4 27.31 77.95C25.54 79.15 23.33 77.15 24.35 75.26C26.81 70.73 28.49 66.06 28.91 61.18C14.99 60.28 3.98 48.71 3.98 34.57C3.98 19.84 15.92 7.9 30.65 7.9Z"/><path d="M89.35 7.9C104.08 7.9 116.02 19.84 116.02 34.57C116.02 55.47 101.66 67.4 86.02 77.95C84.24 79.15 82.03 77.15 83.05 75.26C85.51 70.73 87.2 66.06 87.61 61.18C73.69 60.28 62.68 48.71 62.68 34.57C62.68 19.84 74.62 7.9 89.35 7.9Z"/></svg><blockquote><p>Eupepsia is my go-to sanctuary — this was my 9th visit, and every time, it feels like a completely new experience. Each season brings something different, but the heart of this place never changes. It's all about healing, balance, and focusing on what truly matters in life.</p></blockquote><figcaption>Stefanie</figcaption></figure>
+</section>
 
 </div>
 
@@ -598,5 +722,70 @@ if(MOVES){
   figs.forEach(f=>{const im=f.querySelector('img');im.loading='eager'});   // the photos are needed the moment they rise in
   cur=goal=goalNow();size();
 }}
+</script>
+<script>
+// ---- Section 3: one day here, from first light to the forest trail. Every move follows the scroll and runs both ways,
+// apart from the reveals, which play once. Nothing moves for people who ask for less motion.
+{const S=document.getElementById('s3');
+if(S&&MOVES){
+const q=x=>S.querySelector(x),qa=x=>[...S.querySelectorAll(x)];
+const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>{x=cl(x);return x*x*(3-2*x)},out=x=>1-Math.pow(1-cl(x),3);
+const fine=matchMedia('(hover:hover) and (pointer:fine)');
+const pool=q('.s3a figure'),poolImg=pool.querySelector('img'),dawn=q('.s3b'),dawnImg=dawn.querySelector('img'),glow=q('.s3b .glow'),veil=q('.s3b .veil'),
+  frames=qa('.s3c figure').map((f,n)=>({f,i:f.querySelector('img'),d:[.9,-.75,.9][n]})),coll=q('.s3c'),trail=q('.s3e'),trailImg=trail.querySelector('img'),quote=q('.s3f');
+// the three words: each letter in its own box, so the word can breathe out as it comes up the screen
+const words=qa('.word').map(w=>{const t=w.textContent.trim().toUpperCase();w.textContent='';const ls=[...t].map(c=>{const e=document.createElement('span');e.textContent=c==' '?'\u00a0':c;w.append(e);return e});return{w,ls,cx:[],mid:0}});
+const measure=()=>{for(const o of words){o.cx=o.ls.map(e=>e.offsetLeft+e.offsetWidth/2);o.mid=(o.cx[0]+o.cx[o.cx.length-1])/2}};
+// ---- reveals that play once: the pool opens from the dividing line like a window; the collage photos rise into their frames
+const once=[];
+const hide=(el,how)=>{if(el.getBoundingClientRect().top<innerHeight*.86)return false;el.style.clipPath=how;return true};
+const show=(el,how,img,from,to,ms=1400)=>{el.animate([{clipPath:how},{clipPath:'inset(0 0 0 0)'}],{duration:ms,easing:'cubic-bezier(.65,0,.2,1)'}).finished.then(()=>{},()=>{});el.style.clipPath='';
+  if(img)img.animate([{scale:from},{scale:to}],{duration:ms+1000,easing:'cubic-bezier(.22,1,.36,1)'})};
+// each reveal waits for its element; if a fast jump carries it past the screen unseen, it is simply shown
+const watch=(el,f,margin='0px 0px -14% 0px',plain=()=>{el.style.clipPath='';el.style.opacity=''})=>{const j={el,plain,done:0},o=new IntersectionObserver(([e])=>{if(!e.isIntersecting||j.done)return;j.done=1;o.disconnect();f()},{rootMargin:margin});j.o=o;o.observe(el);once.push(j)};
+// pool and its words
+{const [eye,h,run,btn]=q('.s3a .txt').children,txt=[eye,h,run,btn];
+ if(hide(pool,'inset(0 100% 0 0)')){txt.forEach(x=>x.style.opacity=0);
+  watch(pool,()=>{show(pool,'inset(0 100% 0 0)',poolImg,1.16,1,1500);fade(eye,250,10);rise(h,360);fade(run,700);fade(btn,860)},undefined,()=>{pool.style.clipPath='';txt.forEach(x=>x.style.opacity='')})}}
+// the words in the sky wait until the light has come up
+{const t=q('.s3b .txt'),[eye,h,run]=t.children;if(t.getBoundingClientRect().top>innerHeight*.9){[eye,h,run].forEach(x=>x.style.opacity=0);
+  watch(t,()=>{fade(eye,0,10);rise(h,110);fade(run,460)},'0px 0px -34% 0px',()=>[eye,h,run].forEach(x=>x.style.opacity=''))}}
+for(const o of frames){if(hide(o.f,'inset(100% 0 0 0)'))watch(o.f,()=>show(o.f,'inset(100% 0 0 0)',o.i,1.3,1.08,1500),'0px 0px -10% 0px')}
+qa('.s3d p').forEach((p,n)=>{if(p.getBoundingClientRect().top>innerHeight*.9){p.style.opacity=0;watch(p,()=>fade(p,n*160,18))}});
+{const p=q('.s3e p');if(p.getBoundingClientRect().top>innerHeight*.9){p.style.opacity=0;watch(p,()=>rise(p,0),'0px 0px -8% 0px')}}
+// Stefanie: the quote marks draw themselves, then her words ink in, then her name
+{const paths=qa('.s3f path'),p=q('.s3f p'),c=q('.s3f figcaption');
+ if(quote.getBoundingClientRect().top>innerHeight*.9){p.style.opacity=0;c.style.opacity=0;paths.forEach(x=>{const L=x.getTotalLength();x.style.strokeDasharray=L;x.style.strokeDashoffset=L});
+  watch(quote,()=>{paths.forEach((x,n)=>x.animate([{strokeDashoffset:x.style.strokeDashoffset},{strokeDashoffset:0}],{duration:1300,delay:n*180,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'}).finished.then(()=>{x.style.strokeDasharray='';x.style.strokeDashoffset=''},()=>{}));
+   setTimeout(()=>{ink(p)},520);fade(c,1500,8)},'0px 0px -18% 0px',()=>{p.style.opacity=c.style.opacity='';paths.forEach(x=>{x.style.strokeDasharray=x.style.strokeDashoffset=''})})}}
+// load the photos before they are needed, so a reveal never opens on an empty frame
+{const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('img').forEach(i=>{i.loading='eager';i.decode?.().catch(()=>{})});o.unobserve(e.target)}}),{rootMargin:'160% 0px'});qa('.s3a,.s3b,.s3c,.s3e').forEach(x=>o.observe(x))}
+// ---- the moves that follow the scroll
+let mx=0,my=0,tx=0,ty=0,pend=0;
+coll.addEventListener('pointermove',e=>{if(!fine.matches)return;const r=coll.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/Math.max(1,Math.min(r.height,innerHeight))*2-1;ty=Math.max(-1,Math.min(1,ty));wake()});
+coll.addEventListener('pointerleave',()=>{tx=ty=0;wake()});
+function draw(){pend=0;let more=0;const vh=innerHeight;
+  // a jump can carry a reveal past the screen before it ever plays: just show it
+  for(const j of once)if(!j.done&&j.el.getBoundingClientRect().bottom<0){j.done=1;j.o.disconnect();j.plain()}
+  // the pool drifts a little slower than the page
+  {const F=pool.getBoundingClientRect();if(F.bottom>0&&F.top<vh){const p=cl((vh-F.top)/(vh+F.height));poolImg.style.translate=`0 ${((p-.5)*.08*F.height).toFixed(1)}px`}}
+  // first light: the valley comes out of the half dark, the haze warms and the view settles as the section rises
+  {const F=dawn.getBoundingClientRect();if(F.bottom>0&&F.top<vh){const p=cl((vh-F.top)/vh);
+    veil.style.opacity=(.4*(1-ez(p/.62))).toFixed(3);glow.style.opacity=(.75*ez((p-.12)/.7)).toFixed(3);
+    dawnImg.style.transform=`translateY(${(Math.max(0,-F.top)*.3).toFixed(1)}px) scale(${(1.15-.15*out(p)).toFixed(4)})`}}
+  // the collage: each photo moves inside its frame at its own depth, and leans a little away from the pointer
+  mx+=(tx-mx)*.08;my+=(ty-my)*.08;if(Math.abs(tx-mx)+Math.abs(ty-my)>.002)more=1;
+  for(const o of frames){const F=o.f.getBoundingClientRect();if(F.bottom<0||F.top>vh)continue;const p=cl((vh-F.top)/(vh+F.height));
+    o.i.style.translate=`${(-mx*.015*F.width).toFixed(1)}px ${((p-.5)*2*.027*F.height*o.d-my*.008*F.height).toFixed(1)}px`}
+  // the words breathe out: the letters gather in the middle and spread to their places
+  for(const o of words){const r=o.w.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)continue;const p=cl((vh*1.02-r.top)/(vh*.3)),k=out(p);
+    o.ls.forEach((e,n)=>{e.style.transform=k>=1?'':`translateX(${((o.mid-o.cx[n])*(1-k)*.74).toFixed(1)}px)`;e.style.opacity=k>=1?'':ez(p*1.5-n*.035).toFixed(3)})}
+  // the trail: it drifts in a little slower than the page, sits exactly as drawn when it fills the screen, then walks you in as it leaves
+  {const F=trail.getBoundingClientRect();if(F.bottom>0&&F.top<vh){const p=cl((vh-F.top)/(vh+F.height));trailImg.style.translate=`0 ${((p-.5)*.08*F.height).toFixed(1)}px`;trailImg.style.scale=(1+.12*ez((p-.5)*2)).toFixed(4)}}
+  if(more)wake()}
+function wake(){if(!pend){pend=1;requestAnimationFrame(draw)}}
+addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{measure();wake()});
+document.fonts?.ready.then(()=>{measure();wake()});measure();draw();
+window.__s3={draw,measure,words}}}
 </script>
 </body></html>
