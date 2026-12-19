@@ -259,7 +259,7 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s3 .s3b .run{max-width:27.82em}
 /* c. the collage, on one screen that holds still while it builds: forest high on the left, the bikes low in the middle overlapping it,
    the gym high on the right touching the bikes at one corner. The words sit in the gaps, so the eye zigzags against the photos */
-#s3 .s3c{position:relative;z-index:2;height:calc(100svh + 200svh)}
+#s3 .s3c{position:relative;z-index:2;height:calc(100svh + 340svh)}
 #s3 .s3c .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #s3 .s3c .comp{position:absolute;left:50%;top:50%;width:calc(1920*var(--b));height:calc(1080*var(--b));translate:-50% -50%}
 #s3 .s3c figure{position:absolute;background:#e8ebe4}
@@ -272,7 +272,10 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s3 .w1{left:calc(210*var(--b));width:calc(460*var(--b));top:calc(792*var(--b))}
 #s3 .w2{left:calc(750*var(--b));width:calc(440*var(--b));top:calc(302*var(--b))}
 #s3 .w3{left:calc(1190*var(--b));width:calc(520*var(--b));top:calc(757*var(--b))}
-@media(prefers-reduced-motion:reduce){#s3 .s3c{height:auto}#s3 .s3c .stage{position:relative;height:calc(1080*var(--b))}}
+/* then the photos and words leave to the left and the two paragraphs come in from the right, on the same screen */
+#s3 .s3c .s3d{position:absolute;left:0;right:0;top:50%;translate:0 -50%;padding:0 calc(170*var(--x)) 0 var(--g)}
+@media(prefers-reduced-motion:reduce){#s3 .s3c{height:auto}#s3 .s3c .stage{position:relative;height:auto}#s3 .s3c .comp{position:relative;left:50%;top:0;translate:-50% 0}
+  #s3 .s3c .s3d{position:static;translate:none;padding:calc(30*var(--b)) calc(170*var(--x)) calc(132.4*var(--x)) var(--g)}}
 /* d. two columns */
 #s3 .s3d{display:grid;grid-template-columns:calc(1030.1*var(--x) - var(--g)) minmax(0,1fr);padding:calc(30*var(--b)) calc(170*var(--x)) calc(132.4*var(--x)) var(--g)}
 #s3 .s3d p{font-size:max(15px,calc(22*var(--b)));font-weight:300;line-height:1.2;color:#7c7c7c}
@@ -318,7 +321,7 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s3 .w2{align-self:flex-end;margin:36px var(--g) 30px 0}
 #s3 .f3{align-self:flex-end;width:70vw;margin-right:var(--g)}
 #s3 .w3{align-self:flex-start;margin:36px 0 0 var(--g)}
-#s3 .s3d{display:block;padding:48px var(--g) 56px}
+#s3 .s3d,#s3 .s3c .s3d{display:block;position:static;translate:none;padding:48px var(--g) 56px}
 #s3 .s3d p{max-width:620px!important;font-size:16px;line-height:1.5}
 #s3 .s3d p+p{margin-top:1em}
 #s3 .s3e{height:auto;min-height:max(88svh,520px)}
@@ -382,9 +385,10 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 <p class="word w2" aria-hidden="true">Movement</p>
 <figure class="f3"><img src="images/s3-gym.webp" alt="A trainer guiding a guest through a resistance-band exercise in the gym" width="1400" height="1225" loading="lazy" decoding="async"></figure>
 <p class="word w3" aria-hidden="true">Your way</p>
-</div></div>
 </div>
 <div class="s3d"><p>The gym is serious in the fullest sense: a functional-training zone, cardio machines, an agility area, and an obstacle course with climbing wall, ropes, cargo net and parallel bars. Guests call it a playground for grown-ups. Every morning opens with a group functional-fitness circuit, every level welcome, and one-on-one personal training is there whenever you want it.</p><p>Then movement takes to the water: hydro spa bikes, underwater treadmills, and the endless-stream pool, where you walk or row against a current that meets you at your own level. And there's the multi-purpose sports hall: a full indoor court for pickleball, tennis, badminton, basketball, volleyball and ping pong. With no more than eighteen guests sharing the resort, you'll always find a willing partner or team.</p></div>
+</div>
+</div>
 <div class="s3e">
 <figure><img src="images/s3-trail.webp" alt="Guests on a guided hike, walking a woodland trail in single file" width="2560" height="1440" loading="lazy" decoding="async"></figure>
 <p>And beyond the walls, 256 acres of farm and woodland. Daily guided hikes lead to waterfalls, scenic overlooks and a treehouse on the trail; hybrid and mountain bikes slice through the crisp mountain air; the walking labyrinth turns a stroll into meditation.</p>
@@ -758,9 +762,9 @@ const q=x=>S.querySelector(x),qa=x=>[...S.querySelectorAll(x)];
 const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>{x=cl(x);return x*x*(3-2*x)},out=x=>1-Math.pow(1-cl(x),3);
 const fine=matchMedia('(hover:hover) and (pointer:fine)'),wideMQ=matchMedia('(min-width:900px) and (min-aspect-ratio:21/20)'),joined=S.classList.contains('joined');
 const pool=q('.s3a figure'),poolImg=pool.querySelector('img'),dawn=q('.s3b'),dawnImg=dawn.querySelector('img'),glow=q('.s3b .glow'),veil=q('.s3b .veil'),
-  frames=qa('.s3c figure').map((f,n)=>({f,i:f.querySelector('img'),d:[.9,-.75,.9][n],w:[[.17,.42,1],[.37,.61,1],[.56,.8,-1]][n],hv:0,on:0})),coll=q('.s3c'),comp=q('.s3c .comp'),sA=q('.s3a'),trail=q('.s3e'),trailImg=trail.querySelector('img'),quote=q('.s3f');
+  frames=qa('.s3c figure').map((f,n)=>({f,i:f.querySelector('img'),d:[.9,-.75,.9][n],w:[[.116,.286,1],[.252,.416,1],[.382,.545,-1]][n],x:[0,2,4][n],hv:0,on:0})),coll=q('.s3c'),comp=q('.s3c .comp'),sA=q('.s3a'),paras=qa('.s3d p'),trail=q('.s3e'),trailImg=trail.querySelector('img'),quote=q('.s3f');
 // the three words: each letter in its own box, so the word can breathe out as it comes up the screen
-const words=qa('.word').map(w=>{const t=w.textContent.trim().toUpperCase();w.textContent='';const ls=[...t].map(c=>{const e=document.createElement('span');e.textContent=c==' '?'\u00a0':c;w.append(e);return e});return{w,ls,cx:[],mid:0,at:{w1:[.25,.47],w2:[.45,.66],w3:[.64,.85]}[[...w.classList].find(c=>/^w\d$/.test(c))]}});
+const words=qa('.word').map(w=>{const t=w.textContent.trim().toUpperCase();w.textContent='';const ls=[...t].map(c=>{const e=document.createElement('span');e.textContent=c==' '?'\u00a0':c;w.append(e);return e});return{w,ls,cx:[],mid:0,x:{w1:1,w2:3,w3:5}[[...w.classList].find(c=>/^w\d$/.test(c))],at:{w1:[.17,.32],w2:[.307,.45],w3:[.436,.58]}[[...w.classList].find(c=>/^w\d$/.test(c))]}});
 const measure=()=>{for(const o of words){o.cx=o.ls.map(e=>e.offsetLeft+e.offsetWidth/2);o.mid=(o.cx[0]+o.cx[o.cx.length-1])/2}};
 // ---- reveals that play once: the pool opens from the dividing line like a window; the collage photos rise into their frames
 const once=[];
@@ -781,8 +785,8 @@ else{const [eye,h,run,btn]=ptxt,txt=ptxt;
 // on phones the collage photos rise in one by one as they arrive; on wide screens the pinned collage builds with the scroll instead (below)
 const pinned=()=>wideMQ.matches&&getComputedStyle(q('.s3c .stage')).position=='sticky';let wasPinned=false,cu=-1,gu=0;
 if(!pinned())for(const o of frames){if(hide(o.f,'inset(100% 0 0 0)'))watch(o.f,()=>show(o.f,'inset(100% 0 0 0)',o.i,1.3,1.08,1500),'0px 0px -10% 0px')}
+if(!pinned())paras.forEach((p,n)=>{if(p.getBoundingClientRect().top>innerHeight*.9){p.style.opacity=0;watch(p,()=>fade(p,n*160,18))}});
 frames.forEach(o=>{o.f.addEventListener('pointerenter',()=>{if(fine.matches){o.on=1;wake()}});o.f.addEventListener('pointerleave',()=>{o.on=0;wake()})});
-qa('.s3d p').forEach((p,n)=>{if(p.getBoundingClientRect().top>innerHeight*.9){p.style.opacity=0;watch(p,()=>fade(p,n*160,18))}});
 {const p=q('.s3e p');if(p.getBoundingClientRect().top>innerHeight*.9){p.style.opacity=0;watch(p,()=>rise(p,0),'0px 0px -8% 0px')}}
 // Stefanie: the quote marks draw themselves, then her words ink in, then her name
 {const paths=qa('.s3f path'),p=q('.s3f p'),c=q('.s3f figcaption');
@@ -813,20 +817,22 @@ function draw(){pend=0;let more=0;const vh=innerHeight;
   if(pin){if(near){
     // the pinned collage, one scroll from the moment it enters to the moment it leaves (u 0 to 1; it holds still from u = 1/3).
     // The forest rises in with MORNING, the bikes rise over its corner with MOVEMENT, the gym drops in from above until its corner meets the bikes, with YOUR WAY.
-    // Then the three hold together and drift gently sideways while each photo moves inside its frame at its own depth
+    // Then the three hold together and drift gently sideways while each photo moves inside its frame at its own depth.
+    // Then they all slide away to the left and fade, leftmost first, and the two paragraphs come in from the right and settle
     gu=cl((vh-C.top)/C.height);if(cu<0)cu=gu;cu+=(gu-cu)*.14;if(Math.abs(gu-cu)>.0004)more=1;else cu=gu;
-    const u=cu,b=comp.offsetHeight/1080,hold=cl((u-1/3)/(2/3));
+    const u=cu,b=comp.offsetHeight/1080,W=innerWidth,hold=cl((u-.227)/(.66-.227)),go=x=>{const t=cl((u-.655-x*.01)/.085);return t*t*t*(t*(6*t-15)+10)};
     comp.style.transform=`translateX(${((.5-hold)*44*b).toFixed(1)}px)`;
     for(const o of frames){const[a,z,dir]=o.w,t=cl((u-a)/(z-a)),e=t*t*t*(t*(6*t-15)+10),h=o.f.offsetHeight,w=o.f.offsetWidth;
       o.hv+=(o.on-o.hv)*.1;if(Math.abs(o.on-o.hv)>.002)more=1;
       o.f.style.clipPath=e>=1?'':dir>0?`inset(${((1-e)*100).toFixed(2)}% 0 0 0)`:`inset(0 0 ${((1-e)*100).toFixed(2)}% 0)`;
-      o.f.style.transform=e>=1?'':`translateY(${(dir*(1-e)*120*b).toFixed(1)}px)`;
+      const out_=go(o.x);o.f.style.transform=e>=1&&!out_?'':`translateX(${(-out_*.5*W).toFixed(1)}px) translateY(${(dir*(1-e)*120*b).toFixed(1)}px)`;o.f.style.opacity=out_?(1-out_).toFixed(3):'';
       o.i.style.scale=(1.24-.18*e+.05*o.hv).toFixed(4);
       o.i.style.translate=`${(-mx*.012*w).toFixed(1)}px ${((hold-.5)*2*.018*h*o.d-my*.008*h).toFixed(1)}px`}
-    for(const o of words){const[a,z]=o.at,p=cl((u-a)/(z-a)),k=out(p);
-      o.ls.forEach((e,n)=>{e.style.transform=k>=1?'':`translateX(${((o.mid-o.cx[n])*(1-k)*.74).toFixed(1)}px)`;e.style.opacity=k>=1?'':ez(p*1.5-n*.035).toFixed(3)})}}
+    for(const o of words){const[a,z]=o.at,p=cl((u-a)/(z-a)),k=out(p),g2=go(o.x);o.w.style.transform=g2?`translateX(${(-g2*.5*W).toFixed(1)}px)`:'';o.w.style.opacity=g2?(1-g2).toFixed(3):'';
+      o.ls.forEach((e,n)=>{e.style.transform=k>=1?'':`translateX(${((o.mid-o.cx[n])*(1-k)*.74).toFixed(1)}px)`;e.style.opacity=k>=1?'':ez(p*1.5-n*.035).toFixed(3)})}
+    paras.forEach((p,n)=>{const t=cl((u-.785-n*.04)/.11),e=t*t*t*(t*(6*t-15)+10);p.style.transform=e>=1?'':`translateX(${((1-e)*.34*W).toFixed(1)}px)`;p.style.opacity=e>=1?'':e.toFixed(3)})}
     wasPinned=true}
-  else{if(wasPinned){wasPinned=false;cu=-1;comp.style.transform='';frames.forEach(o=>{o.f.style.clipPath=o.f.style.transform=o.i.style.scale=''})}
+  else{if(wasPinned){wasPinned=false;cu=-1;comp.style.transform='';frames.forEach(o=>{o.f.style.clipPath=o.f.style.transform=o.f.style.opacity=o.i.style.scale=''});words.forEach(o=>{o.w.style.transform=o.w.style.opacity=''});paras.forEach(p=>{p.style.transform=p.style.opacity=''})}
   for(const o of frames){const F=o.f.getBoundingClientRect();if(F.bottom<0||F.top>vh)continue;const p=cl((vh-F.top)/(vh+F.height));
     o.i.style.translate=`${(-mx*.015*F.width).toFixed(1)}px ${((p-.5)*2*.027*F.height*o.d-my*.008*F.height).toFixed(1)}px`}
   // the words breathe out: the letters gather in the middle and spread to their places
