@@ -193,6 +193,32 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 @media(max-aspect-ratio:1/1){#shade{background:linear-gradient(rgba(6,18,12,.52),rgba(6,18,12,.36) 30%,rgba(6,18,12,0) 58%)}}
 @media(max-width:700px){.copy{top:max(18svh,150px)}.copy h1,.copy h2{font-size:clamp(24px,7vw,34px)}}
 </style>
+<style>
+/* ---- the Wellness Spa. Sizes follow the 1920 x 1080 artboard through --b */
+#spa{position:relative;height:calc(100svh + 300svh);background:#fff;color:#7c7c7c}
+#spa .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:calc(40*var(--b)) 0 calc(36*var(--b));box-sizing:border-box}
+#spa .card{position:relative;width:100%;flex:none;display:grid;place-items:center;padding:calc(34*var(--b)) var(--side);box-sizing:border-box;text-align:center}
+#spa .card .bg{position:absolute;inset:0;background:#f2f2f2;transform-origin:50% 50%;will-change:transform}
+#spa .in{position:relative;max-width:calc(940*var(--b))}
+#spa .eye{margin:0;font-size:max(14px,calc(22*var(--b)));font-weight:400;line-height:1.2;color:#7c7c7c;letter-spacing:0;text-transform:none}
+#spa h2{margin:calc(8*var(--b)) 0 0;font-size:max(28px,calc(46*var(--b)));font-weight:500;line-height:1.1;color:#31b4e7;letter-spacing:0}
+#spa .in>p:not(.eye){margin:calc(16*var(--b)) auto 0;max-width:calc(900*var(--b));font-size:max(14px,calc(19.5*var(--b)));font-weight:300;line-height:1.42;color:#6f6f6f}
+#spa .cap{position:relative;flex:none;width:min(92vw,calc(560*var(--b)));height:calc(2.3em*1.1);margin-top:calc(38*var(--b));font-size:max(20px,calc(34*var(--b)));font-weight:300;line-height:1.1;color:#31b4e7;text-align:center}
+#spa .cap p{position:absolute;inset:0;margin:0;opacity:0;transform:translateY(.35em);transition:opacity .45s ease,transform .6s cubic-bezier(.22,1,.36,1);text-wrap:balance}
+#spa .cap p.on{opacity:1;transform:none;transition-delay:.12s}
+#spa .rule{flex:none;display:block;width:1px;height:calc(46*var(--b));margin:calc(14*var(--b)) 0;background:#31b4e7;opacity:.55;transform-origin:50% 0}
+#spa .row{flex:1 1 0;min-height:0;align-self:flex-start;display:flex;gap:calc(10*var(--b));will-change:transform}
+#spa figure{position:relative;margin:0;height:100%;aspect-ratio:3/2;flex:none;overflow:hidden;background:#eee}
+#spa figure img{display:block;width:100%;height:100%;object-fit:cover}
+#spa figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-aspect-ratio:1/1){#spa .pin{padding:72px 0 40px}#spa .card{padding:26px 22px}#spa .in,#spa .in>p:not(.eye){max-width:none}#spa .cap{width:92vw}#spa .in>p:not(.eye){font-size:14px;line-height:1.5;margin-top:12px}#spa h2{font-size:30px}#spa .eye{font-size:14px}
+  #spa .cap{margin-top:26px;font-size:22px}#spa .rule{height:28px;margin:10px 0}#spa .row{flex:none;height:min(34svh,64vw)}}
+/* less motion: no pinning; the photos sit in a row you can swipe, each with its title */
+@media(prefers-reduced-motion:reduce){#spa{height:auto}#spa .pin{position:static;height:auto;overflow:visible;padding:72px 0}#spa .cap,#spa .rule{display:none}
+  #spa .row{flex:none;width:100%;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px var(--side) 0;box-sizing:border-box}
+  #spa figure{height:auto;width:min(78vw,640px);aspect-ratio:auto;overflow:visible;scroll-snap-align:center;background:none}#spa figure img{aspect-ratio:3/2;height:auto}
+  #spa figcaption{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;margin-top:12px;font-size:18px;font-weight:300;color:#31b4e7}}
+</style>
 </head><body>
 <main id="track"><div id="stage">
 <div id="film"><div id="reel" role="img" aria-label="Film of Eupepsia: the wooded Blue Ridge mountain, a butterfly on a thistle in the meadow, the resort in the valley and the stone labyrinth by the stream"></div><div id="sky" aria-hidden="true"><div id="strip"></div></div><div id="flare" aria-hidden="true"></div></div>
@@ -222,6 +248,12 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 <div class="wheel" role="group" aria-label="Signature treatments"><ul><li><button type="button">Deep tissue</button></li><li class=on><button type="button">Hot stone massage</button></li><li><button type="button">Swedish massage</button></li><li><button type="button">Aromatherapy</button></li></ul><button type="button" class="turn up" aria-label="Previous"><svg viewBox="0 0 15.66 7.83" aria-hidden="true"><path d="M15.66 7.83 7.83 0 0 7.83"/></svg></button><button type="button" class="turn down" aria-label="Next"><svg viewBox="0 0 15.66 7.83" aria-hidden="true"><path d="M0 0 7.83 7.83 15.66 0"/></svg></button></div>
 <div class="say" aria-live="polite"><div><h4>Deep tissue massage</h4><p>Slow, firm pressure into the deeper layers of muscle and connective tissue. For bodies that hold on: chronic tension, stubborn knots, stiffness and stress that has settled in.</p></div><div class=on><h4>Hot stone massage</h4><p>Smooth volcanic stones, warmed and glided along the body in long, flowing strokes. The heat loosens tight muscles so the work goes deeper without heavy pressure, easing tension and settling the nervous system.</p></div><div><h4>Swedish massage</h4><p>Medium pressure and long, easy strokes that ease everyday stress and muscle tension. The massage to choose when you simply want to let go.</p></div><div><h4>Aromatherapy massage</h4><p>A light-to-medium full-body massage carried by calming lavender essential oil. Fluid strokes, a quiet room; mind and body settle together.</p></div></div></div></section>
 <section class="said last"><svg viewBox="2.98 6.9 114.04 73.3" aria-hidden="true"><path d="M30.65 7.9C45.38 7.9 57.32 19.84 57.32 34.57C57.32 55.47 42.96 67.4 27.31 77.95C25.54 79.15 23.33 77.15 24.35 75.26C26.81 70.73 28.49 66.06 28.91 61.18C14.99 60.28 3.98 48.71 3.98 34.57C3.98 19.84 15.92 7.9 30.65 7.9ZM89.35 7.9C104.08 7.9 116.02 19.84 116.02 34.57C116.02 55.47 101.66 67.4 86.02 77.95C84.24 79.15 82.03 77.15 83.05 75.26C85.51 70.73 87.2 66.06 87.61 61.18C73.69 60.28 62.68 48.71 62.68 34.57C62.68 19.84 74.62 7.9 89.35 7.9Z"/></svg><p>I have never had an experience as unbelievably relaxing as this. I wish I could have stayed longer! From the Abyanga massage… I left there feeling pain free and a light, clear mind.</p><cite>Cheryl F.</cite></section>
+<section id="spa" aria-labelledby="spa-h"><div class="pin">
+<div class="card"><i class="bg"></i><div class="in"><p class="eye">The Wellness Spa</p><h2 id="spa-h">Feel the stillness.</h2><p>Water to drift in, warmth to unwind in, salt air to breathe. Every feature was chosen to help the body let go: the endless-stream hydrotherapy pool, underwater treadmills, hydro spa bikes, the Himalayan salt chalet, the jacuzzi and the heated stone lounges.</p><p>The spa is yours throughout your stay, for as long and as often as you like.</p></div></div>
+<div class="cap" aria-hidden="true"><p class="on">The endless-stream hydrotherapy pool.</p><p>The jacuzzi, with the valley in the windows.</p><p>The halo-therapy Himalayan salt chalet.</p><p>The heated stone lounges.</p></div><i class="rule" aria-hidden="true"></i>
+<div class="row"><figure><img src="images/spa-pool.webp" alt="A guest resting in the endless-stream hydrotherapy pool, sunlit windows behind" width="1200" height="800" loading="lazy" decoding="async"><figcaption>The endless-stream hydrotherapy pool.</figcaption></figure><figure><img src="images/spa-jacuzzi.webp" alt="A guest relaxing in the jacuzzi, green valley in the windows" width="1200" height="800" loading="lazy" decoding="async"><figcaption>The jacuzzi, with the valley in the windows.</figcaption></figure><figure><img src="images/spa-salt.webp" alt="A guest in a robe resting in the glowing Himalayan salt chalet" width="1200" height="800" loading="lazy" decoding="async"><figcaption>The halo-therapy Himalayan salt chalet.</figcaption></figure><figure><img src="images/spa-lounge.webp" alt="Two guests in robes resting on the heated stone lounges" width="1200" height="800" loading="lazy" decoding="async"><figcaption>The heated stone lounges.</figcaption></figure></div>
+</div></section>
+
 </div>
 
 <script>
@@ -540,4 +572,30 @@ if(MOVES){
       const p=Math.min(1,Math.max(0,(vh-F.top)/(vh+F.height)));o.i.style.translate=`0 ${((p-.5)*.08*F.height).toFixed(1)}px`}};
   addEventListener('scroll',()=>{if(!busy){busy=1;requestAnimationFrame(drift)}},{passive:true});drift();
 }
-</script></body></html>
+</script><script>
+// ---- the Wellness Spa: one pinned screen, three things in turn as the page scrolls.
+// 1 the grey box widens to the edges of the screen, 2 the four photos rise in, 3 they run right to left, pausing as each reaches the centre, whose title shows above it
+{const sec=document.querySelector('#spa');if(sec&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const pin=sec.querySelector('.pin'),bg=sec.querySelector('.card .bg'),inner=sec.querySelector('.in'),row=sec.querySelector('.row'),figs=[...row.children],caps=[...sec.querySelectorAll('.cap p')],rule=sec.querySelector('.rule'),cap=sec.querySelector('.cap');
+  const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)},easeOut=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};
+  const A=.13,B=.29,N=figs.length;                        // shares of the scroll: widen until A, photos rise until B, then the carousel
+  const dwell=x=>{const k=Math.min(N-2,Math.floor(x)),f=x-k;return k+ease((f-.12)/.76)};   // each photo rests a moment in the centre
+  let cur=0,goal=0,on=-1,W=1,base=1,fw=1,gap=0,run=false,seen=false;
+  function size(){W=pin.clientWidth;const side=parseFloat(getComputedStyle(sec.querySelector('.card')).paddingLeft)||0;base=Math.min(1,(W-2*side)/W);fw=figs[0].offsetWidth;gap=parseFloat(getComputedStyle(row).columnGap)||0;draw(cur,true)}
+  function goalNow(){const r=sec.getBoundingClientRect(),total=sec.offsetHeight-pin.offsetHeight;return clamp(-r.top/total)}
+  function draw(p,force){
+    const a=ease(p/A),b=clamp((p-A)/(B-A)),c=clamp((p-B)/(1-B));
+    bg.style.transform=`scaleX(${base+(1-base)*a})`;
+    figs.forEach((f,i)=>{const t=easeOut(b*1.5-i*.16);f.style.clipPath=t<1?`inset(${((1-t)*100).toFixed(2)}% 0 0 0)`:'';f.style.transform=t<1?`translateY(${((1-t)*60).toFixed(1)}px)`:'';f.style.opacity=t<1?Math.min(1,t*1.6).toFixed(3):''});
+    const t=ease(b*1.4-.2);cap.style.opacity=t;rule.style.transform=`scaleY(${t})`;
+    const pos=dwell(c*(N-1));row.style.transform=`translateX(${(W/2-fw/2-pos*(fw+gap)).toFixed(1)}px)`;
+    const k=Math.round(pos);if(k!==on){on=k;caps.forEach((e,i)=>e.classList.toggle('on',i==k))}}
+  function tick(){goal=goalNow();const d=goal-cur;cur=Math.abs(d)<.0004?goal:cur+d*.16;draw(cur);if(cur!==goal)requestAnimationFrame(tick);else run=false}
+  const wake=()=>{if(!run){run=true;requestAnimationFrame(tick)}};
+  addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{size();wake()});
+  new IntersectionObserver(([e])=>{if(e.isIntersecting&&!seen){seen=true;const[eye,h,...ps]=inner.children;fade(eye,0,10);rise(h,120);ps.forEach((x,n)=>fade(x,420+120*n))}},{threshold:.35}).observe(sec.querySelector('.card'));
+  figs.forEach(f=>{const im=f.querySelector('img');im.loading='eager'});   // the photos are needed the moment they rise in
+  cur=goal=goalNow();size();
+}}
+</script>
+</body></html>
