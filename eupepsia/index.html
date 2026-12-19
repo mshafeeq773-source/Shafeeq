@@ -171,6 +171,12 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #peace.flow .eye{font-size:15px;margin-bottom:22px}#peace.flow h2{font-size:clamp(28px,7.4vw,40px)}#peace.flow .run{font-size:16px;line-height:1.5;margin-top:18px}
 @media(min-width:700px){#peace.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:6vw;padding:96px var(--side)}#peace.flow #box{order:1}}
 @media(prefers-reduced-motion:reduce){#strip{animation:none;transform:translateX(-75%)}#film.sun #flare{animation:none}}
+/* Feel the balance matches Feel the peace on wide screens: the photo runs the full height of the screen and out to its right edge, words on the same grid */
+@media(min-width:900px) and (min-aspect-ratio:21/20){
+.below .duo.grow .stage{width:auto;margin:0;display:block;min-height:100svh;padding:0}
+.below .duo.grow .txt{position:relative;z-index:1;width:calc(100vw*823/1920 - var(--side));margin-left:var(--side);min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(90*var(--b)) 0;box-sizing:border-box}
+.below .duo.grow figure{position:absolute;left:calc(100vw*879/1920);right:0;top:0;bottom:0;width:auto;height:auto;aspect-ratio:auto;max-height:none;min-height:0;margin:0}
+}
 @media(max-aspect-ratio:1/1){#shade{background:linear-gradient(rgba(6,18,12,.52),rgba(6,18,12,.36) 30%,rgba(6,18,12,0) 58%)}}
 @media(max-width:700px){.copy{top:max(18svh,150px)}.copy h1,.copy h2{font-size:clamp(24px,7vw,34px)}}
 </style>
