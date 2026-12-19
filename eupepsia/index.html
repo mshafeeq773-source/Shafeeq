@@ -196,22 +196,23 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 <style>
 /* ---- the Wellness Spa. Sizes follow the 1920 x 1080 artboard through --b */
 #spa{position:relative;height:calc(100svh + 300svh);background:#fff;color:#7c7c7c}
-#spa .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:calc(40*var(--b)) 0 calc(36*var(--b));box-sizing:border-box}
-#spa .card{position:relative;width:100%;flex:none;display:grid;place-items:center;padding:calc(34*var(--b)) var(--side);box-sizing:border-box;text-align:center}
+#spa .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:calc(28*var(--b)) 0 calc(28*var(--b));box-sizing:border-box}
+#spa .card{position:relative;width:100%;flex:none;display:grid;place-items:center;padding:calc(72*var(--b)) var(--side);box-sizing:border-box;text-align:center}
 #spa .card .bg{position:absolute;inset:0;background:#f2f2f2;transform-origin:50% 50%;will-change:transform}
-#spa .in{position:relative;max-width:calc(940*var(--b))}
+#spa .in{position:relative;max-width:calc(900*var(--b))}
 #spa .eye{margin:0;font-size:max(14px,calc(22*var(--b)));font-weight:400;line-height:1.2;color:#7c7c7c;letter-spacing:0;text-transform:none}
-#spa h2{margin:calc(8*var(--b)) 0 0;font-size:max(28px,calc(46*var(--b)));font-weight:500;line-height:1.1;color:#31b4e7;letter-spacing:0}
-#spa .in>p:not(.eye){margin:calc(16*var(--b)) auto 0;max-width:calc(900*var(--b));font-size:max(14px,calc(19.5*var(--b)));font-weight:300;line-height:1.42;color:#6f6f6f}
-#spa .cap{position:relative;flex:none;width:min(92vw,calc(560*var(--b)));height:calc(2.3em*1.1);margin-top:calc(38*var(--b));font-size:max(20px,calc(34*var(--b)));font-weight:300;line-height:1.1;color:#31b4e7;text-align:center}
+#spa h2{margin:calc(10*var(--b)) 0 0;font-size:max(28px,calc(46*var(--b)));font-weight:500;line-height:1.1;color:#31b4e7;letter-spacing:0}
+#spa .in>p:not(.eye){margin:calc(24*var(--b)) auto 0;max-width:calc(860*var(--b));font-size:max(14px,calc(19.5*var(--b)));font-weight:300;line-height:1.5;color:#6f6f6f}
+#spa .cap{position:relative;flex:none;width:min(92vw,calc(560*var(--b)));height:calc(2.3em*1.1);margin-top:calc(30*var(--b));font-size:max(20px,calc(34*var(--b)));font-weight:300;line-height:1.1;color:#31b4e7;text-align:center}
 #spa .cap p{position:absolute;inset:0;margin:0;opacity:0;transform:translateY(.35em);transition:opacity .45s ease,transform .6s cubic-bezier(.22,1,.36,1);text-wrap:balance}
 #spa .cap p.on{opacity:1;transform:none;transition-delay:.12s}
-#spa .rule{flex:none;display:block;width:1px;height:calc(46*var(--b));margin:calc(14*var(--b)) 0;background:#31b4e7;opacity:.55;transform-origin:50% 0}
+#spa .in>p+p:not(.eye){margin-top:calc(18*var(--b))}
+#spa .rule{flex:none;display:block;width:1px;height:calc(36*var(--b));margin:calc(12*var(--b)) 0;background:#31b4e7;opacity:.55;transform-origin:50% 0}
 #spa .row{flex:1 1 0;min-height:0;align-self:flex-start;display:flex;gap:calc(10*var(--b));will-change:transform}
 #spa figure{position:relative;margin:0;height:100%;aspect-ratio:3/2;flex:none;overflow:hidden;background:#eee}
 #spa figure img{display:block;width:100%;height:100%;object-fit:cover}
 #spa figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(max-aspect-ratio:1/1){#spa .pin{padding:72px 0 40px}#spa .card{padding:26px 22px}#spa .in,#spa .in>p:not(.eye){max-width:none}#spa .cap{width:92vw}#spa .in>p:not(.eye){font-size:14px;line-height:1.5;margin-top:12px}#spa h2{font-size:30px}#spa .eye{font-size:14px}
+@media(max-aspect-ratio:1/1){#spa .pin{padding:72px 0 40px}#spa .card{padding:40px 24px}#spa .in,#spa .in>p:not(.eye){max-width:none}#spa .cap{width:92vw}#spa .in>p:not(.eye){font-size:14px;line-height:1.5;margin-top:12px}#spa h2{font-size:30px}#spa .eye{font-size:14px}
   #spa .cap{margin-top:26px;font-size:22px}#spa .rule{height:28px;margin:10px 0}#spa .row{flex:none;height:min(34svh,64vw)}}
 /* less motion: no pinning; the photos sit in a row you can swipe, each with its title */
 @media(prefers-reduced-motion:reduce){#spa{height:auto}#spa .pin{position:static;height:auto;overflow:visible;padding:72px 0}#spa .cap,#spa .rule{display:none}
