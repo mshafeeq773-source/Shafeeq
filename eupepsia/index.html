@@ -195,7 +195,7 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 </style>
 <style>
 /* ---- the Wellness Spa. Sizes follow the 1920 x 1080 artboard through --b */
-#spa{position:relative;height:calc(100svh + 460svh);background:#fff;color:#7c7c7c}
+#spa{position:relative;height:calc(100svh + 400svh);background:#fff;color:#7c7c7c}
 #spa .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:calc(28*var(--b)) 0 calc(28*var(--b));box-sizing:border-box}
 #spa .card{position:relative;width:100%;flex:none;display:grid;place-items:center;padding:calc(72*var(--b)) var(--side);box-sizing:border-box;text-align:center}
 #spa .card .bg{position:absolute;inset:0;background:#f2f2f2;transform-origin:50% 50%;will-change:transform}
@@ -713,29 +713,30 @@ if(MOVES){
 </script><script>
 // ---- the Wellness Spa: one pinned screen, three things in turn as the page scrolls.
 // 1 the grey box widens to the edges of the screen, 2 the photos rise in, 3 they run right to left, pausing as each reaches the centre, whose title shows above it,
-// 4 the last one, the pool at sunset, grows into its place in the next section while the screen turns to that section's grey. Then Feel understood takes over
+// 4 straight after the last titled photo, the pool at sunset comes in from the right already growing, into its place in the next section,
+// while the screen turns to that section's grey. It never stops in the centre and has no title or line above it. Then Feel understood takes over
 {const sec=document.querySelector('#spa');if(sec&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
   const pin=sec.querySelector('.pin'),bg=sec.querySelector('.card .bg'),inner=sec.querySelector('.in'),row=sec.querySelector('.row'),figs=[...row.children],caps=[...sec.querySelectorAll('.cap p')],rule=sec.querySelector('.rule'),cap=sec.querySelector('.cap');
   const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)},easeOut=x=>{x=clamp(x);return 1-Math.pow(1-x,3)},smoother=x=>{x=clamp(x);return x*x*x*(x*(6*x-15)+10)};
   const s3=document.getElementById('s3'),a3=s3&&s3.querySelector('.s3a'),f3=a3&&a3.querySelector('figure'),nx=row.querySelector('.next'),nxi=nx&&nx.querySelector('img'),grey=sec.querySelector('.grey'),J=!!(f3&&nx);
   if(J)s3.classList.add('joined');else if(nx){nx.remove();figs.pop()}   // joined: the next section sits over the last screen of this one and takes over when the pool has landed
-  const A=.0848,B=.1891,C=J?.8065:1,N=figs.length;        // shares of the scroll: widen until A, photos rise until B, the carousel until C, then the pool grows
-  const dwell=x=>{const k=Math.min(N-2,Math.floor(x)),f=x-k;return k+ease((f-.12)/.76)};   // each photo rests a moment in the centre
+  const A=.0975,B=.2175,C=J?.75:1,N=figs.length,M=J?N-1:N;   // shares of the scroll: widen until A, photos rise until B, the titled photos until C, then the pool grows
+  const dwell=x=>{const k=Math.min(M-2,Math.floor(x)),f=x-k;return k+ease((f-.12)/.76)};   // each photo rests a moment in the centre
   let cur=0,goal=0,on=-1,W=1,base=1,fw=1,fh=1,gap=0,top0=0,nl=0,T=[0,0,1,1],grown=false,run=false,seen=false;
   function size(){W=pin.clientWidth;const side=parseFloat(getComputedStyle(sec.querySelector('.card')).paddingLeft)||0;base=Math.min(1,(W-2*side)/W);fw=figs[0].offsetWidth;fh=row.offsetHeight;top0=row.offsetTop;gap=parseFloat(getComputedStyle(row).columnGap)||0;
     if(J){nl=nx.offsetLeft;T=[f3.offsetLeft,f3.offsetTop,f3.offsetWidth,f3.offsetHeight]}draw(cur,true)}
   function goalNow(){const r=sec.getBoundingClientRect(),total=sec.offsetHeight-pin.offsetHeight;return clamp(-r.top/total)}
   function draw(p,force){
-    const a=ease(p/A),b=clamp((p-A)/(B-A)),c=clamp((p-B)/(C-B)),g=J?smoother((p-C)/(1-C)):0;
+    const a=ease(p/A),b=clamp((p-A)/(B-A)),c=clamp((p-B)/(C-B)),g=J?smoother((p-C)/(1-C)):0,q=J?1-ease((p-C)/(1-C)/.22):1;
     bg.style.transform=`scaleX(${base+(1-base)*a})`;
     figs.forEach((f,i)=>{const t=easeOut(b*1.7-i*.16);f.style.clipPath=t<1?`inset(${((1-t)*100).toFixed(2)}% 0 0 0)`:'';f.style.transform=t<1?`translateY(${((1-t)*60).toFixed(1)}px)`:'';f.style.opacity=t<1?Math.min(1,t*1.6).toFixed(3):''});
-    const t=ease(b*1.4-.2);cap.style.opacity=t*(1-g);rule.style.transform=`scaleY(${t*(1-g)})`;
-    const pos=dwell(c*(N-1)),tx=W/2-fw/2-pos*(fw+gap);row.style.transform=`translateX(${tx.toFixed(1)}px)`;
-    const k=Math.round(pos);if(k!==on){on=k;caps.forEach((e,i)=>e.classList.toggle('on',i==k))}   // the pool has no title: it belongs to the next section
+    const t=ease(b*1.4-.2);cap.style.opacity=t*q;rule.style.transform=`scaleY(${t*q})`;   // the title and its line leave as soon as the pool starts to grow
+    const pos=dwell(c*(M-1))+g,tx=W/2-fw/2-pos*(fw+gap);row.style.transform=`translateX(${tx.toFixed(1)}px)`;   // the row keeps sliding while the pool grows
+    const k=g>0?-1:Math.round(pos);if(k!==on){on=k;caps.forEach((e,i)=>e.classList.toggle('on',i==k))}   // the pool has no title: it belongs to the next section
     if(!J)return;
     grey.style.opacity=g.toFixed(3);
     if(g>0){grown=true;figs.forEach(f=>{if(f!==nx){f.style.opacity=(1-g).toFixed(3);f.style.transform=`translateX(${(-g*140).toFixed(1)}px)`}});
-      const x0=tx+nl,L=x0+(T[0]-x0)*g,Tp=top0+(T[1]-top0)*g;
+      const x0=tx+nl,xs=W/2-fw/2-(M-1)*(fw+gap)+nl,L=xs+(T[0]-xs)*g,Tp=top0+(T[1]-top0)*g;   // the pool takes its own straight path from where it waited, so it never swings past its place
       nx.style.width=(fw+(T[2]-fw)*g).toFixed(1)+'px';nx.style.height=(fh+(T[3]-fh)*g).toFixed(1)+'px';nx.style.transform=`translate(${(L-x0).toFixed(1)}px,${(Tp-top0).toFixed(1)}px)`;
       nxi.style.objectPosition=`50% ${(62-12*g).toFixed(2)}%`}
     else if(grown){grown=false;figs.forEach(f=>{if(f!==nx){f.style.opacity='';f.style.transform=''}});nx.style.width=nx.style.height=nx.style.transform=nxi.style.objectPosition=''}}
