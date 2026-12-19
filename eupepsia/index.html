@@ -203,8 +203,8 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #spa .eye{margin:0;font-size:max(14px,calc(22*var(--b)));font-weight:400;line-height:1.2;color:#7c7c7c;letter-spacing:0;text-transform:none}
 #spa h2{margin:calc(10*var(--b)) 0 0;font-size:max(28px,calc(46*var(--b)));font-weight:500;line-height:1.1;color:#31b4e7;letter-spacing:0}
 #spa .in>p:not(.eye){margin:calc(24*var(--b)) auto 0;max-width:calc(860*var(--b));font-size:max(14px,calc(19.5*var(--b)));font-weight:300;line-height:1.5;color:#6f6f6f}
-#spa .cap{position:relative;flex:none;width:min(92vw,calc(560*var(--b)));height:calc(2.3em*1.1);margin-top:calc(30*var(--b));font-size:max(20px,calc(34*var(--b)));font-weight:300;line-height:1.1;color:#31b4e7;text-align:center}
-#spa .cap p{position:absolute;inset:0;margin:0;opacity:0;transform:translateY(.35em);transition:opacity .45s ease,transform .6s cubic-bezier(.22,1,.36,1);text-wrap:balance}
+#spa .cap{position:relative;flex:none;width:min(92vw,calc(560*var(--b)));height:calc(2.3em*1.1);margin-top:calc(30*var(--b));font-size:max(14px,calc(22*var(--b)));font-weight:300;line-height:1.1;color:#31b4e7;text-align:center}
+#spa .cap p{position:absolute;inset:0;margin:0;display:flex;align-items:flex-end;justify-content:center;opacity:0;transform:translateY(.35em);transition:opacity .45s ease,transform .6s cubic-bezier(.22,1,.36,1);text-wrap:balance}
 #spa .cap p.on{opacity:1;transform:none;transition-delay:.12s}
 #spa .in>p+p:not(.eye){margin-top:calc(18*var(--b))}
 #spa .rule{flex:none;display:block;width:1px;height:calc(36*var(--b));margin:calc(12*var(--b)) 0;background:#31b4e7;opacity:.55;transform-origin:50% 0}
@@ -213,7 +213,7 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #spa figure img{display:block;width:100%;height:100%;object-fit:cover}
 #spa figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-aspect-ratio:1/1){#spa .pin{padding:72px 0 40px}#spa .card{padding:40px 24px}#spa .in,#spa .in>p:not(.eye){max-width:none}#spa .cap{width:92vw}#spa .in>p:not(.eye){font-size:14px;line-height:1.5;margin-top:12px}#spa h2{font-size:30px}#spa .eye{font-size:14px}
-  #spa .cap{margin-top:26px;font-size:22px}#spa .rule{height:28px;margin:10px 0}#spa .row{flex:none;height:min(34svh,64vw)}}
+  #spa .cap{margin-top:26px;font-size:14px}#spa .rule{height:28px;margin:10px 0}#spa .row{flex:none;height:min(34svh,64vw)}}
 /* less motion: no pinning; the photos sit in a row you can swipe, each with its title */
 @media(prefers-reduced-motion:reduce){#spa{height:auto}#spa .pin{position:static;height:auto;overflow:visible;padding:72px 0}#spa .cap,#spa .rule{display:none}
   #spa .row{flex:none;width:100%;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px var(--side) 0;box-sizing:border-box}
