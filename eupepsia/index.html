@@ -162,11 +162,11 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #peace h2 b{display:block;font-weight:500;color:#31b4e7}
 #peace .run{margin:calc(22*var(--b)) 0 0;max-width:none;font-size:max(16px,calc(22*var(--b)));font-weight:300;line-height:1.2;color:#7c7c7c}
 #peace .run+.run{margin-top:calc(26.4*var(--b))}
-#box{position:absolute;right:var(--side);top:50%;width:calc(880*var(--b));height:calc(745*var(--b));transform:translateY(-50%)}
+#box{position:absolute;left:calc(100vw*879/1920);right:0;top:0;bottom:0}
 /* narrow or tall screens: the section simply follows the banner */
 #peace.flow{position:relative;inset:auto;z-index:auto;pointer-events:auto;display:flex;flex-direction:column;gap:36px;padding:56px var(--side) 64px;background:#fff}
 #peace.flow .txt{position:static;width:auto;max-width:640px;transform:none;opacity:1}
-#peace.flow #box{position:relative;order:-1;right:auto;top:auto;width:100%;height:auto;aspect-ratio:880/745;transform:none;overflow:hidden;background:#6f8a3c}
+#peace.flow #box{position:relative;order:-1;left:auto;right:auto;top:auto;bottom:auto;width:100%;height:auto;aspect-ratio:880/745;transform:none;overflow:hidden;background:#6f8a3c}
 #peace.flow #box video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 50%;transition:opacity .2s linear}
 #peace.flow .eye{font-size:15px;margin-bottom:22px}#peace.flow h2{font-size:clamp(28px,7.4vw,40px)}#peace.flow .run{font-size:16px;line-height:1.5;margin-top:18px}
 @media(min-width:700px){#peace.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:6vw;padding:96px var(--side)}#peace.flow #box{order:1}}
@@ -277,8 +277,8 @@ function setPeace(){peace.dataset.set=1;
 let rect0=[0,0,1],rect1=[0,0,1],clip1=[0,0,0,0];
 function sizeTop(){
   for(const v of topw.children){v.style.width=fw+'px';v.style.height=fh+'px'}rect0=[(W-fw)*FX[3],(H-fh)/2,fw];
-  if(wide){const s=stage.getBoundingClientRect(),b=box.getBoundingClientRect(),h=b.height*753/745,w=h*16/9;
-    rect1=[b.left-s.left-.19297*w,b.top-s.top-.003984*h,w];clip1=[b.top-s.top,s.right-b.right,s.bottom-b.bottom,b.left-s.left]}
+  if(wide){const s=stage.getBoundingClientRect(),b=box.getBoundingClientRect(),h=Math.max(b.height,b.width*9/16),w=h*16/9;   // the film covers the frame, labyrinth in the middle
+    rect1=[b.left-s.left+(b.width-w)*.52,b.top-s.top+(b.height-h)/2,w];clip1=[b.top-s.top,s.right-b.right,s.bottom-b.bottom,b.left-s.left]}
   mm=-1;morph(trip&&trip.k==3&&trip.m!=null?trip.m:at==4?1:0)}
 // m: 0 = the labyrinth fills the banner, 1 = the drone film sits in its frame beside the words
 function morph(m){
