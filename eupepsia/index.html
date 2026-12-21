@@ -634,16 +634,16 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s6 .offers{padding:calc(140*var(--b)) var(--g) calc(150*var(--b))}
 #s6 .offers .h6{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap);align-items:end;padding:0}
 #s6 .offers .h6 .run{padding-bottom:calc(3*var(--b))}
-#s6 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(24*var(--x));align-items:end;margin-top:calc(80*var(--b));padding-bottom:1px;border-bottom:1px solid var(--hair)}
-#s6 .st .cd{box-sizing:border-box;display:flex;flex-direction:column;height:calc(var(--sh)*var(--b));padding:calc(40*var(--b)) calc(34*var(--b));background:#f4f4f4;border-radius:calc(14*var(--b)) calc(14*var(--b)) 0 0}
-#s6 .st1{--sh:400}#s6 .st2{--sh:500}#s6 .st3{--sh:600}#s6 .st4{--sh:700}
+#s6 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(24*var(--x));align-items:stretch;margin-top:calc(80*var(--b))}
+#s6 .st{display:flex}
+#s6 .st .cd{box-sizing:border-box;display:flex;flex-direction:column;width:100%;min-height:calc(540*var(--b));padding:calc(40*var(--b)) calc(34*var(--b));background:#f4f4f4;border-radius:calc(14*var(--b))}   /* all four the same height: the tallest sets it */
 #s6 .st4 .cd{background:#00ace0;color:#fff}
 #s6 .st .n{font-size:max(15px,calc(22*var(--b)));font-weight:300}
 #s6 .st .n b{display:block;font-size:max(46px,calc(96*var(--b)));font-weight:300;line-height:1;letter-spacing:-.01em;color:#00ace0}
 #s6 .st4 .n b{color:#fff}
 #s6 .st .k{margin-top:calc(24*var(--b));font-size:max(14px,calc(19*var(--b)));font-weight:500;color:#6f6f6f}
 #s6 .st4 .k{color:#fff}
-#s6 .st ul{margin-top:auto}
+#s6 .st ul{margin-top:calc(40*var(--b))}   /* the lists start on one line across the four */
 #s6 .st li{padding:calc(14*var(--b)) 0;border-top:1px solid var(--hair);font-size:max(14px,calc(18*var(--b)));font-weight:300;line-height:1.35}
 #s6 .st4 li{border-color:rgba(255,255,255,.38)}
 #s6 .st em{display:inline-block;margin:calc(6*var(--b)) 0 0;padding:.22em .7em .2em;border:1px solid #00ace0;border-radius:99px;font-style:normal;font-size:.78em;font-weight:500;line-height:1.2;color:#00ace0;white-space:nowrap}
@@ -1672,10 +1672,10 @@ for(const[sel,d0]of lines){const box=q(sel);if(!box||!below(box))continue;const 
 // the questions slide in one after another
 {const it=qa('.q');if(it.length&&below(it[0])){it.forEach(x=>x.style.opacity=0);
   watch(q('.qa'),()=>it.forEach((x,i)=>{x.style.opacity='';x.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:900,delay:120+i*70,easing:SOFTC,fill:'backwards'})}),'0px 0px -10% 0px',()=>it.forEach(x=>x.style.opacity=''))}}
-// the Fall Specials climb: each step grows up from the line like a bar, its words settle in after it
+// the Fall Specials open one after another, each card rising from its foot, its words settling in after it
 {const it=qa('.st');if(it.length&&below(it[0])){it.forEach(x=>x.style.opacity=0);
   watch(q('.steps'),()=>it.forEach((x,i)=>{const d=i*170,cd=x.querySelector('.cd'),ws=[...cd.children];x.style.opacity='';
-    cd.animate([{clipPath:'inset(100% 0 0 0 round 14px 14px 0 0)'},{clipPath:'inset(0 0 0 0 round 14px 14px 0 0)'}],{duration:1300,delay:d,easing:OPEN,fill:'backwards'});
+    cd.animate([{clipPath:'inset(100% 0 0 0 round 14px)'},{clipPath:'inset(0 0 0 0 round 14px)'}],{duration:1300,delay:d,easing:OPEN,fill:'backwards'});
     ws.forEach((w,k)=>w.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:900,delay:d+520+k*110,easing:SOFTC,fill:'backwards'}));
     x.querySelectorAll('em').forEach(m=>m.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'none'}],{duration:700,delay:d+1050,easing:'cubic-bezier(.3,1.5,.5,1)',fill:'backwards'}))}),
     '0px 0px -10% 0px',()=>it.forEach(x=>x.style.opacity=''))}}
