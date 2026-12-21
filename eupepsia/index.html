@@ -494,14 +494,17 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s5 .row3 figure:last-child figcaption{width:auto}
 /* Everything here is yours: words and the list on grey, the hanging chair on the right */
 #s5 .s5i{position:relative;min-height:100svh;background:#f4f4f4}
-#s5 .s5i .txt{position:relative;z-index:1;box-sizing:border-box;width:50%;padding:calc(93.6*var(--b)) calc(40*var(--x)) calc(56*var(--b)) calc(212*var(--x))}
+#s5 .s5i .txt{position:relative;z-index:1;box-sizing:border-box;width:50%;padding:calc(93.6*var(--b)) calc(40*var(--x)) calc(40*var(--b)) calc(212*var(--x))}
 #s5 .s5i h2{margin-top:calc(23.4*var(--b));font-size:max(28px,calc(54*var(--b)));font-weight:500;line-height:1.126;color:#00ace0;text-wrap:wrap}
 #s5 .s5i .run{margin-top:calc(22.4*var(--b));max-width:28.4em}
-#s5 .inc{margin-top:calc(29.7*var(--b));width:calc(374*var(--b))}
-#s5 .inc li{position:relative;padding:calc(13*var(--b)) 0 calc(14*var(--b))}
-#s5 .inc li::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#dfe3e6;transform-origin:0 50%}
-#s5 .inc b{display:block;font-size:max(14px,calc(15*var(--b)));font-weight:500;line-height:1.3;color:#1f2321}
-#s5 .inc span{display:block;margin-top:calc(6*var(--b));font-size:max(12px,calc(11.8*var(--b)));font-weight:300;line-height:1.45;color:#7c7c7c}
+/* the list runs the full width of the words above it, in the page's own text size: each item a Medium line and a Light line, a hairline between */
+#s5 .inc{margin-top:calc(28*var(--b));font-size:max(16px,calc(22*var(--b)))}
+#s5 .inc li{position:relative;padding:calc(8.5*var(--b)) 0 calc(9.5*var(--b))}
+#s5 .inc li:first-child{padding-top:0}
+#s5 .inc li+li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(124,124,124,.24)}
+#s5 .inc b{display:block;font-size:1em;font-weight:500;line-height:1.2;color:#6f6f6f;text-wrap:balance}
+#s5 .inc span{display:block;margin-top:calc(3*var(--b));font-size:1em;font-weight:300;line-height:1.2;color:#7c7c7c;text-wrap:balance}   /* a line too long for the column breaks into two even halves, between phrases, never one stray word */
+#s5 .inc span i{font-style:normal;white-space:nowrap}
 /* phones, tablets upright and narrow windows */
 @media not all and (min-width:900px) and (min-aspect-ratio:21/20){
 #s5{--g:24px}
@@ -540,9 +543,10 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s5 .row3 figcaption{width:auto;margin-top:12px;font-size:16px;line-height:1.45}
 #s5 .s5i h2{margin-top:12px;font-size:clamp(28px,7.4vw,40px);line-height:1.1}
 #s5 .s5i .run{margin-top:14px}
-#s5 .inc{width:auto;max-width:560px;margin-top:24px}
-#s5 .inc li{padding:14px 0 15px}
-#s5 .inc b{font-size:15px}#s5 .inc span{margin-top:4px;font-size:13px}
+#s5 .inc{max-width:560px;margin-top:28px;font-size:16px}
+#s5 .inc li{padding:12px 0 13px}
+#s5 .inc b,#s5 .inc span{line-height:1.4}
+#s5 .inc span{margin-top:2px}
 }
 </style>
 </head><body>
@@ -642,7 +646,7 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 <figure class="q5 q2"><svg viewBox="2.98 6.9 114.04 73.3" aria-hidden="true"><path d="M30.65 7.9C45.38 7.9 57.32 19.84 57.32 34.57C57.32 55.47 42.96 67.4 27.31 77.95C25.54 79.15 23.33 77.15 24.35 75.26C26.81 70.73 28.49 66.06 28.91 61.18C14.99 60.28 3.98 48.71 3.98 34.57C3.98 19.84 15.92 7.9 30.65 7.9Z"/><path d="M89.35 7.9C104.08 7.9 116.02 19.84 116.02 34.57C116.02 55.47 101.66 67.4 86.02 77.95C84.24 79.15 82.03 77.15 83.05 75.26C85.51 70.73 87.2 66.06 87.61 61.18C73.69 60.28 62.68 48.71 62.68 34.57C62.68 19.84 74.62 7.9 89.35 7.9Z"/></svg><blockquote><p>I also did the Ayurveda body type assessment. First time hearing about it — it was eye-opening… She took time to ask questions and dug deep. Her remarks made me rethink things. She made several recommendations, which I plan to implement.</p></blockquote><figcaption>Alex G</figcaption></figure>
 <div class="s5i">
 <div class="txt"><p class="eye">Simply Part of your Stay</p><h2>Everything<br class="d"> here is yours.</h2><p class="run">Your stay is all-inclusive in the fullest sense: everything below comes with it, shaped to your program.</p>
-<ul class="inc"><li><b>One-on-one consultations</b><span>Before and during your stay, with a team that listens</span></li><li><b>All meals, farm-to-table</b><span>Grown on our own wellness farm</span></li><li><b>Rooms built for deep sleep</b><span>Cedar-chalet warmth, custom-designed mattresses, pure mountain air</span></li><li><b>The farm and the mountains</b><span>Gardens, greenhouses, trails and Blue Ridge quiet</span></li><li><b>Daily Ayurvedic treatments &amp; spa therapies</b><span>Based on your chosen wellness package</span></li><li><b>Movement &amp; fitness, your way</b><span>The functional gym, sports hall, guided hikes, nature walks and mountain biking, water-based movement, daily classes</span></li><li><b>The Wellness Spa, all of it</b><span>Hydrotherapy pool, Himalayan salt chalet, jacuzzi, heated stone lounges</span></li><li><b>A team that knows your name</b><span>The same people, your whole stay</span></li></ul></div>
+<ul class="inc"><li><b>One-on-one consultations</b><span>Before and during your stay, with a team that listens</span></li><li><b>All meals, farm-to-table</b><span>Grown on our own wellness farm</span></li><li><b>Rooms built for deep sleep</b><span><i>Cedar-chalet warmth,</i> <i>custom-designed mattresses,</i> <i>pure mountain air</i></span></li><li><b>The farm and the mountains</b><span>Gardens, greenhouses, trails and Blue Ridge quiet</span></li><li><b>Daily Ayurvedic treatments &amp; spa therapies</b><span>Based on your chosen wellness package</span></li><li><b>Movement &amp; fitness, your way</b><span><i>The functional gym,</i> <i>sports hall,</i> <i>guided hikes,</i> <i>nature walks</i> <i>and mountain biking,</i> <i>water-based movement,</i> <i>daily classes</i></span></li><li><b>The Wellness Spa, all of it</b><span><i>Hydrotherapy pool,</i> <i>Himalayan salt chalet,</i> <i>jacuzzi,</i> <i>heated stone lounges</i></span></li><li><b>A team that knows your name</b><span>The same people, your whole stay</span></li></ul></div>
 <figure class="ph"><img src="images/s5-chair.webp" alt="A guest working on a laptop in a hanging rattan chair in the garden" width="1400" height="1579" loading="lazy" decoding="async"></figure>
 </div>
 </section>
