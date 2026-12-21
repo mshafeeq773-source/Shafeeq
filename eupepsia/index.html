@@ -573,7 +573,7 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s6 h3{font-size:max(24px,calc(40*var(--b)));font-weight:500;line-height:1.15;color:#00ace0}
 #s6 .run{font-size:max(16px,calc(22*var(--b)));font-weight:300;line-height:1.3;color:#7c7c7c}
 #s6 .h6{padding:0 var(--g)}
-#s6 .btn.b6{width:auto;padding:0 calc(30*var(--u));position:relative;overflow:hidden;border-color:#00ace0;color:#00ace0;transition:color .35s}
+#s6 .btn.b6{width:auto;height:max(44px,calc(56*var(--u)));padding:0 calc(36*var(--u));position:relative;overflow:hidden;border-color:#00ace0;color:#00ace0;font-size:max(13px,calc(17*var(--u)));letter-spacing:.07em;transition:color .35s,border-color .35s}
 #s6 .btn.b6 span{position:relative}
 #s6 .btn.b6::before{content:"";position:absolute;inset:0;background:#00ace0;transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s cubic-bezier(.65,0,.35,1)}
 #s6 .btn.b6:hover,#s6 .btn.b6:focus-visible{background:none;color:#fff}
@@ -581,6 +581,9 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s6 .btn.b6.fill{color:#fff;background:#00ace0}
 #s6 .btn.b6.fill::before{background:#fff}
 #s6 .btn.b6.fill:hover,#s6 .btn.b6.fill:focus-visible{color:#00ace0;background:#00ace0}
+#s6 .btn.b6.inv{background:#fff;border-color:#fff;color:#00ace0}
+#s6 .btn.b6.inv::before{background:#00ace0}
+#s6 .btn.b6.inv:hover,#s6 .btn.b6.inv:focus-visible{background:#fff;color:#fff}
 /* a. the ticker and the one rate */
 #s6 .s6t{padding:0 0 calc(150*var(--b))}
 #s6 .tick{overflow:hidden;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
@@ -623,8 +626,12 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s6 .q.open .a{grid-template-rows:1fr}
 #s6 .q.open .a p{opacity:1;transform:none;transition-delay:.08s}
 /* d. plan: the photo window opens to the full screen, then the Fall Specials climb in four steps */
-#s6 .win{position:relative;height:100svh;min-height:560px;overflow:hidden;color:#fff;background:#141615}
+#s6 .win{position:relative;background:#141615}
+#s6 .win .wst{position:relative;height:100svh;min-height:560px;overflow:hidden;color:#fff}
+#s6 .win.pin{height:calc(100svh + 60svh)}
+#s6 .win.pin .wst{position:sticky;top:0}
 #s6 .win .ph6{position:absolute;inset:0}
+#s6 .win img{transform-origin:50% 55%}
 #s6 .win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 #s6 .win .ph6::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.66),rgba(0,0,0,.28) 48%,rgba(0,0,0,.1) 78%)}
 #s6 .win .wd6{position:absolute;left:var(--g);right:var(--g);bottom:calc(120*var(--b))}
@@ -652,29 +659,37 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s6 .offers .ft>p{font-size:max(16px,calc(22*var(--b)));font-weight:400;color:#6f6f6f}
 #s6 .offers .ft>div{display:flex;align-items:center;gap:calc(26*var(--b))}
 #s6 .note{font-size:max(13px,calc(16*var(--b)));font-weight:300}
-/* the two ways in */
-#s6 .ways{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap);align-items:start;padding:calc(140*var(--b)) var(--g) calc(150*var(--b));background:#f4f4f4}
-#s6 .dms h3{margin-top:calc(18*var(--b))}
-#s6 .dms .run{margin-top:calc(22*var(--b));max-width:26em}
-#s6 .how{margin-top:calc(46*var(--b));counter-reset:h;border-top:1px solid var(--hair)}
-#s6 .how li{counter-increment:h;display:grid;grid-template-columns:calc(70*var(--b)) 1fr;align-items:baseline;padding:calc(22*var(--b)) 0;border-bottom:1px solid var(--hair);font-size:max(16px,calc(22*var(--b)));font-weight:300;color:#7c7c7c}
-#s6 .how li::before{content:"0" counter(h);font-size:.82em;font-weight:500;color:#00ace0}
-#s6 .how b{font-weight:500;color:#6f6f6f}
-#s6 .dms .btn{margin-top:calc(48*var(--b))}
-#s6 .person{margin-top:calc(30*var(--b));font-size:max(14px,calc(18*var(--b)));font-weight:300;line-height:1.5}
-#s6 .person span{display:block;font-weight:500;color:#6f6f6f}
-#s6 .person a,#s6 .ad a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(124,124,124,.45)}
-#s6 .adv{box-sizing:border-box;padding:calc(56*var(--b)) calc(56*var(--b)) calc(48*var(--b));background:#fff;border-radius:calc(14*var(--b))}
-#s6 .adv .run{margin-top:calc(18*var(--b))}
-#s6 .fd{position:relative;display:block;margin-top:calc(30*var(--b))}
-#s6 .fd span{display:block;font-size:max(12px,calc(15*var(--b)));font-weight:500;color:#6f6f6f}
-#s6 .fd span i{font-style:normal;font-weight:300;color:#7c7c7c}
-#s6 .fd input,#s6 .fd textarea{box-sizing:border-box;display:block;width:100%;margin-top:calc(8*var(--b));padding:calc(10*var(--b)) 0;border:0;border-bottom:1px solid rgba(124,124,124,.45);border-radius:0;background:none;font:inherit;font-size:max(16px,calc(20*var(--b)));font-weight:300;color:#6f6f6f;outline:0;resize:vertical}
-#s6 .fd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#00ace0;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.22,1,.36,1)}
-#s6 .fd:focus-within::after{transform:none}
-#s6 .fd.bad span{color:#00ace0}
-#s6 .adv .btn{margin-top:calc(40*var(--b))}
-#s6 .fine{margin-top:calc(22*var(--b));font-size:max(11px,calc(13*var(--b)));font-weight:300;line-height:1.5}
+/* the two ways in: two matching cards on the list's grid. Design it yourself on brand blue, a person on light grey */
+#s6 .ways{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap);align-items:stretch;padding:calc(20*var(--b)) var(--g) calc(150*var(--b));background:#fff}
+#s6 .way{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;padding:calc(66*var(--b)) calc(62*var(--b)) calc(60*var(--b));border-radius:calc(14*var(--b))}
+#s6 .dms{background:#00ace0}
+#s6 .dms .eye,#s6 .dms h3,#s6 .dms .run{color:#fff}
+#s6 .adv{background:#f4f4f4}
+#s6 .way h3{margin-top:calc(16*var(--b))}
+#s6 .way .run{margin-top:calc(20*var(--b));max-width:27em}
+#s6 .how{position:relative;margin:auto 0;padding:calc(50*var(--b)) 0 calc(56*var(--b));counter-reset:h}
+#s6 .how::before{content:"";position:absolute;left:calc(22*var(--b));top:calc(72*var(--b));bottom:calc(78*var(--b));width:1px;background:rgba(255,255,255,.6);transform-origin:50% 0}
+#s6 .how li{counter-increment:h;position:relative;display:flex;align-items:center;gap:calc(26*var(--b))}
+#s6 .how li+li{margin-top:calc(38*var(--b))}
+#s6 .how li::before{content:counter(h);position:relative;z-index:1;flex:none;display:grid;place-items:center;box-sizing:border-box;width:calc(44*var(--b));height:calc(44*var(--b));min-width:30px;min-height:30px;border:1px solid #fff;border-radius:50%;background:#00ace0;font-size:max(13px,calc(18*var(--b)));font-weight:500;color:#fff}
+#s6 .how span{font-size:max(16px,calc(22*var(--b)));font-weight:300;line-height:1.3;color:#fff}
+#s6 .how b{font-weight:500}
+#s6 .dms .btn{margin-top:auto}
+#s6 .call{margin-top:calc(22*var(--b));font-size:max(15px,calc(19*var(--b)));font-weight:300;line-height:1.5}
+#s6 .call a{color:#00ace0;font-weight:500;text-decoration:none;white-space:nowrap;border-bottom:1px solid rgba(0,172,224,.35)}
+#s6 .fs{display:grid;grid-template-columns:1fr 1fr;gap:calc(14*var(--b));width:100%;margin-top:calc(38*var(--b))}
+#s6 .fd{position:relative;display:block}
+#s6 .fd.w2{grid-column:1/-1}
+#s6 .fd input,#s6 .fd textarea{box-sizing:border-box;display:block;width:100%;margin:0;padding:calc(31*var(--b)) calc(20*var(--b)) calc(11*var(--b));border:1px solid rgba(124,124,124,.26);border-radius:calc(10*var(--b));background:#fff;font:inherit;font-size:max(16px,calc(19*var(--b)));font-weight:300;line-height:1.25;color:#6f6f6f;outline:0;transition:border-color .3s,box-shadow .3s}
+#s6 .fd textarea{min-height:calc(124*var(--b));resize:vertical}
+#s6 .fd span{position:absolute;left:calc(21*var(--b));top:calc(22*var(--b));font-size:max(15px,calc(18*var(--b)));font-weight:400;color:#7c7c7c;pointer-events:none;transform-origin:0 0;transition:transform .4s cubic-bezier(.22,1,.36,1),color .3s}
+#s6 .fd span i{font-style:normal;font-weight:300}
+#s6 .fd input:focus+span,#s6 .fd input:not(:placeholder-shown)+span,#s6 .fd textarea:focus+span,#s6 .fd textarea:not(:placeholder-shown)+span{transform:translateY(calc(-12*var(--b))) scale(.72)}
+#s6 .fd input:focus+span,#s6 .fd textarea:focus+span,#s6 .fd.bad span{color:#00ace0}
+#s6 .fd input:focus,#s6 .fd textarea:focus{border-color:#00ace0;box-shadow:0 0 0 3px rgba(0,172,224,.12)}
+#s6 .fd.bad input,#s6 .fd.bad textarea{border-color:#00ace0}
+#s6 .adv .btn{margin-top:auto}
+#s6 .fine{margin:calc(18*var(--b)) 0 calc(30*var(--b));font-size:max(11px,calc(13*var(--b)));font-weight:300;line-height:1.5}
 /* e. Eupepsia is growing: four properties side by side; the one in view widens, the others wait as narrow strips */
 #s6 .s6g{position:relative;background:#fff}
 #s6 .s6g .stg6{display:flex;flex-direction:column;padding:calc(140*var(--b)) 0 calc(110*var(--b))}
@@ -683,10 +698,10 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s6 .props{display:flex;gap:calc(12*var(--x));height:calc(640*var(--b));margin:calc(70*var(--b)) var(--g) 0}
 #s6 .pr{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:#141615;color:#fff;cursor:pointer}
 #s6 .pr .im6{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 60%}
-#s6 .pr .vl{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,.32) 46%,rgba(0,0,0,.08) 76%)}
+#s6 .pr .vl{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,0) 30%),linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,.32) 46%,rgba(0,0,0,.06) 76%)}
 #s6 .pr .ins{position:absolute;left:calc(44*var(--b));bottom:calc(44*var(--b));width:calc(520*var(--b));max-width:calc(100% - 88*var(--b))}
-#s6 .pr .lg{display:block;width:calc(250*var(--b));height:auto}
-#s6 .pr .tg{margin-top:calc(26*var(--b));font-size:max(13px,calc(17*var(--b)));font-weight:500;letter-spacing:.06em}
+#s6 .pr .lg{position:absolute;left:calc(44*var(--b));top:calc(44*var(--b));display:block;width:calc(250*var(--b));height:auto}
+#s6 .pr .tg{font-size:max(13px,calc(17*var(--b)));font-weight:500;letter-spacing:.06em}
 #s6 .pr .ds{margin-top:calc(12*var(--b));font-size:max(15px,calc(21*var(--b)));font-weight:300;line-height:1.35}
 #s6 .pr .sts{display:flex;flex-wrap:wrap;align-items:center;gap:calc(22*var(--b));margin-top:calc(24*var(--b))}
 #s6 .pr .sta{padding:.45em 1em .42em;border:1px solid rgba(255,255,255,.7);border-radius:99px;font-size:max(12px,calc(14*var(--b)));font-weight:500;white-space:nowrap}
@@ -703,7 +718,7 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s6 .s6g.pin .pr .ins{transition:none}
 #s6 .s6g:not(.pin) .pr{cursor:default}
 #s6 .s6g:not(.pin) .pr .ins{width:auto}
-#s6 .s6g:not(.pin) .pr .lg{width:min(100%,calc(220*var(--b)))}
+#s6 .s6g:not(.pin) .pr .lg{width:min(calc(100% - 88*var(--b)),calc(220*var(--b)))}
 /* f. the Boutique */
 #s6 .s6b{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap);align-items:end;padding:calc(130*var(--b)) var(--g) calc(150*var(--b));background:#f4f4f4}
 #s6 .s6b .h6{padding:0}
@@ -756,7 +771,7 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s6 .more{margin:22px 0 32px;font-size:15px}
 #s6 .q button{padding:18px 0;font-size:16px}
 #s6 .q .a p{padding-right:0;font-size:16px}
-#s6 .win{height:86svh}
+#s6 .win .wst{height:86svh}
 #s6 .win .wd6{bottom:44px}
 #s6 .win h2{font-size:clamp(32px,8.6vw,44px)}
 #s6 .win .run{margin-top:12px}
@@ -767,20 +782,26 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s6 .st .cd{height:auto;padding:26px 22px;border-radius:12px}
 #s6 .st .n b{font-size:56px}#s6 .st .k{margin-top:12px;font-size:15px}#s6 .st ul{margin-top:18px}#s6 .st li{padding:11px 0;font-size:15px}
 #s6 .offers .ft{margin-top:28px}#s6 .offers .ft>p{font-size:16px}#s6 .offers .ft>div{flex-wrap:wrap;margin-top:18px;gap:12px}
-#s6 .ways{padding:64px var(--g) 24px}
-#s6 .dms .run{margin-top:12px}#s6 .how{margin-top:28px}#s6 .how li{grid-template-columns:44px 1fr;padding:14px 0;font-size:16px}
-#s6 .dms .btn{margin-top:28px}#s6 .person{margin-top:20px;font-size:15px}
-#s6 .adv{margin:44px calc(-1*var(--g)) 0;padding:40px var(--g) 48px;border-radius:0}
-#s6 .fd{margin-top:22px}#s6 .fd span{font-size:12px}#s6 .fd input,#s6 .fd textarea{font-size:16px}#s6 .fine{font-size:11.5px}
+#s6 .ways{padding:0 var(--g) 64px}
+#s6 .way{padding:34px 22px 30px;border-radius:12px}
+#s6 .way+.way{margin-top:12px}
+#s6 .way h3{margin-top:10px}#s6 .way .run{margin-top:12px}
+#s6 .how{margin:0;padding:30px 0 34px}#s6 .how li+li{margin-top:18px}#s6 .how span{font-size:16px}#s6 .how li::before{width:34px;height:34px;font-size:14px}#s6 .how::before{left:17px;top:47px;bottom:51px}
+#s6 .call{margin-top:14px;font-size:15px}
+#s6 .fs{grid-template-columns:1fr;gap:10px;margin-top:24px}
+#s6 .fd input,#s6 .fd textarea{padding:26px 16px 9px;font-size:16px;border-radius:10px}
+#s6 .fd span{left:17px;top:17px;font-size:15px}
+#s6 .fd input:focus+span,#s6 .fd input:not(:placeholder-shown)+span,#s6 .fd textarea:focus+span,#s6 .fd textarea:not(:placeholder-shown)+span{transform:translateY(-9px) scale(.72)}
+#s6 .adv .btn{margin-top:0}#s6 .fine{margin:16px 0 22px;font-size:11.5px}
 #s6 .s6g .stg6{padding:64px 0 72px}
 #s6 .s6g .h6 .run{margin-top:12px}
 #s6 .props{display:block;height:auto;margin:32px var(--g) 0}
 #s6 .pr{cursor:default}
 #s6 .pr+.pr{margin-top:12px}
 #s6 .pr .im6{position:relative;inset:auto;height:auto;aspect-ratio:16/10}
-#s6 .pr .vl{display:none}
+#s6 .pr .vl{inset:0 0 auto;aspect-ratio:16/5;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0))}
 #s6 .pr .ins{position:relative;left:auto;bottom:auto;width:auto;max-width:none;padding:24px 22px 28px}
-#s6 .s6g:not(.pin) .pr .lg{width:170px}#s6 .pr .tg{margin-top:16px;font-size:13px}#s6 .pr .ds{font-size:15px}#s6 .pr .sts{gap:14px;margin-top:16px}
+#s6 .s6g:not(.pin) .pr .lg{left:20px;top:18px;width:150px}#s6 .pr .tg{font-size:13px}#s6 .pr .ds{font-size:15px}#s6 .pr .sts{gap:14px;margin-top:16px}
 #s6 .pr .nm{display:none}
 #s6 .s6b{padding:64px var(--g) 72px}
 #s6 .s6b .run{margin-top:22px}#s6 .s6b .btn{margin-top:26px}
@@ -910,37 +931,39 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 <div class="qa"><div class="q"><h3><button type="button" id="fq1" aria-expanded="false" aria-controls="fa1"><span>Where exactly are you, and how do I get there?</span><i aria-hidden="true"></i></button></h3><div class="a" id="fa1" role="region" aria-labelledby="fq1"><div><p>On 256 acres in the Blue Ridge Mountains of southwest Virginia: 12940 West Blue Grass Trail, Bland, VA, just off I-77. Most guests drive: about 1½ hours from Roanoke, 2½ from Charlotte, 3 from Raleigh, and around 4½ from Washington, D.C. If you&#x27;re flying, Roanoke is the closest airport and Charlotte the closest international hub; we&#x27;ll help you plan the last leg.</p></div></div></div><div class="q"><h3><button type="button" id="fq2" aria-expanded="false" aria-controls="fa2"><span>What does &quot;all-inclusive&quot; actually include?</span><i aria-hidden="true"></i></button></h3><div class="a" id="fa2" role="region" aria-labelledby="fq2"><div><p>Everything in the list above: your one-on-one consultations, the daily treatments and therapies on your program, all farm-to-table meals, movement and classes, your room, and every facility: pools, salt chalet, gym, the farm itself. Most retreats include your daily treatments; if you&#x27;d like to go deeper, additional treatments can always be added during your stay.</p></div></div></div><div class="q"><h3><button type="button" id="fq3" aria-expanded="false" aria-controls="fa3"><span>How long should I stay?</span><i aria-hidden="true"></i></button></h3><div class="a" id="fa3" role="region" aria-labelledby="fq3"><div><p>Retreats are offered in flexible lengths, from a first-visit reset to immersive programs of 7, 14, 21 days and beyond. The honest answer is that it depends on what you&#x27;re coming for, and it&#x27;s the first thing a wellness advisor will help you settle.</p></div></div></div><div class="q"><h3><button type="button" id="fq4" aria-expanded="false" aria-controls="fa4"><span>Do longer stays come with anything extra?</span><i aria-hidden="true"></i></button></h3><div class="a" id="fa4" role="region" aria-labelledby="fq4"><div><p>They do. Stay three to six nights and one night&#x27;s lodging is on us; stay seven nights or more and a full night of your stay is complimentary. Your wellness advisor applies it when you book; there&#x27;s nothing to claim.</p></div></div></div><div class="q"><h3><button type="button" id="fq5" aria-expanded="false" aria-controls="fa5"><span>What is the food like?</span><i aria-hidden="true"></i></button></h3><div class="a" id="fa5" role="region" aria-labelledby="fq5"><div><p>Daily balanced vegetarian meals, prepared across a variety of cuisines with ingredients from our own organic greenhouses and farm, plus artisan breads, micro-dairy cheeses and our Artisan Chocolate Lab at the 6/4 Terrace. Guests who arrive skeptical tend to leave raving; scroll up for Rhiannon&#x27;s review.</p></div></div></div><div class="q"><h3><button type="button" id="fq6" aria-expanded="false" aria-controls="fa6"><span>Is there alcohol?</span><i aria-hidden="true"></i></button></h3><div class="a" id="fa6" role="region" aria-labelledby="fq6"><div><p>Eupepsia is sober by design: no alcohol anywhere on the property. Clarity is the luxury here, and it&#x27;s easier to feel it than to explain it.</p></div></div></div><div class="q"><h3><button type="button" id="fq7" aria-expanded="false" aria-controls="fa7"><span>Do I need to be fit, flexible, or experienced?</span><i aria-hidden="true"></i></button></h3><div class="a" id="fa7" role="region" aria-labelledby="fq7"><div><p>No. With up to 18 guests at a time, every program, movement included, is shaped to your level, whether that&#x27;s a first gentle walk through the farm or training for your next race.</p></div></div></div><div class="q"><h3><button type="button" id="fq8" aria-expanded="false" aria-controls="fa8"><span>I&#x27;m very active. Will there be enough for me?</span><i aria-hidden="true"></i></button></h3><div class="a" id="fa8" role="region" aria-labelledby="fq8"><div><p>Plenty. A full functional-training gym with cardio and an agility area; a multi-purpose sports hall where pickleball, tennis and badminton games always find willing partners among the guests; seven trails from your door connecting to the Appalachian Trail; mountain biking; and an underwater treadmill for training or recovery days. Every program is shaped to your level, athletes included.</p></div></div></div><div class="q"><h3><button type="button" id="fq9" aria-expanded="false" aria-controls="fa9"><span>Is there anything I need to do before arriving?</span><i aria-hidden="true"></i></button></h3><div class="a" id="fa9" role="region" aria-labelledby="fq9"><div><p>We ask every guest for a simple pre-arrival health test, because immunocompromised guests heal here too, and protecting them is part of the same care you&#x27;ll feel yourself. We&#x27;ll walk you through it when you book; it takes minutes.</p></div></div></div></div>
 </div>
 <div id="plan" class="s6p">
-<div class="win"><div class="ph6"><img src="images/s6-food.webp" alt="Guests sharing a farm-to-table meal in the dining hall" width="1400" height="933" loading="lazy" decoding="async"></div>
-<div class="wd6"><p class="eye">Two ways in</p><h2>Plan your all-inclusive stay</h2><p class="run">Our wellness advisors are here to help you choose the retreat that's right for you.</p></div></div>
+<div class="win"><div class="wst"><div class="ph6"><img src="images/s6-food.webp" alt="Guests sharing a farm-to-table meal in the dining hall" width="1400" height="933" loading="lazy" decoding="async"></div>
+<div class="wd6"><p class="eye">Two ways in</p><h2>Plan your all-inclusive stay</h2><p class="run">Our wellness advisors are here to help you choose the retreat that's right for you.</p></div></div></div>
 <div class="offers">
 <div class="h6"><h3>Your Fall Specials</h3><p class="run">The longer you stay, the more is included.</p></div>
 <ol class="steps"><li class="st st1"><div class="cd"><p class="n"><b>3</b> nights</p><p class="k">Relax &amp; Unwind</p><ul><li>A complimentary Marma therapy</li></ul></div></li><li class="st st2"><div class="cd"><p class="n"><b>4</b> nights</p><p class="k">A Gentle Reset</p><ul><li>A complimentary lodging night <em>Save $270</em></li><li>A complimentary Marma therapy</li><li>A foot massage</li></ul></div></li><li class="st st3"><div class="cd"><p class="n"><b>5–6</b> nights</p><p class="k">Rebalance &amp; Recharge</p><ul><li>A complimentary lodging night <em>Save $270</em></li><li>A complimentary Marma therapy</li><li>A Dead Sea mud wrap</li><li>A foot massage</li></ul></div></li><li class="st st4"><div class="cd"><p class="n"><b>7+</b> nights</p><p class="k">Deeper Transformation</p><ul><li>An extra wellness night, with lodging, meals and your wellness package <em>Save $600</em></li><li>A full body massage of your choice</li><li>A grounding and balancing Ayurvedic treatment of your choice</li></ul></div></li></ol>
 <div class="ft"><p>Every stay also includes 10% off your next visit.</p><div><a class="btn b6" href="https://eupepsia.com/offer" target="_blank" rel="noopener"><span>See All Current Offers</span></a><p class="note">Includes return guest and group offers.</p></div></div>
 </div>
 <div class="ways">
-<div class="dms">
+<div class="way dms">
 <p class="eye">Your stay, designed by you.</p><h3>Design My Stay</h3>
 <p class="run">Design your wellness experience. Choose your retreat and your dates, and watch your stay take shape, step by step.</p>
 <ol class="how"><li><span><b>Choose</b> your retreat and how long you'll stay</span></li><li><span><b>Select</b> your dates</span></li><li><span><b>See</b> your all-inclusive stay come together</span></li></ol>
-<a class="btn b6 fill" href="https://bookings.eupepsia.com/" target="_blank" rel="noopener"><span>Start Designing My Stay</span></a>
-<p class="person"><span>Prefer a person?</span>Call or text: <a href="tel:+12767220584">(276) 722-0584</a> or <a href="tel:+15716438236">(571) 643-8236</a> · 9am–9pm ET</p>
+<a class="btn b6 inv" href="https://bookings.eupepsia.com/" target="_blank" rel="noopener"><span>Start Designing My Stay</span></a>
 </div>
-<form class="adv" id="talk" novalidate>
-<h3>Speak With a Wellness Advisor</h3>
+<form class="way adv" id="talk" novalidate>
+<p class="eye">Prefer a person?</p><h3>Speak With a Wellness Advisor</h3>
 <p class="run">We're here to answer any questions and to help you design your personalized experience and stay. Happy to talk it through by phone, text or email.</p>
-<label class="fd"><span>Name</span><input name="name" autocomplete="name" required></label>
-<label class="fd"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
-<label class="fd"><span>Mobile</span><input type="tel" name="mobile" autocomplete="tel"></label>
-<label class="fd"><span>Anything we should know? <i>(optional)</i></span><textarea name="note" rows="2"></textarea></label>
-<button class="btn b6 fill" type="submit"><span>Speak With an Advisor</span></button>
+<p class="call">Call or text: <a href="tel:+12767220584">(276) 722-0584</a> or <a href="tel:+15716438236">(571) 643-8236</a> · 9am–9pm ET</p>
+<div class="fs">
+<label class="fd w2"><input name="name" autocomplete="name" required placeholder=" "><span>Name</span></label>
+<label class="fd"><input type="email" name="email" autocomplete="email" required placeholder=" "><span>Email</span></label>
+<label class="fd"><input type="tel" name="mobile" autocomplete="tel" placeholder=" "><span>Mobile</span></label>
+<label class="fd w2"><textarea name="note" rows="3" placeholder=" "></textarea><span>Anything we should know? <i>(optional)</i></span></label>
+</div>
 <p class="fine">By submitting this form, you agree to receive calls and text messages from Eupepsia Wellness Resort about your inquiry and our offers. Msg &amp; data rates may apply. Reply STOP to opt out.</p>
+<button class="btn b6 fill" type="submit"><span>Speak With an Advisor</span></button>
 </form>
 </div>
 </div>
 <div class="s6g" id="resorts">
 <div class="stg6">
 <div class="h6"><div><p class="eye">One resort · four experiences</p><h2>Eupepsia is growing.</h2></div><p class="run">One philosophy of wellbeing, four ways to live it, minutes apart in the quiet of Virginia's Blue Ridge Mountains.</p></div>
-<ul class="props"><li class="pr pr-farm" data-i="0"><img class="im6" src="images/s6-farm.webp" alt="The stone labyrinth set in the pastures at Eupepsia, the creek winding past" loading="lazy" decoding="async"><i class="vl" aria-hidden="true"></i><div class="ins"><img class="lg" src="images/s6-l-farm.webp" alt="Eupepsia Wellness Resort, The Farm" loading="lazy" decoding="async"><p class="tg">Purify · Nourish · Balance</p><p class="ds">Personalized spa therapies and Ayurvedic advanced healing with authentic, artisanal farm-to-table cuisine.</p><p class="sts"><span class="sta here">You are here</span></p></div><p class="nm" aria-hidden="true"><span>The Farm</span></p></li><li class="pr pr-hive" data-i="1"><img class="im6" src="images/s6-hive.webp" alt="Rendering of the Apitherapy resort, The Hive" loading="lazy" decoding="async"><i class="vl" aria-hidden="true"></i><div class="ins"><img class="lg" src="images/s6-l-hive.webp" alt="Eupepsia Wellness Resort, The Hive" loading="lazy" decoding="async"><p class="tg">Trust · Breathe · Heal</p><p class="ds">An integrated apitherapy healing experience in the midst of a bee haven.</p><p class="sts"><span class="sta">Opening soon</span><a class="go" href="https://eupepsia.com/apitherapy/" target="_blank" rel="noopener">Discover The Hive <span aria-hidden="true">→</span></a></p></div><p class="nm" aria-hidden="true"><span>The Hive</span></p></li><li class="pr pr-golf" data-i="2"><img class="im6" src="images/s6-golf.webp" alt="Rendering of the Eupepsia Golf Sanctuary course" loading="lazy" decoding="async"><i class="vl" aria-hidden="true"></i><div class="ins"><img class="lg" src="images/s6-l-golf.webp" alt="Eupepsia Wellness Resort, Golf Sanctuary" loading="lazy" decoding="async"><p class="tg">Posture · Focus · Longevity</p><p class="ds">A holistic golf practice destination to clear your mind, up your game and up your life.</p><p class="sts"><span class="sta">Coming soon</span><a class="go" href="https://eupepsia.com/golf/" target="_blank" rel="noopener">See what&#x27;s coming <span aria-hidden="true">→</span></a></p></div><p class="nm" aria-hidden="true"><span>Golf Sanctuary</span></p></li><li class="pr pr-village" data-i="3"><img class="im6" src="images/s6-village.webp" alt="Rendering of The Village, glamping at Eupepsia" loading="lazy" decoding="async"><i class="vl" aria-hidden="true"></i><div class="ins"><img class="lg" src="images/s6-l-village.webp" alt="Eupepsia Wellness Resort, The Village" loading="lazy" decoding="async"><p class="tg">Restore · Move · Connect</p><p class="ds">A high-end, immersive glamping experience conducive to healthy and meaningful connections.</p><p class="sts"><span class="sta">Coming soon</span></p></div><p class="nm" aria-hidden="true"><span>The Village</span></p></li></ul>
+<ul class="props"><li class="pr pr-farm" data-i="0"><img class="im6" src="images/s6-farm.webp" alt="The stone labyrinth set in the pastures at Eupepsia, the creek winding past" loading="lazy" decoding="async"><i class="vl" aria-hidden="true"></i><img class="lg" src="images/s6-l-farm.webp" alt="Eupepsia Wellness Resort, The Farm" loading="lazy" decoding="async"><div class="ins"><p class="tg">Purify · Nourish · Balance</p><p class="ds">Personalized spa therapies and Ayurvedic advanced healing with authentic, artisanal farm-to-table cuisine.</p><p class="sts"><span class="sta here">You are here</span></p></div><p class="nm" aria-hidden="true"><span>The Farm</span></p></li><li class="pr pr-hive" data-i="1"><img class="im6" src="images/s6-hive.webp" alt="Rendering of the Apitherapy resort, The Hive" loading="lazy" decoding="async"><i class="vl" aria-hidden="true"></i><img class="lg" src="images/s6-l-hive.webp" alt="Eupepsia Wellness Resort, The Hive" loading="lazy" decoding="async"><div class="ins"><p class="tg">Trust · Breathe · Heal</p><p class="ds">An integrated apitherapy healing experience in the midst of a bee haven.</p><p class="sts"><span class="sta">Opening soon</span><a class="go" href="https://eupepsia.com/apitherapy/" target="_blank" rel="noopener">Discover The Hive <span aria-hidden="true">→</span></a></p></div><p class="nm" aria-hidden="true"><span>The Hive</span></p></li><li class="pr pr-golf" data-i="2"><img class="im6" src="images/s6-golf.webp" alt="Rendering of the Eupepsia Golf Sanctuary course" loading="lazy" decoding="async"><i class="vl" aria-hidden="true"></i><img class="lg" src="images/s6-l-golf.webp" alt="Eupepsia Wellness Resort, Golf Sanctuary" loading="lazy" decoding="async"><div class="ins"><p class="tg">Posture · Focus · Longevity</p><p class="ds">A holistic golf practice destination to clear your mind, up your game and up your life.</p><p class="sts"><span class="sta">Coming soon</span><a class="go" href="https://eupepsia.com/golf/" target="_blank" rel="noopener">See what&#x27;s coming <span aria-hidden="true">→</span></a></p></div><p class="nm" aria-hidden="true"><span>Golf Sanctuary</span></p></li><li class="pr pr-village" data-i="3"><img class="im6" src="images/s6-village.webp" alt="Rendering of The Village, glamping at Eupepsia" loading="lazy" decoding="async"><i class="vl" aria-hidden="true"></i><img class="lg" src="images/s6-l-village.webp" alt="Eupepsia Wellness Resort, The Village" loading="lazy" decoding="async"><div class="ins"><p class="tg">Restore · Move · Connect</p><p class="ds">A high-end, immersive glamping experience conducive to healthy and meaningful connections.</p><p class="sts"><span class="sta">Coming soon</span></p></div><p class="nm" aria-hidden="true"><span>The Village</span></p></li></ul>
 </div>
 </div>
 <div class="s6b">
@@ -1644,13 +1667,13 @@ let gPin=false,gc=0,graf=0,snapT=0,wake=()=>{};
 const gRun=()=>G.offsetHeight-innerHeight,gTop=()=>G.getBoundingClientRect().top+scrollY;
 props.forEach((p,i)=>p.addEventListener('click',ev=>{if(!gPin||ev.target.closest('a'))return;scrollTo({top:gTop()+gRun()*i/(N-1),behavior:'smooth'})}));
 function gPaint(f){props.forEach((p,i)=>{const w=sm(cl(1-Math.abs(f-i))),t=cl((w-.5)/.5),inn=p.querySelector('.ins');
-  p.style.flexGrow=(1+4.4*w).toFixed(3);inn.style.opacity=t.toFixed(3);inn.style.transform=t>=1?'':`translateY(${((1-oc(t))*22).toFixed(1)}px)`;
+  p.style.flexGrow=(1+4.4*w).toFixed(3);inn.style.opacity=t.toFixed(3);p.querySelector('.lg').style.opacity=t.toFixed(3);inn.style.transform=t>=1?'':`translateY(${((1-oc(t))*22).toFixed(1)}px)`;
   p.querySelector('.nm').style.opacity=cl(1-w*1.8).toFixed(3);p.querySelector('.im6').style.transform=`scale(${(1.12-.12*w).toFixed(4)})`;
   p.querySelector('.vl').style.opacity=(1-.18*w).toFixed(3);p.setAttribute('aria-current',w>.5?'true':'false')})}
-function gUnpaint(){props.forEach(p=>{p.style.flexGrow='';const inn=p.querySelector('.ins');inn.style.opacity=inn.style.transform='';p.querySelector('.nm').style.opacity='';p.querySelector('.im6').style.transform='';p.querySelector('.vl').style.opacity='';p.removeAttribute('aria-current')})}
+function gUnpaint(){props.forEach(p=>{p.style.flexGrow='';p.querySelector('.lg').style.opacity='';const inn=p.querySelector('.ins');inn.style.opacity=inn.style.transform='';p.querySelector('.nm').style.opacity='';p.querySelector('.im6').style.transform='';p.querySelector('.vl').style.opacity='';p.removeAttribute('aria-current')})}
 const gTarget=()=>cl(-G.getBoundingClientRect().top/gRun())*(N-1);
 function gTick(){graf=0;const t=gTarget();gc+=(t-gc)*.13;if(Math.abs(t-gc)<.002)gc=t;gPaint(gc);if(gc!==t)graf=requestAnimationFrame(gTick)}
-function setup(){const want=MOVES&&DESK.matches&&innerWidth>=1024;if(want!==gPin){gPin=want;G.classList.toggle('pin',want);W6.classList.toggle('pin',want);if(want){gc=gTarget();gPaint(gc)}else gUnpaint()}}
+function setup(){const want=MOVES&&DESK.matches&&innerWidth>=1024;if(want!==gPin){gPin=want;G.classList.toggle('pin',want);W6.classList.toggle('pin',want);q('.win').classList.toggle('pin',want);if(want){gc=gTarget();gPaint(gc)}else gUnpaint()}}
 setup();addEventListener('resize',()=>{setup();wake()});
 // a gentle settle on the nearest property once the hand stops
 function snap(){if(!gPin)return;const r=-G.getBoundingClientRect().top,run=gRun();if(r<=2||r>=run-2)return;const f=r/run*(N-1),n=Math.round(f);if(Math.abs(f-n)<.03)return;scrollTo({top:gTop()+run*n/(N-1),behavior:'smooth'})}
@@ -1661,7 +1684,7 @@ function tick(t){traf=0;if(!tOn){lt=0;return}const dt=lt?Math.min(.05,(t-lt)/100
   const half=tk.scrollWidth/2,v=34+Math.max(-260,Math.min(260,tv*.22));tx=(tx-v*dt)%half;if(tx>0)tx-=half;tk.style.transform=`translate3d(${tx.toFixed(1)}px,0,0)`;traf=requestAnimationFrame(tick)}
 new IntersectionObserver(([en])=>{tOn=en.isIntersecting;if(tOn&&!traf){ly=scrollY;traf=requestAnimationFrame(tick)}}).observe(q('.tick'));
 // words: headings rise line by line, the rest follows softly
-const lines=[['.s6t .rate',0],['.s6a .h6',0],['.s6f .h6',0],['.offers .h6',0],['.dms',0],['.adv',160],['.s6g .h6',0],['.s6b .h6',0],['.s6b .bt',140]];
+const lines=[['.s6t .rate',0],['.s6a .h6',0],['.s6f .h6',0],['.offers .h6',0],['.s6g .h6',0],['.s6b .h6',0],['.s6b .bt',140]];
 for(const[sel,d0]of lines){const box=q(sel);if(!box||!below(box))continue;const kids=box.matches('.rate')?[box]:[...box.children];kids.forEach(x=>x.style.opacity=0);
   watch(box,()=>kids.forEach((x,i)=>x.matches('h2,.rate')?rise(x,d0+i*130):fade(x,d0+i*130,12)),'0px 0px -12% 0px',()=>kids.forEach(x=>x.style.opacity=''))}
 // the awards arrive one by one, each divider drawing down beside its mark
@@ -1679,18 +1702,24 @@ for(const[sel,d0]of lines){const box=q(sel);if(!box||!below(box))continue;const 
     ws.forEach((w,k)=>w.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:900,delay:d+520+k*110,easing:SOFTC,fill:'backwards'}));
     x.querySelectorAll('em').forEach(m=>m.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'none'}],{duration:700,delay:d+1050,easing:'cubic-bezier(.3,1.5,.5,1)',fill:'backwards'}))}),
     '0px 0px -10% 0px',()=>it.forEach(x=>x.style.opacity=''))}}
+// the two ways in: the cards rise side by side, their words follow, and the path through the three steps draws down
+{const ws=qa('.way');if(ws.length&&below(ws[0])){ws.forEach(x=>x.style.opacity=0);
+  watch(q('.ways'),()=>{ws.forEach((x,i)=>{const d=i*170;x.style.opacity='';x.animate([{opacity:0,transform:'translateY(70px)'},{opacity:1,transform:'none'}],{duration:1400,delay:d,easing:SOFTC,fill:'backwards'});
+    [...x.children].forEach((c,k)=>c.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:900,delay:d+320+k*90,easing:SOFTC,fill:'backwards'}))});
+    try{q('.how').animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:1200,delay:760,easing:OPEN,fill:'backwards',pseudoElement:'::before'})}catch(e){}
+    qa('.how li').forEach((l,k)=>{try{l.animate([{transform:'scale(.4)',opacity:0},{transform:'none',opacity:1}],{duration:700,delay:700+k*260,easing:'cubic-bezier(.3,1.5,.5,1)',fill:'backwards',pseudoElement:'::before'})}catch(e){}})},
+    '0px 0px -10% 0px',()=>ws.forEach(x=>x.style.opacity=''))}}
 // the footer settles in by columns
 {const it=[...document.querySelectorAll('#s6z .top>*')];if(it.length&&below(it[0])){it.forEach(x=>x.style.opacity=0);
   watch(document.getElementById('s6z'),()=>it.forEach((x,i)=>fade(x,i*90,14)),'0px 0px -6% 0px',()=>it.forEach(x=>x.style.opacity=''))}}
 // the window and the last photo follow the scroll
-const win=q('.win'),wpic=q('.win .ph6'),wimg=q('.win img'),wt=q('.win .wd6'),fimg=q('.s6w img'),ftxt=q('.s6w .wd6');
-if(below(wt)){[...wt.children].forEach(x=>x.style.opacity=0);watch(wt,()=>[...wt.children].forEach((x,i)=>x.matches('h2')?rise(x,240+i*140):fade(x,240+i*140,12)),'0px 0px -8% 0px',()=>[...wt.children].forEach(x=>x.style.opacity=''))}
+const win=q('.win'),wimg=q('.win img'),wt=q('.win .wd6'),fimg=q('.s6w img'),ftxt=q('.s6w .wd6');
+if(below(wt)){[...wt.children].forEach(x=>x.style.opacity=0);watch(win,()=>[...wt.children].forEach((x,i)=>x.matches('h2')?rise(x,120+i*140):fade(x,120+i*140,12)),'0px 0px -58% 0px',()=>[...wt.children].forEach(x=>x.style.opacity=''))}
 if(below(ftxt)){[...ftxt.children].forEach(x=>x.style.opacity=0);watch(ftxt,()=>[...ftxt.children].forEach((x,i)=>x.matches('h2')?rise(x,i*220):ink(x)),'0px 0px -18% 0px',()=>[...ftxt.children].forEach(x=>x.style.opacity=''))}
 let pend=0;
 function draw(){pend=0;const vh=innerHeight,vw=innerWidth;
   for(const j of once)if(!j.done&&j.el.getBoundingClientRect().bottom<0){j.done=1;j.o.disconnect();j.plain&&j.plain()}
-  {const r=win.getBoundingClientRect();if(r.bottom>0&&r.top<vh){const E=oc(cl((vh-r.top)/(vh*.95))),sx=(1-E)*(DESK.matches?210*vw/1920:24),sy=(1-E)*vh*.1;
-    wpic.style.clipPath=E>=1?'':`inset(${sy.toFixed(1)}px ${sx.toFixed(1)}px ${sy.toFixed(1)}px ${sx.toFixed(1)}px)`;wimg.style.transform=`scale(${(1.2-.2*E).toFixed(4)}) translateY(${(Math.max(0,-r.top)*.12).toFixed(1)}px)`}}
+  {const r=win.getBoundingClientRect();if(r.bottom>0&&r.top<vh){const p=cl((vh-r.top)/(vh+win.offsetHeight*.6));wimg.style.transform=`scale(${(1.14-.14*sm(p)).toFixed(4)})`}}
   {const r=W6.getBoundingClientRect();if(r.bottom>0&&r.top<vh){const p=cl((vh-r.top)/(W6.offsetHeight));fimg.style.transform=`scale(${(1.2-.2*sm(p)).toFixed(4)})`}}
   if(gPin&&!graf)graf=requestAnimationFrame(gTick)}
 wake=()=>{if(!pend){pend=1;requestAnimationFrame(draw)}clearTimeout(snapT);snapT=setTimeout(snap,220)};
