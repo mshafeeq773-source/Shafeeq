@@ -437,9 +437,11 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s5 .s5a .run{margin-top:calc(41.7*var(--b));width:23.18em}
 #s5 .s5a .btn.blue{margin-top:calc(29.9*var(--b));width:calc(196.3*var(--u))}
 #s5 .cards{display:flex;gap:calc(19*var(--b));margin-top:calc(73.3*var(--b))}
-#s5 .cards li{position:relative;width:calc(214.2*var(--b));height:calc(282.5*var(--b));border-radius:calc(14.1*var(--b));overflow:hidden;background:#d9d4cc;
+#s5 .cards li{position:relative;width:calc(214.2*var(--b));height:calc(282.5*var(--b));border-radius:calc(14.1*var(--b));overflow:hidden;background:#d9d4cc;transform-origin:50% 100%;
   transition:transform .6s cubic-bezier(.22,1,.36,1),box-shadow .6s cubic-bezier(.22,1,.36,1)}
 #s5 .cards figure{position:absolute;inset:0}
+#s5 .cards li::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(105deg,rgba(255,255,255,0) 36%,rgba(255,255,255,.2) 50%,rgba(255,255,255,0) 64%);transform:translateX(-135%);pointer-events:none}
+@media(hover:hover){#s5 .cards li:hover::before{transform:translateX(135%);transition:transform 1.2s cubic-bezier(.45,0,.2,1)}}
 #s5 .cards img{width:100%;height:100%;object-fit:cover;display:block;transition:scale 1s cubic-bezier(.22,1,.36,1)}
 #s5 .cards li::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.42),rgba(0,0,0,.12) 34%,rgba(0,0,0,0) 52%);pointer-events:none}
 #s5 .cards p{position:absolute;z-index:1;left:calc(23.7*var(--b));right:calc(12*var(--b));bottom:calc(17*var(--b));color:#fff}
@@ -493,8 +495,15 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s5 .row3 figcaption{width:15.9em;margin-top:calc(16.8*var(--x));font-size:max(15px,calc(22*var(--b)));font-weight:300;line-height:1.2;color:#7c7c7c}
 #s5 .row3 figure:last-child figcaption{width:auto}
 /* Everything here is yours: words and the list on grey, the hanging chair on the right */
-#s5 .s5i{position:relative;display:flex;align-items:center;min-height:100svh;background:#f4f4f4}
-#s5 .s5i .txt{position:relative;z-index:1;box-sizing:border-box;width:50%;padding:calc(90*var(--b)) calc(40*var(--x)) calc(90*var(--b)) calc(212*var(--x))}
+#s5 .s5i{position:relative;background:#f4f4f4}
+#s5 .s5i .txt{position:relative;z-index:1;box-sizing:border-box}
+/* on the list's own grid: the words sit over the first column, the photo fills the second, and both end on one line just above the list */
+@media (min-width:900px) and (min-aspect-ratio:21/20){
+#s5 .s5i{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(120*var(--x));align-items:end;padding:calc(130*var(--b)) calc(210*var(--x)) 0}
+#s5 .s5i .txt{padding:0 0 calc(4*var(--b))}
+#s5 .s5i .ph{position:relative;inset:auto;aspect-ratio:3/2}
+#s5 .s5i .ph img{object-position:60% 50%}
+}
 #s5 .s5i h2{margin-top:calc(23.4*var(--b));font-size:max(28px,calc(54*var(--b)));font-weight:500;line-height:1.126;color:#00ace0;text-wrap:wrap}
 #s5 .s5i .run{margin-top:calc(22.4*var(--b));max-width:28.4em}
 /* the list, in its own band under the split: two columns of four on the 1500 grid, in the page's own text size.
@@ -651,7 +660,7 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 <figure class="q5 q2"><svg viewBox="2.98 6.9 114.04 73.3" aria-hidden="true"><path d="M30.65 7.9C45.38 7.9 57.32 19.84 57.32 34.57C57.32 55.47 42.96 67.4 27.31 77.95C25.54 79.15 23.33 77.15 24.35 75.26C26.81 70.73 28.49 66.06 28.91 61.18C14.99 60.28 3.98 48.71 3.98 34.57C3.98 19.84 15.92 7.9 30.65 7.9Z"/><path d="M89.35 7.9C104.08 7.9 116.02 19.84 116.02 34.57C116.02 55.47 101.66 67.4 86.02 77.95C84.24 79.15 82.03 77.15 83.05 75.26C85.51 70.73 87.2 66.06 87.61 61.18C73.69 60.28 62.68 48.71 62.68 34.57C62.68 19.84 74.62 7.9 89.35 7.9Z"/></svg><blockquote><p>I also did the Ayurveda body type assessment. First time hearing about it — it was eye-opening… She took time to ask questions and dug deep. Her remarks made me rethink things. She made several recommendations, which I plan to implement.</p></blockquote><figcaption>Alex G</figcaption></figure>
 <div class="s5i">
 <div class="txt"><p class="eye">Simply Part of your Stay</p><h2>Everything<br class="d"> here is yours.</h2><p class="run">Your stay is all-inclusive in the fullest sense: everything below comes with it, shaped to your program.</p></div>
-<figure class="ph"><img src="images/s5-chair.webp" alt="A guest working on a laptop in a hanging rattan chair in the garden" width="1400" height="1579" loading="lazy" decoding="async"></figure>
+<figure class="ph"><picture><source media="(min-width:900px) and (min-aspect-ratio:21/20)" srcset="images/s5-chair-w.webp" width="1800" height="1200"><img src="images/s5-chair.webp" alt="A guest working on a laptop in a hanging rattan chair in the garden" width="1400" height="1579" loading="lazy" decoding="async"></picture></figure>
 </div>
 <div class="s5j"><ul class="inc"><li><b>One-on-one consultations</b><span>Before and during your stay, with a team that listens</span></li><li><b>All meals, farm-to-table</b><span>Grown on our own wellness farm</span></li><li><b>Rooms built for deep sleep</b><span><i>Cedar-chalet warmth,</i> <i>custom-designed mattresses,</i><br class=d> <i>pure mountain air</i></span></li><li><b>The farm and the mountains</b><span>Gardens, greenhouses, trails and Blue Ridge quiet</span></li><li><b>Daily Ayurvedic treatments &amp; spa therapies</b><span>Based on your chosen wellness package</span></li><li><b>Movement &amp; fitness, your way</b><span><i>The functional gym,</i> <i>sports hall,</i> <i>guided hikes,</i> <i>nature walks</i><br class=d> <i>and mountain biking,</i> <i>water-based movement,</i> <i>daily classes</i></span></li><li><b>The Wellness Spa, all of it</b><span><i>Hydrotherapy pool,</i> <i>Himalayan salt chalet,</i><br class=d> <i>jacuzzi,</i> <i>heated stone lounges</i></span></li><li><b>A team that knows your name</b><span>The same people, your whole stay</span></li></ul></div>
 </section>
@@ -1273,13 +1282,22 @@ for(const blk of qa('.s5a,.s5i')){const ph=blk.querySelector('.ph'),img=ph.query
     cards=[...blk.querySelectorAll('.cards li')],rows=[...blk.querySelectorAll('.inc li')];opens.push({ph,img});
   if(!below(ph)&&!below(blk.querySelector('.txt')))continue;
   ph.style.clipPath='inset(0 100% 0 0)';txt.forEach(x=>x.style.opacity=0);cards.forEach(x=>x.style.opacity=0);rows.forEach(x=>x.style.opacity=0);
+  // the four products stand up onto the counter one after another: each card rises from its bottom edge, the product settles from close up,
+  // the shade under the label gathers, the two label lines rise out of their slot, and a single glint of light crosses the card
+  if(cards.length)watch(blk.querySelector('.cards'),()=>cards.forEach((c,i)=>{const d=180+i*150,img=c.querySelector('img'),ln=[...c.querySelectorAll('small,b')],pe=(k,o)=>{try{c.animate(k,{...o,pseudoElement:o.pe})}catch(e){}};
+      c.style.opacity='';
+      c.animate([{opacity:0,transform:'perspective(1100px) translateY(18%) rotateX(32deg)'},{opacity:1,offset:.32},{opacity:1,transform:'perspective(1100px) translateY(0) rotateX(0deg)'}],{duration:1500,delay:d,easing:'cubic-bezier(.2,.85,.25,1)',fill:'backwards'});
+      img.animate([{transform:'scale(1.34) translateY(5%)'},{transform:'none'}],{duration:2300,delay:d,easing:SOFT,fill:'backwards'});
+      pe([{opacity:0},{opacity:1}],{duration:900,delay:d+420,easing:'ease-out',fill:'backwards',pe:'::after'});
+      ln.forEach((x,k)=>x.animate([{transform:'translateY(105%)',clipPath:'inset(0 0 105% 0)'},{transform:'none',clipPath:'inset(0 0 0 0)'}],{duration:950,delay:d+640+k*110,easing:SOFT,fill:'backwards'}));
+      pe([{transform:'translateX(-135%)'},{transform:'translateX(135%)'}],{duration:1400,delay:d+1050,easing:'cubic-bezier(.45,0,.2,1)',pe:'::before'})}),
+    '0px 0px -8% 0px',()=>cards.forEach(x=>x.style.opacity=''));
   watch(blk,()=>{ph.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:1500,easing:'cubic-bezier(.65,0,.2,1)'});ph.style.clipPath='';
     img.animate([{scale:1.16},{scale:1}],{duration:2500,easing:SOFT});
     txt.forEach((x,i)=>x.matches('h2')?rise(x,200+i*140):fade(x,200+i*140,x.matches('svg')?6:10));
     // the four products are dealt in, left to right; the list follows line by line, each rule drawing out under its words
-    cards.forEach((c,i)=>{c.style.opacity='';c.animate([{opacity:0,transform:`translateY(${Math.round(innerHeight*.06)}px) scale(.96)`},{opacity:1,transform:'none'}],{duration:1100,delay:620+i*120,easing:SOFT,fill:'backwards'})});
     rows.forEach((r,i)=>{r.style.opacity='';r.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:900,delay:620+i*90,easing:SOFT,fill:'backwards'})})},
-    '0px 0px -24% 0px',()=>{ph.style.clipPath='';txt.forEach(x=>x.style.opacity='');cards.forEach(x=>x.style.opacity='');rows.forEach(x=>x.style.opacity='')})}
+    '0px 0px -24% 0px',()=>{ph.style.clipPath='';txt.forEach(x=>x.style.opacity='');rows.forEach(x=>x.style.opacity='')})}
 // the guests' words: the quote marks draw themselves, the words ink in, then the name
 for(const f of qa('.q5')){const paths=[...f.querySelectorAll('path')],p=f.querySelector('p'),c=f.querySelector('figcaption');if(!below(f))continue;
   p.style.opacity=0;c.style.opacity=0;paths.forEach(x=>{const L=x.getTotalLength();x.style.strokeDasharray=L;x.style.strokeDashoffset=L});
@@ -1287,9 +1305,19 @@ for(const f of qa('.q5')){const paths=[...f.querySelectorAll('path')],p=f.queryS
     setTimeout(()=>ink(p),520);fade(c,1500,8)},'0px 0px -18% 0px',()=>{p.style.opacity=c.style.opacity='';paths.forEach(x=>{x.style.strokeDasharray=x.style.strokeDashoffset=''})})}
 // the evening row: the three photos rise into their frames one after another, their captions follow
 const row=qa('.row3 figure').map((f,n)=>({f,box:f.querySelector('.f'),i:f.querySelector('img'),c:f.querySelector('figcaption'),n,d:[.9,-.6,.9][n]}));
-if(row.length&&below(row[0].box)){row.forEach(o=>{o.box.style.clipPath='inset(100% 0 0 0)';o.c.style.opacity=0});
-  watch(q('.row3'),()=>row.forEach(o=>{o.box.animate([{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:1400,delay:o.n*160,easing:'cubic-bezier(.65,0,.2,1)',fill:'backwards'});o.box.style.clipPath='';
-    o.i.animate([{scale:1.28},{scale:1.06}],{duration:2400,delay:o.n*160,easing:SOFT,fill:'backwards'});fade(o.c,520+o.n*160,12)}),'0px 0px -12% 0px',()=>row.forEach(o=>{o.box.style.clipPath='';o.c.style.opacity=''}))}
+// the evening row is tied to the scroll, so it plays forwards and backwards with the hand: the three frames rise and open downwards, one after
+// another, each photo arriving dim and close up; as it lands, its own light comes on (the oven fire, the candle, the lamp) and its caption follows
+const sm=x=>x*x*(3-2*x),oc=x=>1-(1-x)**3;let rraf=0;
+// each frame follows its own place on the page; side by side they share the first frame's clock and follow it 0.15 apart, stacked on a phone each runs on its own
+function rowTargets(){const vh=innerHeight,T0=row[0].f.getBoundingClientRect().top;return row.map(o=>{const T=o.f.getBoundingClientRect().top,side=Math.abs(T-T0)<4;
+  return cl(cl((vh*.94-(side?T0:T))/(vh*.56))-(side?o.n*.15:0))/.62})}
+function rowPaint(o,e){const vh=innerHeight;e=cl(e);const E=oc(e),C=sm(e),L=sm(cl((e-.38)/.62)),Tc=oc(cl((e-.56)/.44));
+  o.box.style.transform=E>=1?'':`translateY(${((1-E)*.13*vh).toFixed(1)}px)`;o.box.style.clipPath=C>=1?'':`inset(0 0 ${((1-C)*100).toFixed(2)}% 0)`;
+  o.i.style.transform=C>=1?'':`scale(${(1+.3*(1-C)).toFixed(4)})`;o.i.style.filter=L>=1?'':`brightness(${(.3+.7*L).toFixed(3)}) saturate(${(.5+.5*L).toFixed(3)})`;
+  o.c.style.opacity=Tc>=1?'':Tc.toFixed(3);o.c.style.transform=Tc>=1?'':`translateY(${((1-Tc)*26).toFixed(1)}px)`}
+function rowTick(){rraf=0;const t=rowTargets();let moving=0;row.forEach((o,k)=>{if(o.rc==null)o.rc=t[k];o.rc+=(t[k]-o.rc)*.1;if(Math.abs(t[k]-o.rc)<.0015)o.rc=t[k];else moving=1;rowPaint(o,o.rc)});if(moving)rraf=requestAnimationFrame(rowTick)}
+const rowWake=()=>{if(!rraf)rraf=requestAnimationFrame(rowTick)};
+if(row.length){const t=rowTargets();row.forEach((o,k)=>{o.rc=t[k];rowPaint(o,t[k])});addEventListener('scroll',rowWake,{passive:true});addEventListener('resize',rowWake)}
 {const rows=qa('.s5j li');if(rows.length&&below(rows[0])){rows.forEach(r=>r.style.opacity=0);
   watch(q('.s5j'),()=>rows.forEach((r,i)=>{const k=i%4,d=k*110+(i>=4?160:0);r.style.opacity='';r.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:1000,delay:d,easing:SOFT,fill:'backwards'});
     try{r.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:1100,delay:d,easing:SOFT,fill:'backwards',pseudoElement:'::before'})}catch(e){}}),'0px 0px -16% 0px',()=>rows.forEach(r=>r.style.opacity=''))}}
