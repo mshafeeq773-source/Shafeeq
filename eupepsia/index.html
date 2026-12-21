@@ -655,9 +655,9 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s6 .st4 li{border-color:rgba(255,255,255,.38)}
 #s6 .st em{display:inline-block;margin:calc(6*var(--b)) 0 0;padding:.22em .7em .2em;border:1px solid #00ace0;border-radius:99px;font-style:normal;font-size:.78em;font-weight:500;line-height:1.2;color:#00ace0;white-space:nowrap}
 #s6 .st4 em{border-color:#fff;color:#fff}
-#s6 .offers .ft{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap);align-items:center;margin-top:calc(46*var(--b))}
+#s6 .offers .ft{margin-top:calc(46*var(--b))}   /* the line, then the button and its note under it, all on the left */
 #s6 .offers .ft>p{font-size:max(16px,calc(22*var(--b)));font-weight:400;color:#6f6f6f}
-#s6 .offers .ft>div{display:flex;align-items:center;gap:calc(26*var(--b))}
+#s6 .offers .ft>div{display:flex;align-items:center;gap:calc(26*var(--b));margin-top:calc(24*var(--b))}
 #s6 .note{font-size:max(13px,calc(16*var(--b)));font-weight:300}
 /* the two ways in: two matching cards on the list's grid. Design it yourself on brand blue, a person on light grey */
 #s6 .ways{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap);align-items:stretch;padding:calc(20*var(--b)) var(--g) calc(150*var(--b));background:#fff}
@@ -693,8 +693,8 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 /* e. Eupepsia is growing: four properties side by side; the one in view widens, the others wait as narrow strips */
 #s6 .s6g{position:relative;background:#fff}
 #s6 .s6g .stg6{display:flex;flex-direction:column;padding:calc(140*var(--b)) 0 calc(110*var(--b))}
-#s6 .s6g .h6{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap);align-items:end}
-#s6 .s6g .h6 .run{padding-bottom:calc(6*var(--b))}
+#s6 .s6g .h6{display:block}
+#s6 .s6g .h6 .run{margin-top:calc(22*var(--b));max-width:30em}   /* under the headline, on the left */
 #s6 .props{display:flex;gap:calc(12*var(--x));height:calc(640*var(--b));margin:calc(70*var(--b)) var(--g) 0}
 #s6 .pr{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:#141615;color:#fff;cursor:pointer}
 #s6 .pr .im6{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform-origin:50% 60%}
@@ -720,11 +720,11 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s6 .s6g:not(.pin) .pr .ins{width:auto}
 #s6 .s6g:not(.pin) .pr .lg{width:min(calc(100% - 88*var(--b)),calc(220*var(--b)))}
 /* f. the Boutique */
-#s6 .s6b{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap);align-items:end;padding:calc(130*var(--b)) var(--g) calc(150*var(--b));background:#f4f4f4}
+#s6 .s6b{padding:calc(100*var(--b)) var(--g) calc(150*var(--b));background:#fff}   /* on white, one column on the left: eyebrow, headline, words, button */
 #s6 .s6b .h6{padding:0}
 #s6 .s6b .bt{display:flex;flex-direction:column;align-items:flex-start}
-#s6 .s6b .run{max-width:28.4em}
-#s6 .s6b .btn{margin-top:calc(40*var(--b))}
+#s6 .s6b .run{max-width:30em;margin-top:calc(22*var(--b))}
+#s6 .s6b .btn{margin-top:calc(36*var(--b))}
 /* g. until we meet again: the last photo, pulling back as the page ends */
 #s6 .s6w{position:relative;background:#141615}
 #s6 .s6w .stg6{position:relative;height:100svh;min-height:560px;overflow:hidden}
@@ -973,7 +973,7 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 <div class="bt"><p class="run">Extend your wellness journey beyond your stay. The Eupepsia Wellness Boutique is a curated collection of products, tried, tested and thoughtfully selected to support your wellbeing wherever you are. Available at the resort and online.</p>
 <a class="btn b6" href="https://eupepsiaboutique.com/" target="_blank" rel="noopener"><span>Explore the Boutique</span></a></div>
 </div>
-<div class="s6w"><div class="stg6"><div class="ph6"><img src="images/s6-farewell.webp" alt="Morning sun breaking through the mist over the trees, its rays falling across the field" width="2400" height="1599" loading="lazy" decoding="async"></div>
+<div class="s6w"><div class="stg6"><div class="ph6"><img src="images/s6-mist.webp" alt="Morning sun breaking through the mist over the trees, its rays falling across the field" width="2400" height="1599" loading="lazy" decoding="async"></div>
 <div class="wd6"><h2>Until we meet again</h2><p>Some places stay with you long after you've left,<br class="d"> not only because of what you did there, but because of how they made you feel.<br>Whenever you're ready, we're here to welcome you.</p></div></div></div>
 </section>
 <footer id="s6z">
