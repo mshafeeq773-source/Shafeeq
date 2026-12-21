@@ -494,21 +494,19 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s5 .row3 figure:hover img{scale:1.11}
 #s5 .row3 figcaption{width:15.9em;margin-top:calc(16.8*var(--x));font-size:max(15px,calc(22*var(--b)));font-weight:300;line-height:1.2;color:#7c7c7c}
 #s5 .row3 figure:last-child figcaption{width:auto}
-/* Everything here is yours: words and the list on grey, the hanging chair on the right */
-#s5 .s5i{position:relative;background:#f4f4f4}
-#s5 .s5i .txt{position:relative;z-index:1;box-sizing:border-box}
-/* on the list's own grid: the words sit over the first column, the photo fills the second, and both end on one line just above the list */
-@media (min-width:900px) and (min-aspect-ratio:21/20){
-#s5 .s5i{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(120*var(--x));align-items:end;padding:calc(130*var(--b)) calc(210*var(--x)) 0}
-#s5 .s5i .txt{padding:0 0 calc(4*var(--b))}
-#s5 .s5i .ph{position:relative;inset:auto;aspect-ratio:3/2}
-#s5 .s5i .ph img{object-position:60% 50%}
-}
+/* Everything here is yours, on white and type only. One two-column grid for the whole block: the heading sits over the first column,
+   the intro over the second with its last line on the heading's baseline, and the eight items run below in the same two columns */
+#s5 .s5i{position:relative;background:#fff;padding:calc(112*var(--b)) calc(210*var(--x)) 0}
+#s5 .s5i::before{content:"";position:absolute;left:calc(210*var(--x));right:calc(210*var(--x));top:0;height:1px;background:rgba(124,124,124,.26)}
 #s5 .s5i h2{margin-top:calc(23.4*var(--b));font-size:max(28px,calc(54*var(--b)));font-weight:500;line-height:1.126;color:#00ace0;text-wrap:wrap}
-#s5 .s5i .run{margin-top:calc(22.4*var(--b));max-width:28.4em}
+#s5 .s5i .run{max-width:28.4em}
+@media (min-width:900px) and (min-aspect-ratio:21/20){
+#s5 .s5i{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(120*var(--x));align-items:end}
+#s5 .s5i .run{padding-bottom:calc(6*var(--b))}   /* puts its last baseline on the heading's last baseline */
+}
 /* the list, in its own band under the split: two columns of four on the 1500 grid, in the page's own text size.
    Each item a Medium line and a Light line; hairlines run across both columns so the rows line up */
-#s5 .s5j{background:#f4f4f4;padding:calc(84*var(--b)) calc(210*var(--x)) calc(130*var(--b))}
+#s5 .s5j{background:#fff;padding:calc(88*var(--b)) calc(210*var(--x)) calc(150*var(--b))}
 #s5 .inc{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:calc(120*var(--x));font-size:max(16px,calc(22*var(--b)))}
 #s5 .inc li{position:relative;padding:calc(24*var(--b)) 0 calc(26*var(--b))}
 #s5 .inc li::before,#s5 .inc li:nth-child(4n)::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:rgba(124,124,124,.26);transform-origin:0 50%}
@@ -523,9 +521,10 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s5 p{text-wrap:pretty}
 #s5 .eye{font-size:15px}
 #s5 .run{font-size:16px;line-height:1.5}
-#s5 .s5a,#s5 .s5i{flex-direction:column;align-items:stretch;min-height:0;display:flex}
+#s5 .s5a{flex-direction:column;align-items:stretch;min-height:0;display:flex}
 #s5 .ph{position:relative;left:auto;right:auto;top:auto;bottom:auto;order:-1;width:100%;aspect-ratio:4/5;max-height:80svh}
-#s5 .s5a .txt,#s5 .s5i .txt{width:auto;padding:44px var(--g) 56px}
+#s5 .s5a .txt{width:auto;padding:44px var(--g) 56px}
+#s5 .s5i{padding:56px var(--g) 0}#s5 .s5i::before{left:var(--g);right:var(--g)}
 #s5 .six{width:92px}
 #s5 .s5a .run{width:auto;max-width:560px;margin-top:24px}
 #s5 .s5a .btn.blue{margin-top:24px}
@@ -554,6 +553,7 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s5 .row3 figcaption{width:auto;margin-top:12px;font-size:16px;line-height:1.45}
 #s5 .s5i h2{margin-top:12px;font-size:clamp(28px,7.4vw,40px);line-height:1.1;text-wrap:balance}
 #s5 .s5i .run{margin-top:14px}
+#s5 .s5j{padding-top:28px}
 #s5 .s5j{padding:0 var(--g) 64px}
 #s5 .inc{display:block;max-width:560px;font-size:16px}
 #s5 .inc li{padding:13px 0 14px}
@@ -659,8 +659,7 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 <div class="stories nite" aria-label="Night"><div class="fshot"><article class="fp p-c" style="--am:58%;--t:36.343%"><div class="fpic"><img src="images/s5-room.webp" alt="A guest room at night, the bedside lamp lit beside a vase of sunflowers" width="2560" height="1440" loading="lazy" decoding="async"></div><div class="sr"><p>One Day Here · Night</p><h2>Feel at home. Rooms built for real rest</h2><p>The fire glows low, pure mountain air drifts into your room, and the deepest sleep of your year finds you.</p></div><div class="tell" aria-hidden="true"><span class="blk e" data-l="One Day Here · Night"><span><i>One Day Here · Night</i></span></span><span class="blk hb" data-l="Feel at home."><span><i>Feel at home.</i></span></span><span class="blk hl" data-l="Rooms built for|real rest"><span><i>Rooms built for</i></span><span><i>real rest</i></span></span><span class="blk r" data-l="The fire glows low, pure mountain air|drifts into your room, and the|deepest sleep of your year finds you."><span><i>The fire glows low, pure mountain air</i></span><span><i>drifts into your room, and the</i></span><span><i>deepest sleep of your year finds you.</i></span></span></div></article><article class="fp p-d" style="--am:62%;--t:38.009%"><div class="fpic"><img src="images/s5-sleep.webp" alt="A guest fast asleep under a soft duvet in the morning light" width="2560" height="1440" loading="lazy" decoding="async"></div><div class="sr"><h3>Night · Rooms Built for Deep Sleep</h3><p>Our cedar-chalet guest rooms were designed around one job: deep, restorative sleep. Beds adjust fully to your body (circulation, reflux, sleep apnea all considered) on custom-designed mattresses made for the coolest, cleanest night. A pillow menu runs from cooling-firm to plush.</p><p>And while you sleep, our fresh-air system draws pure mountain air directly into your room, with a digital fireplace’s calm flame and color-therapy lighting to see you off. You wake fully recharged, and it isn’t a mystery why.</p></div><div class="tell" aria-hidden="true"><span class="blk hd" data-l="Night · Rooms Built for Deep Sleep"><span><i>Night · Rooms Built for Deep Sleep</i></span></span><span class="blk r" data-l="Our cedar-chalet guest rooms were designed around|one job: deep, restorative sleep. Beds adjust fully to your|body (circulation, reflux, sleep apnea all considered) on|custom-designed mattresses made for the coolest,|cleanest night. A pillow menu runs from cooling-firm to|plush."><span><i>Our cedar-chalet guest rooms were designed around</i></span><span><i>one job: deep, restorative sleep. Beds adjust fully to your</i></span><span><i>body (circulation, reflux, sleep apnea all considered) on</i></span><span><i>custom-designed mattresses made for the coolest,</i></span><span><i>cleanest night. A pillow menu runs from cooling-firm to</i></span><span><i>plush.</i></span></span><span class="blk r" data-l="And while you sleep, our fresh-air system draws pure|mountain air directly into your room, with a digital|fireplace’s calm flame and color-therapy lighting to see|you off. You wake fully recharged, and it isn’t a mystery|why."><span><i>And while you sleep, our fresh-air system draws pure</i></span><span><i>mountain air directly into your room, with a digital</i></span><span><i>fireplace’s calm flame and color-therapy lighting to see</i></span><span><i>you off. You wake fully recharged, and it isn’t a mystery</i></span><span><i>why.</i></span></span></div></article><i class="fveil" aria-hidden="true"></i></div></div>
 <figure class="q5 q2"><svg viewBox="2.98 6.9 114.04 73.3" aria-hidden="true"><path d="M30.65 7.9C45.38 7.9 57.32 19.84 57.32 34.57C57.32 55.47 42.96 67.4 27.31 77.95C25.54 79.15 23.33 77.15 24.35 75.26C26.81 70.73 28.49 66.06 28.91 61.18C14.99 60.28 3.98 48.71 3.98 34.57C3.98 19.84 15.92 7.9 30.65 7.9Z"/><path d="M89.35 7.9C104.08 7.9 116.02 19.84 116.02 34.57C116.02 55.47 101.66 67.4 86.02 77.95C84.24 79.15 82.03 77.15 83.05 75.26C85.51 70.73 87.2 66.06 87.61 61.18C73.69 60.28 62.68 48.71 62.68 34.57C62.68 19.84 74.62 7.9 89.35 7.9Z"/></svg><blockquote><p>I also did the Ayurveda body type assessment. First time hearing about it — it was eye-opening… She took time to ask questions and dug deep. Her remarks made me rethink things. She made several recommendations, which I plan to implement.</p></blockquote><figcaption>Alex G</figcaption></figure>
 <div class="s5i">
-<div class="txt"><p class="eye">Simply Part of your Stay</p><h2>Everything<br class="d"> here is yours.</h2><p class="run">Your stay is all-inclusive in the fullest sense: everything below comes with it, shaped to your program.</p></div>
-<figure class="ph"><picture><source media="(min-width:900px) and (min-aspect-ratio:21/20)" srcset="images/s5-chair-w.webp" width="1800" height="1200"><img src="images/s5-chair.webp" alt="A guest working on a laptop in a hanging rattan chair in the garden" width="1400" height="1579" loading="lazy" decoding="async"></picture></figure>
+<div class="hd"><p class="eye">Simply Part of your Stay</p><h2>Everything<br class="d"> here is yours.</h2></div><p class="run">Your stay is all-inclusive in the fullest sense: everything below comes with it, shaped to your program.</p>
 </div>
 <div class="s5j"><ul class="inc"><li><b>One-on-one consultations</b><span>Before and during your stay, with a team that listens</span></li><li><b>All meals, farm-to-table</b><span>Grown on our own wellness farm</span></li><li><b>Rooms built for deep sleep</b><span><i>Cedar-chalet warmth,</i> <i>custom-designed mattresses,</i><br class=d> <i>pure mountain air</i></span></li><li><b>The farm and the mountains</b><span>Gardens, greenhouses, trails and Blue Ridge quiet</span></li><li><b>Daily Ayurvedic treatments &amp; spa therapies</b><span>Based on your chosen wellness package</span></li><li><b>Movement &amp; fitness, your way</b><span><i>The functional gym,</i> <i>sports hall,</i> <i>guided hikes,</i> <i>nature walks</i><br class=d> <i>and mountain biking,</i> <i>water-based movement,</i> <i>daily classes</i></span></li><li><b>The Wellness Spa, all of it</b><span><i>Hydrotherapy pool,</i> <i>Himalayan salt chalet,</i><br class=d> <i>jacuzzi,</i> <i>heated stone lounges</i></span></li><li><b>A team that knows your name</b><span>The same people, your whole stay</span></li></ul></div>
 </section>
@@ -1278,7 +1277,7 @@ const q=x=>S.querySelector(x),qa=x=>[...S.querySelectorAll(x)],cl=x=>Math.max(0,
 const once=[],watch=(el,f,margin,plain)=>{const j={el,plain,done:0},o=new IntersectionObserver(([e])=>{if(!e.isIntersecting||j.done)return;j.done=1;o.disconnect();f()},{rootMargin:margin});j.o=o;o.observe(el);once.push(j)};
 const below=el=>el.getBoundingClientRect().top>innerHeight*.86,SOFT='cubic-bezier(.22,1,.36,1)';
 const opens=[];   // the two photos on the right open from the dividing line like a window and settle from a slight zoom, then drift slower than the page
-for(const blk of qa('.s5a,.s5i')){const ph=blk.querySelector('.ph'),img=ph.querySelector('img'),txt=[...blk.querySelector('.txt').children].filter(e=>!e.matches('.cards,.inc')),
+for(const blk of qa('.s5a')){const ph=blk.querySelector('.ph'),img=ph.querySelector('img'),txt=[...blk.querySelector('.txt').children].filter(e=>!e.matches('.cards,.inc')),
     cards=[...blk.querySelectorAll('.cards li')],rows=[...blk.querySelectorAll('.inc li')];opens.push({ph,img});
   if(!below(ph)&&!below(blk.querySelector('.txt')))continue;
   ph.style.clipPath='inset(0 100% 0 0)';txt.forEach(x=>x.style.opacity=0);cards.forEach(x=>x.style.opacity=0);rows.forEach(x=>x.style.opacity=0);
@@ -1318,10 +1317,12 @@ function rowPaint(o,e){const vh=innerHeight;e=cl(e);const E=oc(e),C=sm(e),L=sm(c
 function rowTick(){rraf=0;const t=rowTargets();let moving=0;row.forEach((o,k)=>{if(o.rc==null)o.rc=t[k];o.rc+=(t[k]-o.rc)*.1;if(Math.abs(t[k]-o.rc)<.0015)o.rc=t[k];else moving=1;rowPaint(o,o.rc)});if(moving)rraf=requestAnimationFrame(rowTick)}
 const rowWake=()=>{if(!rraf)rraf=requestAnimationFrame(rowTick)};
 if(row.length){const t=rowTargets();row.forEach((o,k)=>{o.rc=t[k];rowPaint(o,t[k])});addEventListener('scroll',rowWake,{passive:true});addEventListener('resize',rowWake)}
+{const hw=[...qa('.s5i .eye,.s5i h2,.s5i .run')];if(hw.length&&below(hw[0])){hw.forEach(x=>x.style.opacity=0);
+  watch(q('.s5i'),()=>hw.forEach((x,i)=>x.matches('h2')?rise(x,120+i*140):fade(x,120+i*140,10)),'0px 0px -14% 0px',()=>hw.forEach(x=>x.style.opacity=''))}}
 {const rows=qa('.s5j li');if(rows.length&&below(rows[0])){rows.forEach(r=>r.style.opacity=0);
   watch(q('.s5j'),()=>rows.forEach((r,i)=>{const k=i%4,d=k*110+(i>=4?160:0);r.style.opacity='';r.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:1000,delay:d,easing:SOFT,fill:'backwards'});
     try{r.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:1100,delay:d,easing:SOFT,fill:'backwards',pseudoElement:'::before'})}catch(e){}}),'0px 0px -16% 0px',()=>rows.forEach(r=>r.style.opacity=''))}}
-{const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('img').forEach(i=>{i.loading='eager';i.decode?.().catch(()=>{})});o.unobserve(e.target)}}),{rootMargin:'160% 0px'});qa('.s5a,.row3,.s5i').forEach(x=>o.observe(x))}
+{const o=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('img').forEach(i=>{i.loading='eager';i.decode?.().catch(()=>{})});o.unobserve(e.target)}}),{rootMargin:'160% 0px'});qa('.s5a,.row3').forEach(x=>o.observe(x))}
 let pend=0;
 function draw(){pend=0;const vh=innerHeight;
   for(const j of once)if(!j.done&&j.el.getBoundingClientRect().bottom<0){j.done=1;j.o.disconnect();j.plain()}
