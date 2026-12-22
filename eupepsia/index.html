@@ -212,9 +212,9 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #spa .row{flex:1 1 0;min-height:0;align-self:flex-start;display:flex;gap:calc(10*var(--b));will-change:transform}
 #spa figure{position:relative;margin:0;height:100%;aspect-ratio:3/2;flex:none;overflow:hidden;background:#eee}
 #spa figure img{display:block;width:100%;height:100%;object-fit:cover}
-#spa figure.next img{object-position:50% 62%}
+#spa figure.next img{object-position:84% 60%}
 #spa .row{position:relative;z-index:3}
-#spa .grey{position:absolute;inset:0;z-index:2;background:#f4f4f4;opacity:0;pointer-events:none}
+#spa .grey{position:absolute;inset:0;z-index:2;background:#fff;opacity:0;pointer-events:none}
 #spa figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-aspect-ratio:1/1){#spa .pin{padding:72px 0 40px}#spa .card{padding:40px 24px}#spa .in,#spa .in>p:not(.eye){max-width:none}#spa .cap{width:92vw}#spa .in>p:not(.eye){font-size:14px;line-height:1.5;margin-top:12px}#spa h2{font-size:30px}#spa .eye{font-size:14px}
   #spa .cap{margin-top:26px;font-size:14px}#spa .rule{height:28px;margin:10px 0}#spa .row{flex:none;height:min(34svh,64vw)}}
@@ -238,17 +238,42 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s3 h2+.run{margin-top:calc(34.5*var(--b))}
 #s3 figure{position:relative;overflow:hidden}
 #s3 figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-/* a. the split: grey words on the left, the pool at sunset on the right */
-#s3 .s3a{position:relative;display:flex;align-items:center;min-height:100svh;background:#f4f4f4}
-#s3 .s3a .txt{position:relative;z-index:1;box-sizing:border-box;width:50%;padding:calc(90*var(--b)) calc(40*var(--x)) calc(90*var(--b)) var(--g)}
-#s3 .s3a .run{max-width:27.41em}
-#s3 .btn.blue{margin-top:calc(48.8*var(--b));position:relative;overflow:hidden;border-color:#00ace0;color:#00ace0;transition:color .35s}
-#s3 .btn.blue::before{content:"";position:absolute;inset:0;background:#00ace0;transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s cubic-bezier(.65,0,.35,1)}
-#s3 .btn.blue span{position:relative}
-#s3 .btn.blue:hover,#s3 .btn.blue:focus-visible{background:none;color:#fff}
-#s3 .btn.blue:hover::before,#s3 .btn.blue:focus-visible::before{transform:none;transform-origin:0 50%}
-#s3 .s3a figure{position:absolute;left:50%;right:0;top:0;bottom:0}
-#s3 .s3a img{object-position:50% 50%}
+/* a. Feel understood: the pool at sunset across the screen, the words on it, and the retreats in a row that overlaps its lower edge */
+#s3 .s3a{position:relative;background:#fff;padding-bottom:calc(150*var(--x))}
+#s3 .s3a .hero{position:relative;height:calc(1080*var(--x));overflow:hidden}
+#s3 .s3a .hero figure{position:absolute;inset:0;background:#2a2f3a}
+#s3 .s3a .hero figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,16,24,.58) 0%,rgba(12,16,24,.4) 26%,rgba(12,16,24,0) 56%),linear-gradient(0deg,rgba(12,16,24,.18),rgba(12,16,24,0) 40%)}
+#s3 .s3a .hero img{object-position:50% 50%}
+#s3 .s3a .txt{position:relative;z-index:1;box-sizing:border-box;padding:calc(352*var(--x)) 0 0 var(--g);width:calc(var(--g) + 600*var(--x))}
+#s3 .s3a .eye,#s3 .s3a h2,#s3 .s3a h2 b,#s3 .s3a .run{color:#fff}
+#s3 .s3a .eye{font-size:max(14px,calc(20*var(--b)))}
+#s3 .s3a h2{margin-top:calc(26*var(--b));font-size:max(28px,calc(50*var(--b)))}
+#s3 .s3a h2+.run{margin-top:calc(26*var(--b))}
+#s3 .s3a .run{font-size:max(15px,calc(20*var(--b)));line-height:1.32;text-shadow:0 1px 14px rgba(8,12,20,.35)}
+#s3 .rets{position:relative;z-index:2;margin-top:calc(-282*var(--x))}
+#s3 .rw{--cw:calc(329*var(--x));--cg:calc(41*var(--x));display:flex;gap:var(--cg);margin:0;padding:0 0 4px var(--g);list-style:none;width:calc(var(--g) + 3*(var(--cw) + var(--cg)) + 110*var(--x));box-sizing:border-box;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:var(--g);scrollbar-width:none;outline-offset:6px;--cut:calc(var(--g) + 3*370*var(--x));-webkit-mask-image:linear-gradient(90deg,transparent calc(var(--g) - 34*var(--x)),#000 var(--g),#000 calc(var(--cut) - 40*var(--x)),transparent calc(var(--cut) - 6*var(--x)));mask-image:linear-gradient(90deg,transparent calc(var(--g) - 34*var(--x)),#000 var(--g),#000 calc(var(--cut) - 40*var(--x)),transparent calc(var(--cut) - 6*var(--x)))}
+#s3 .rw::-webkit-scrollbar{display:none}
+#s3 .rc{flex:0 0 var(--cw);scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start}
+#s3 .rw .pad{flex:0 0 calc(110*var(--x) - var(--cg))}
+#s3 .rc .im{display:block;position:relative;width:100%;aspect-ratio:329/345;overflow:hidden;background:#e9e9e7}
+#s3 .rc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
+#s3 .rc:hover .im img{transform:scale(1.06)}
+#s3 .rc h3{margin:calc(34*var(--x)) 0 0;font-size:max(17px,calc(24*var(--b)));font-weight:500;line-height:1.18;color:#00ace0}
+#s3 .rc h3 em{display:inline-block;margin-left:.6em;padding:.25em .7em;border:1px solid #00ace0;border-radius:99px;font-style:normal;font-size:max(12px,.5em);font-weight:400;line-height:1;vertical-align:.25em}
+#s3 .rc p{margin:calc(16*var(--b)) 0 0;min-height:4.2em;font-size:max(14px,calc(16*var(--b)));font-weight:300;line-height:1.4;color:#6f6f6f;text-wrap:pretty}
+#s3 .rb{position:relative;overflow:hidden;display:inline-flex;align-items:center;margin-top:calc(22*var(--b));padding:.85em 1.35em;border:1px solid #00ace0;color:#00ace0;font-size:max(12px,calc(14*var(--b)));font-weight:500;line-height:1;text-decoration:none;transition:color .35s}
+#s3 .rb::before{content:"";position:absolute;inset:0;background:#00ace0;transform:scaleX(0);transform-origin:100% 50%;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+#s3 .rb span{position:relative}
+#s3 .rb:hover,#s3 .rb:focus-visible{color:#fff}
+#s3 .rb:hover::before,#s3 .rb:focus-visible::before{transform:none;transform-origin:0 50%}
+/* the arrows: next sits on the card that peeks in at the right, previous appears on the first card once the row has moved */
+#s3 .rn{position:absolute;top:0;z-index:3;display:grid;place-items:center;height:calc(345*var(--x));margin:0;padding:0;border:0;color:#fff;cursor:pointer;transition:opacity .4s,background .3s}
+#s3 .rn[hidden]{display:none}
+#s3 .rn svg{width:calc(30*var(--x));min-width:20px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
+#s3 .rn.nx{left:calc(var(--g) + 3*370*var(--x));width:calc(110*var(--x));background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#s3 .rn.nx:hover{background:rgba(0,172,224,.72)}#s3 .rn.nx:hover svg{transform:translateX(4px)}
+#s3 .rn.pv{left:calc(var(--g) - 105*var(--x));width:calc(64*var(--x));background:rgba(20,22,21,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#s3 .rn.pv:hover{background:rgba(0,172,224,.72)}#s3 .rn.pv:hover svg{transform:translateX(-4px)}
 /* b. the mountains at first light, the words in the sky */
 #s3 .s3b{position:relative;z-index:1;height:100svh;min-height:calc(720*var(--b));overflow:hidden;background:#d9d2c4}
 #s3 .s3b figure{position:absolute;inset:0}
@@ -307,9 +332,17 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s3 h2{margin-top:12px;font-size:clamp(28px,7.4vw,40px)}
 #s3 .run{font-size:16px;line-height:1.5}
 #s3 h2+.run{margin-top:18px}
-#s3 .s3a{flex-direction:column;align-items:stretch;min-height:0}
-#s3 .s3a figure{position:relative;left:auto;right:auto;top:auto;bottom:auto;order:-1;width:100%;aspect-ratio:4/5;max-height:80svh}
-#s3 .s3a .txt{width:auto;padding:44px var(--g) 52px}
+#s3 .s3a{padding-bottom:56px}
+#s3 .s3a .hero{height:auto;min-height:max(78svh,600px)}
+#s3 .s3a .hero img{object-position:80% 50%}
+#s3 .s3a .hero figure::after{background:linear-gradient(180deg,rgba(12,16,24,.5) 0%,rgba(12,16,24,.3) 55%,rgba(12,16,24,.1) 100%)}
+#s3 .s3a .txt{width:auto;max-width:600px;padding:118px var(--g) 200px}
+#s3 .s3a .eye{font-size:14px}#s3 .s3a h2{margin-top:12px;font-size:clamp(28px,7.4vw,40px)}#s3 .s3a h2+.run{margin-top:16px}#s3 .s3a .run{font-size:15px;line-height:1.5}
+#s3 .rets{margin-top:-150px}
+#s3 .rw{--cw:min(68vw,300px);--cg:16px;width:100%;padding:0 0 4px var(--g);-webkit-mask-image:none;mask-image:none}
+#s3 .rw .pad{flex:0 0 8px}
+#s3 .rc h3{margin-top:20px;font-size:19px}#s3 .rc p{margin-top:10px;font-size:14px;min-height:5.6em}#s3 .rb{margin-top:16px;padding:13px 18px;font-size:13px}
+#s3 .rn{display:none}
 #s3 .s3a .run,#s3 .s3b .run{max-width:560px}
 #s3 .btn.blue{margin-top:28px}
 #s3 .s3b{height:auto;min-height:max(92svh,560px)}
@@ -859,12 +892,19 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 <section id="spa" aria-labelledby="spa-h"><div class="pin">
 <div class="card"><i class="bg"></i><div class="in"><p class="eye">The Wellness Spa</p><h2 id="spa-h">Feel the stillness.</h2><p>Water to drift in, warmth to unwind in, salt air to breathe. Every feature was chosen to help the body let go: the endless-stream hydrotherapy pool, underwater treadmills, hydro spa bikes, the Himalayan salt chalet, the jacuzzi and the heated stone lounges.</p><p>The spa is yours throughout your stay, for as long and as often as you like.</p></div></div>
 <div class="cap" aria-hidden="true"><p class="on">The endless-stream hydrotherapy pool.</p><p>The jacuzzi, with the valley in the windows.</p><p>The halo-therapy Himalayan salt chalet.</p><p>The heated stone lounges.</p></div><i class="rule" aria-hidden="true"></i>
-<div class="row"><figure><img src="images/spa-pool.webp" alt="A guest resting in the endless-stream hydrotherapy pool, sunlit windows behind" width="1200" height="800" loading="lazy" decoding="async"><figcaption>The endless-stream hydrotherapy pool.</figcaption></figure><figure><img src="images/spa-jacuzzi.webp" alt="A guest relaxing in the jacuzzi, green valley in the windows" width="1200" height="800" loading="lazy" decoding="async"><figcaption>The jacuzzi, with the valley in the windows.</figcaption></figure><figure><img src="images/spa-salt.webp" alt="A guest in a robe resting in the glowing Himalayan salt chalet" width="1200" height="800" loading="lazy" decoding="async"><figcaption>The halo-therapy Himalayan salt chalet.</figcaption></figure><figure><img src="images/spa-lounge.webp" alt="Two guests in robes resting on the heated stone lounges" width="1200" height="800" loading="lazy" decoding="async"><figcaption>The heated stone lounges.</figcaption></figure><figure class="next" aria-hidden="true"><img src="images/s3-pool.webp" alt="" width="1400" height="1575" loading="lazy" decoding="async"></figure></div><i class="grey" aria-hidden="true"></i>
+<div class="row"><figure><img src="images/spa-pool.webp" alt="A guest resting in the endless-stream hydrotherapy pool, sunlit windows behind" width="1200" height="800" loading="lazy" decoding="async"><figcaption>The endless-stream hydrotherapy pool.</figcaption></figure><figure><img src="images/spa-jacuzzi.webp" alt="A guest relaxing in the jacuzzi, green valley in the windows" width="1200" height="800" loading="lazy" decoding="async"><figcaption>The jacuzzi, with the valley in the windows.</figcaption></figure><figure><img src="images/spa-salt.webp" alt="A guest in a robe resting in the glowing Himalayan salt chalet" width="1200" height="800" loading="lazy" decoding="async"><figcaption>The halo-therapy Himalayan salt chalet.</figcaption></figure><figure><img src="images/spa-lounge.webp" alt="Two guests in robes resting on the heated stone lounges" width="1200" height="800" loading="lazy" decoding="async"><figcaption>The heated stone lounges.</figcaption></figure><figure class="next" aria-hidden="true"><img src="images/s3-retreat.webp" srcset="s3-retreat-m.webp 1400w, s3-retreat.webp 2560w" sizes="100vw" alt="" width="2560" height="1431" loading="lazy" decoding="async"></figure></div><i class="grey" aria-hidden="true"></i>
 </div></section>
 <section id="s3" aria-label="Every journey is personal">
 <div class="s3a">
-<div class="txt"><p class="eye">Every Journey is Personal</p><h2><b>Feel understood.</b>Discover your retreat</h2><p class="run">Each guest comes to Eupepsia for a different reason.<br class="d"> Every retreat, therapy and meal is thoughtfully designed around you. Select a retreat to see whether it sounds like where you are right now. And if you're not sure, that's genuinely fine: choosing together is what our wellness advisors are for.</p><a class="btn blue" href="https://eupepsia.com/#retreats" target="_blank" rel="noopener"><span>Explore retreats</span></a></div>
-<figure><img src="images/s3-pool.webp" alt="A guest resting in the outdoor pool, watching the sun set over the trees" width="1400" height="1575" loading="lazy" decoding="async"></figure>
+<div class="hero">
+<figure><img src="images/s3-retreat.webp" srcset="s3-retreat-m.webp 1400w, s3-retreat.webp 2560w" sizes="100vw" alt="A guest resting in the outdoor pool on the deck, watching the sun set over the meadow" width="2560" height="1431" loading="lazy" decoding="async"></figure>
+<div class="txt"><p class="eye">Every Journey is Personal</p><h2><b>Feel understood.</b>Discover your retreat</h2><p class="run">Each guest comes to Eupepsia for a different reason. Every retreat, therapy and meal is thoughtfully designed around you. Select a retreat to see whether it sounds like where you are right now. And if you're not sure, that's genuinely fine: choosing together is what our wellness advisors are for.</p></div>
+</div>
+<div class="rets" role="group" aria-label="Our retreats">
+<ul class="rw" tabindex="0" aria-label="Retreats, scroll sideways for more"><li class="rc"><a href="https://eupepsia.com/eup-packages/destressrelaxretreat/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="im"><img src="images/rt-destress.webp" alt="" width="700" height="734" loading="lazy" decoding="async"></a><h3>De-Stress<br>Retreat</h3><p>A quieter mind, a rested body, and the feeling of having genuinely exhaled.</p><a class="rb" href="https://eupepsia.com/eup-packages/destressrelaxretreat/" target="_blank" rel="noopener"><span>Explore Retreat</span><span class="sr">: De-Stress Retreat</span></a></li><li class="rc"><a href="https://eupepsia.com/eup-packages/healthydetoxretreat/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="im"><img src="images/rt-detox.webp" alt="" width="700" height="734" loading="lazy" decoding="async"></a><h3>Healthy Detox<br>Retreat</h3><p>Feeling lighter, clearer, re-energized and anchored.</p><a class="rb" href="https://eupepsia.com/eup-packages/healthydetoxretreat/" target="_blank" rel="noopener"><span>Explore Retreat</span><span class="sr">: Healthy Detox Retreat</span></a></li><li class="rc"><a href="https://eupepsia.com/eup-packages/weightmanagementretreat/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="im"><img src="images/rt-weight.webp" alt="" width="700" height="734" loading="lazy" decoding="async"></a><h3>Weight Management<br>Retreat</h3><p>A plan built on your bio-individuality, not a diet that expires on the drive home.</p><a class="rb" href="https://eupepsia.com/eup-packages/weightmanagementretreat/" target="_blank" rel="noopener"><span>Explore Retreat</span><span class="sr">: Weight Management Retreat</span></a></li><li class="rc"><a href="https://eupepsia.com/eup-packages/fitnessrecoveryretreat/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="im"><img src="images/rt-fitness.webp" alt="" width="700" height="734" loading="lazy" decoding="async"></a><h3>Fitness &amp; Recovery<br>Retreat</h3><p>Your rhythm back, and recovery treated with the same respect as effort.</p><a class="rb" href="https://eupepsia.com/eup-packages/fitnessrecoveryretreat/" target="_blank" rel="noopener"><span>Explore Retreat</span><span class="sr">: Fitness &amp; Recovery Retreat</span></a></li><li class="rc"><a href="https://eupepsia.com/eup-packages/rejuvenaterenewretreat/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="im"><img src="images/rt-ayurveda.webp" alt="" width="700" height="734" loading="lazy" decoding="async"></a><h3>Ayurvedic Rejuvenation<br>Retreat</h3><p>Immunity boosted, balance restored, and the body's own self-healing quietly switched back on.</p><a class="rb" href="https://eupepsia.com/eup-packages/rejuvenaterenewretreat/" target="_blank" rel="noopener"><span>Explore Retreat</span><span class="sr">: Ayurvedic Rejuvenation Retreat</span></a></li><li class="rc"><a href="https://eupepsia.com/eup-packages/advancedhealingretreats/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="im"><img src="images/rt-healing.webp" alt="" width="700" height="734" loading="lazy" decoding="async"></a><h3>Advanced Healing<br>Retreat</h3><p>Profound restoration, and practical tools to carry your wellness home with you.</p><a class="rb" href="https://eupepsia.com/eup-packages/advancedhealingretreats/" target="_blank" rel="noopener"><span>Explore Retreat</span><span class="sr">: Advanced Healing Retreat</span></a></li><li class="rc"><a href="https://eupepsia.com/eup-packages/balancelongevityretreat/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="im"><img src="images/rt-balance.webp" alt="" width="700" height="734" loading="lazy" decoding="async"></a><h3>Balance &amp; Longevity<br>Retreat</h3><p>Your healthspan taken seriously: balance, vitality and a longer, stronger prime.</p><a class="rb" href="https://eupepsia.com/eup-packages/balancelongevityretreat/" target="_blank" rel="noopener"><span>Explore Retreat</span><span class="sr">: Balance &amp; Longevity Retreat</span></a></li><li class="rc"><a href="https://eupepsia.com/#retreats" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="im"><img src="images/rt-discovery.webp" alt="" width="700" height="734" loading="lazy" decoding="async"></a><h3>Discovery<br>Weekend<em>New</em></h3><p>Two days that feel like more, and a clear sense of what your longer stay will one day be.</p><a class="rb" href="https://eupepsia.com/#retreats" target="_blank" rel="noopener"><span>Explore Retreat</span><span class="sr">: Discovery Weekend</span></a></li><li class="rc"><a href="https://eupepsia.com/ayurvedic-wellness-retreat-virginia/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="im"><img src="images/rt-calm.webp" alt="" width="700" height="734" loading="lazy" decoding="async"></a><h3>Recover<br>the Calm<em>New</em></h3><p>A calmer baseline, a sleep routine built around the life you actually live, and an understanding of why it slipped.</p><a class="rb" href="https://eupepsia.com/ayurvedic-wellness-retreat-virginia/" target="_blank" rel="noopener"><span>Explore Retreat</span><span class="sr">: Recover the Calm</span></a></li><li class="pad" aria-hidden="true"></li></ul>
+<button class="rn nx" type="button" aria-label="Next retreats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+<button class="rn pv" type="button" aria-label="Previous retreats" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+</div>
 </div>
 <div class="s3b">
 <figure><img src="images/s3-dawn.webp" alt="Morning haze over the Blue Ridge Mountains, seen from the resort" width="4000" height="1746" loading="lazy" decoding="async"><i class="glow"></i><i class="veil"></i></figure>
@@ -1382,7 +1422,7 @@ if(MOVES){
     if(g>0){grown=true;figs.forEach(f=>{if(f!==nx){f.style.opacity=(1-g).toFixed(3);f.style.transform=`translateX(${(-g*140).toFixed(1)}px)`}});
       const x0=tx+nl,xs=W/2-fw/2-(M-1)*(fw+gap)+nl,L=xs+(T[0]-xs)*g,Tp=top0+(T[1]-top0)*g;   // the pool takes its own straight path from where it waited, so it never swings past its place
       nx.style.width=(fw+(T[2]-fw)*g).toFixed(1)+'px';nx.style.height=(fh+(T[3]-fh)*g).toFixed(1)+'px';nx.style.transform=`translate(${(L-x0).toFixed(1)}px,${(Tp-top0).toFixed(1)}px)`;
-      nxi.style.objectPosition=`50% ${(62-12*g).toFixed(2)}%`}
+      nxi.style.objectPosition=`${(84-34*g).toFixed(2)}% ${(60-10*g).toFixed(2)}%`}
     else if(grown){grown=false;figs.forEach(f=>{if(f!==nx){f.style.opacity='';f.style.transform=''}});nx.style.width=nx.style.height=nx.style.transform=nxi.style.objectPosition=''}}
   function tick(){goal=goalNow();const d=goal-cur;cur=Math.abs(d)<.0004?goal:cur+d*.16;draw(cur);if(cur!==goal)requestAnimationFrame(tick);else run=false}
   const wake=()=>{if(!run){run=true;requestAnimationFrame(tick)}};
@@ -1414,11 +1454,12 @@ const show=(el,how,img,from,to,ms=1400)=>{el.animate([{clipPath:how},{clipPath:'
 // each reveal waits for its element; if a fast jump carries it past the screen unseen, it is simply shown
 const watch=(el,f,margin='0px 0px -14% 0px',plain=()=>{el.style.clipPath='';el.style.opacity=''})=>{const j={el,plain,done:0},o=new IntersectionObserver(([e])=>{if(!e.isIntersecting||j.done)return;j.done=1;o.disconnect();f()},{rootMargin:margin});j.o=o;o.observe(el);once.push(j)};
 // pool and its words
-const ptxt=[...q('.s3a .txt').children];let told=!joined;
-if(joined){if(sA.getBoundingClientRect().top>.5)ptxt.forEach(x=>x.style.opacity=0);else told=true}
-else{const [eye,h,run,btn]=ptxt,txt=ptxt;
+const ptxt=[...q('.s3a .txt').children],rcs=qa('.s3a .rc'),rnav=qa('.s3a .rn');let told=!joined;
+const later=[...rcs,...rnav],cardsIn=d=>{rcs.forEach((c,n)=>fade(c,d+n*90,28));rnav.forEach(b=>fade(b,d+320,0))};
+if(joined){if(sA.getBoundingClientRect().top>.5)[...ptxt,...later].forEach(x=>x.style.opacity=0);else told=true}
+else{const [eye,h,run]=ptxt,txt=[...ptxt,...later];
  if(hide(pool,'inset(0 100% 0 0)')){txt.forEach(x=>x.style.opacity=0);
-  watch(pool,()=>{show(pool,'inset(0 100% 0 0)',poolImg,1.16,1,1500);fade(eye,250,10);rise(h,360);fade(run,700);fade(btn,860)},undefined,()=>{pool.style.clipPath='';txt.forEach(x=>x.style.opacity='')})}}
+  watch(pool,()=>{show(pool,'inset(0 100% 0 0)',poolImg,1.16,1,1500);fade(eye,250,10);rise(h,360);fade(run,700);cardsIn(860)},undefined,()=>{pool.style.clipPath='';txt.forEach(x=>x.style.opacity='')})}}
 // the words in the sky wait until the light has come up
 {const t=q('.s3b .txt'),[eye,h,run]=t.children;if(t.getBoundingClientRect().top>innerHeight*.9){[eye,h,run].forEach(x=>x.style.opacity=0);
   watch(t,()=>{fade(eye,0,10);rise(h,110);fade(run,460)},'0px 0px -34% 0px',()=>[eye,h,run].forEach(x=>x.style.opacity=''))}}
@@ -1444,7 +1485,7 @@ function draw(){pend=0;let more=0;const vh=innerHeight;
   for(const j of once)if(!j.done&&j.el.getBoundingClientRect().bottom<0){j.done=1;j.o.disconnect();j.plain()}
   // joined to the spa: this screen shows only once it has reached the top, where the spa's growing pool has landed in exactly the same place
   if(joined){const top=sA.getBoundingClientRect().top,here=top<=.5;sA.style.visibility=here?'':'hidden';
-    if(here&&!told){told=true;const[eye,h,run,btn]=ptxt;fade(eye,60,10);rise(h,140);fade(run,460);fade(btn,600)}}
+    if(here&&!told){told=true;const[eye,h,run]=ptxt;fade(eye,60,10);rise(h,140);fade(run,460);cardsIn(600)}}
   // the pool drifts a little slower than the page
   {const F=pool.getBoundingClientRect();if(F.bottom>0&&F.top<vh){const p=cl((vh-F.top)/(vh+F.height));poolImg.style.translate=`0 ${(joined?Math.max(0,-F.top)*.08:(p-.5)*.08*F.height).toFixed(1)}px`}}
   // first light: the valley comes out of the half dark, the haze warms and the view settles as the section rises
@@ -1491,6 +1532,18 @@ function wake(){if(!pend){pend=1;requestAnimationFrame(draw)}}
 addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{measure();wake()});
 document.fonts?.ready.then(()=>{measure();wake()});measure();draw();
 window.__s3={draw,measure,words}}}
+</script>
+<script>
+// ---- the retreats row: arrows move it three cards at a time; it also scrolls sideways by touch, trackpad or the arrow keys
+{const W=document.querySelector('#s3 .rw');if(W){const nx=document.querySelector('#s3 .rn.nx'),pv=document.querySelector('#s3 .rn.pv'),cards=[...W.querySelectorAll('.rc')];
+ const soft=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const step=()=>cards[1].offsetLeft-cards[0].offsetLeft,max=()=>W.scrollWidth-W.clientWidth;
+ const go=d=>{const s=step(),n=Math.round(W.scrollLeft/s)+d*3;W.scrollTo({left:Math.max(0,Math.min(max(),n*s)),behavior:soft?'smooth':'auto'})};
+ const mark=()=>{const a=W.scrollLeft>8,b=W.scrollLeft<max()-8;pv.hidden=!a;nx.style.opacity=b?'':'0';nx.style.pointerEvents=b?'':'none';nx.tabIndex=b?0:-1};
+ nx.addEventListener('click',()=>go(1));pv.addEventListener('click',()=>go(-1));
+ W.addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);
+ W.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();W.scrollBy({left:step(),behavior:soft?'smooth':'auto'})}else if(e.key=='ArrowLeft'){e.preventDefault();W.scrollBy({left:-step(),behavior:soft?'smooth':'auto'})}});
+ mark()}}
 </script>
 <script>
 // ---- Section 4, the farm: the three photos behave like the three at the top of the page (same timing, same easing)
