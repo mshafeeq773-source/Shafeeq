@@ -754,9 +754,8 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s6 .pr .nm{position:absolute;left:0;right:0;bottom:calc(44*var(--b));display:flex;justify-content:center;opacity:0;pointer-events:none}
 #s6 .pr .nm span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:max(15px,calc(24*var(--b)));font-weight:500;white-space:nowrap}
 /* scroll-driven on wide screens: the stage holds, and each property widens in turn */
-#s6 .s6g.pin{height:calc(100svh + 270svh)}
-#s6 .s6g.pin .stg6{position:sticky;top:0;box-sizing:border-box;height:100svh;padding:calc(118*var(--b)) 0 calc(56*var(--b))}
-#s6 .s6g.pin .props{flex:1;height:auto;margin-top:calc(54*var(--b))}
+#s6 .s6g.pin .props{height:max(440px,min(calc(640*var(--b)),calc(100svh - 300*var(--b))))}
+#s6 .s6g.pin .pr{outline-offset:4px}
 #s6 .s6g.pin .pr .ins{transition:none}
 #s6 .s6g:not(.pin) .pr{cursor:default}
 #s6 .s6g:not(.pin) .pr .ins{width:auto}
@@ -1729,22 +1728,25 @@ qa('.q button').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribu
   const d=new FormData(f),body=`Name: ${d.get('name')}\nEmail: ${d.get('email')}\nMobile: ${d.get('mobile')}\n\n${d.get('note')}`;
   location.href='mailto:info@eupepsia.com?subject='+encodeURIComponent('Speak With a Wellness Advisor')+'&body='+encodeURIComponent(body)});
   f.addEventListener('input',ev=>{const l=ev.target.closest('.fd');if(l&&l.classList.contains('bad')&&ev.target.checkValidity())l.classList.remove('bad')})}
-// the properties: a tap on a narrow one brings it forward
+// the properties: on wide screens the one under the pointer opens wide, the others narrow to their names
 const G=q('.s6g'),props=qa('.props>li'),N=props.length,W6=q('.s6w');
-let gPin=false,gc=0,graf=0,snapT=0,wake=()=>{};
-const gRun=()=>G.offsetHeight-innerHeight,gTop=()=>G.getBoundingClientRect().top+scrollY;
-props.forEach((p,i)=>p.addEventListener('click',ev=>{if(!gPin||ev.target.closest('a'))return;scrollTo({top:gTop()+gRun()*i/(N-1),behavior:'smooth'})}));
-function gPaint(f){props.forEach((p,i)=>{const w=sm(cl(1-Math.abs(f-i))),t=cl((w-.5)/.5),inn=p.querySelector('.ins');
+let gPin=false,graf=0,gLast=0,wake=()=>{};
+const gw=props.map((p,i)=>i?0:1),gGoal=gw.slice();
+// the property under the pointer opens; leaving the row keeps the last one open. Focus and a tap do the same
+const gOpen=i=>{if(!gPin)return;gGoal.forEach((x,k)=>gGoal[k]=k==i?1:0);if(!graf){gLast=0;graf=requestAnimationFrame(gTick)}};
+props.forEach((p,i)=>{p.addEventListener('pointerenter',()=>gOpen(i));p.addEventListener('focusin',()=>gOpen(i));p.addEventListener('click',()=>gOpen(i));
+  p.addEventListener('keydown',ev=>{if(ev.target!==p)return;if(ev.key=='ArrowRight'||ev.key=='ArrowLeft'){ev.preventDefault();const n=props[Math.max(0,Math.min(N-1,i+(ev.key=='ArrowRight'?1:-1)))];n.focus()}})});
+function gPaint(){props.forEach((p,i)=>{const w=sm(cl(gw[i])),t=cl((w-.5)/.5),inn=p.querySelector('.ins');
   p.style.flexGrow=(1+4.4*w).toFixed(3);inn.style.opacity=t.toFixed(3);p.querySelector('.lg').style.opacity=t.toFixed(3);inn.style.transform=t>=1?'':`translateY(${((1-oc(t))*22).toFixed(1)}px)`;
   p.querySelector('.nm').style.opacity=cl(1-w*1.8).toFixed(3);p.querySelector('.im6').style.transform=`scale(${(1.12-.12*w).toFixed(4)})`;
   p.querySelector('.vl').style.opacity=(1-.18*w).toFixed(3);p.setAttribute('aria-current',w>.5?'true':'false')})}
 function gUnpaint(){props.forEach(p=>{p.style.flexGrow='';p.querySelector('.lg').style.opacity='';const inn=p.querySelector('.ins');inn.style.opacity=inn.style.transform='';p.querySelector('.nm').style.opacity='';p.querySelector('.im6').style.transform='';p.querySelector('.vl').style.opacity='';p.removeAttribute('aria-current')})}
-const gTarget=()=>cl(-G.getBoundingClientRect().top/gRun())*(N-1);
-function gTick(){graf=0;const t=gTarget();gc+=(t-gc)*.13;if(Math.abs(t-gc)<.002)gc=t;gPaint(gc);if(gc!==t)graf=requestAnimationFrame(gTick)}
-function setup(){const want=MOVES&&DESK.matches&&innerWidth>=1024;if(want!==gPin){gPin=want;G.classList.toggle('pin',want);W6.classList.toggle('pin',want);q('.win').classList.toggle('pin',want);if(want){gc=gTarget();gPaint(gc)}else gUnpaint()}}
+// slow and even: about a second for one panel to give way to the next
+function gTick(now){graf=0;const dt=gLast?Math.min(.05,(now-gLast)/1000):1/60;gLast=now;let more=false;
+  gw.forEach((w,i)=>{const d=gGoal[i]-w;if(Math.abs(d)<.002)gw[i]=gGoal[i];else{gw[i]=w+d*(1-Math.exp(-dt/.24));more=true}});
+  gPaint();if(more)graf=requestAnimationFrame(gTick);else gLast=0}
+function setup(){const want=MOVES&&DESK.matches&&innerWidth>=1024;if(want!==gPin){gPin=want;G.classList.toggle('pin',want);W6.classList.toggle('pin',want);q('.win').classList.toggle('pin',want);props.forEach(p=>{if(want){p.tabIndex=0;p.setAttribute('aria-label',p.querySelector('.lg').alt)}else{p.removeAttribute('tabindex');p.removeAttribute('aria-label')}});if(want)gPaint();else gUnpaint()}}
 setup();addEventListener('resize',()=>{setup();wake()});
-// a gentle settle on the nearest property once the hand stops
-function snap(){if(!gPin)return;const r=-G.getBoundingClientRect().top,run=gRun();if(r<=2||r>=run-2)return;const f=r/run*(N-1),n=Math.round(f);if(Math.abs(f-n)<.03)return;scrollTo({top:gTop()+run*n/(N-1),behavior:'smooth'})}
 if(MOVES){
 // the ticker drifts on its own and leans with the scroll
 const tk=q('.track');let tx=0,tv=0,ly=scrollY,lt=0,tOn=false,traf=0;
@@ -1788,9 +1790,8 @@ let pend=0;
 function draw(){pend=0;const vh=innerHeight,vw=innerWidth;
   for(const j of once)if(!j.done&&j.el.getBoundingClientRect().bottom<0){j.done=1;j.o.disconnect();j.plain&&j.plain()}
   {const r=win.getBoundingClientRect();if(r.bottom>0&&r.top<vh){const p=cl((vh-r.top)/(vh+win.offsetHeight*.6));wimg.style.transform=`scale(${(1.14-.14*sm(p)).toFixed(4)})`}}
-  {const r=W6.getBoundingClientRect();if(r.bottom>0&&r.top<vh){const p=cl((vh-r.top)/(W6.offsetHeight));fimg.style.transform=`scale(${(1.2-.2*sm(p)).toFixed(4)})`}}
-  if(gPin&&!graf)graf=requestAnimationFrame(gTick)}
-wake=()=>{if(!pend){pend=1;requestAnimationFrame(draw)}clearTimeout(snapT);snapT=setTimeout(snap,220)};
+  {const r=W6.getBoundingClientRect();if(r.bottom>0&&r.top<vh){const p=cl((vh-r.top)/(W6.offsetHeight));fimg.style.transform=`scale(${(1.2-.2*sm(p)).toFixed(4)})`}}}
+wake=()=>{if(!pend){pend=1;requestAnimationFrame(draw)}};
 addEventListener('scroll',wake,{passive:true});draw();
 }
 }}
