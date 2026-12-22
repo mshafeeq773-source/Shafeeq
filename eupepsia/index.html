@@ -63,7 +63,7 @@ header .btn{justify-self:end}.btn:hover{background:#fff;color:#0e1a18}
 .said cite{display:block;margin-top:calc(36*var(--v));font-style:normal;font-weight:500;font-size:var(--lead);color:var(--deep)}.said+.duo{padding-top:0}
 /* three photos, one pinned screen */
 #story{position:relative;background:#141615;color:#fff}.panel{position:relative;height:calc(1080*var(--v));overflow:hidden}.pic{position:absolute;inset:0;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover;object-position:var(--at) 50%}
-.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--sc),color-mix(in srgb,var(--sc) 62%,transparent) 34%,rgba(0,0,0,0) 74%)}
+.pic .in::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--sc),color-mix(in srgb,var(--sc) 62%,transparent) 34%,rgba(0,0,0,0) 74%)}
 .panel h2{position:absolute;z-index:3;top:50%;left:var(--m);margin:calc(-1.8*var(--display)) 0 0!important;font-size:var(--display);font-weight:300;line-height:1.2;letter-spacing:-.02em}.panel .wide{width:111%}
 .panel h2 span{display:block;clip-path:inset(-.16em -.5em)}.panel h2 i{display:block;font-style:normal;white-space:nowrap}
 #veil{display:none}
@@ -88,7 +88,7 @@ header .btn{justify-self:end}.btn:hover{background:#fff;color:#0e1a18}
 .below{--m:max(24px,7vw);line-height:1.6}
 .duo{display:block;min-height:0;padding:72px 0 0}.duo .txt{display:block;padding:0 var(--m)}.duo h2{margin-top:14px;line-height:1.14;text-wrap:balance}.duo h2+.run{margin-top:24px;padding-top:0}.duo .run{max-width:620px}.duo figure{margin-top:44px;aspect-ratio:1/1;max-height:88svh;width:100%}.said+.duo{padding:0 0 0}
 .said{padding:72px var(--m) 76px}.said p{margin-top:28px;max-width:640px;line-height:1.42;text-wrap:pretty}.said cite{margin-top:24px}.last{padding-bottom:96px}
-.panel{height:130vw;max-height:900px}.pic img{object-position:var(--am) 50%}.panel h2{left:var(--m);top:auto;bottom:44px;margin:0!important;line-height:1.18}.pic::after{inset:34% 0 0;background:linear-gradient(0deg,rgba(6,18,14,.8),rgba(6,18,14,.42) 48%,rgba(6,18,14,0))}.panel .wide{width:100%}.panel:first-child h2,.pin .panel:first-child h2{top:max(12svh,88px);bottom:auto}.panel:first-child .pic::after{inset:0 0 45%;background:linear-gradient(rgba(6,22,14,.74),rgba(6,22,14,.45) 55%,rgba(6,22,14,0))}.pin .panel{height:auto;max-height:none}.pin .panel h2{bottom:calc(100lvh - 100svh + 56px)}
+.panel{height:130vw;max-height:900px}.pic img{object-position:var(--am) 50%}.panel h2{left:var(--m);top:auto;bottom:44px;margin:0!important;line-height:1.18}.pic .in::after{inset:34% 0 0;background:linear-gradient(0deg,rgba(6,18,14,.8),rgba(6,18,14,.42) 48%,rgba(6,18,14,0))}.panel .wide{width:100%}.panel:first-child h2,.pin .panel:first-child h2{top:max(12svh,88px);bottom:auto}.panel:first-child .pic .in::after{inset:0 0 45%;background:linear-gradient(rgba(6,22,14,.74),rgba(6,22,14,.45) 55%,rgba(6,22,14,0))}.pin .panel{height:auto;max-height:none}.pin .panel h2{bottom:calc(100lvh - 100svh + 56px)}
 .treat,.treat.flip{--m:max(24px,7vw);min-height:0}.side h3{margin-top:10px;line-height:1.16;text-wrap:balance}.side h3+p{margin-top:18px}.side .run{max-width:620px}.run:has(+.wheel){margin-bottom:0}
 .wheel{--row:56px;width:auto;height:var(--row);margin:28px 0 0;touch-action:pan-y;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}.wheel::before{display:none}.wheel li{left:50%;font-size:19px!important}.wheel li button{padding:.7em 0}.turn{display:none}
 .pics{height:min(88vw,620px);touch-action:pan-y}.treat{background:#f6f6f5}.treat .side{display:contents}.treat .side>*{margin-left:var(--m);margin-right:var(--m)}.treat .wheel{margin-left:0;margin-right:0}.treat{display:flex!important;flex-direction:column}.side .eye{order:1;margin-top:64px}.side h3{order:2}.side .run{order:3}.wheel{order:4}.pics,.flip .pics{order:5;margin-top:10px;opacity:1}.say{order:6}
@@ -350,7 +350,7 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 /* a. the garden: white words over the photo, the designer's soft shade from the left */
 #s4 .s4a{position:relative;z-index:1;height:100svh;min-height:calc(760*var(--b));overflow:hidden;background:#2f3d25}
 #s4 .s4a figure{position:absolute;inset:0}
-#s4 .s4a figure::after,#s4 .fpic::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.39),rgba(0,0,0,.2) 34%,rgba(0,0,0,0) 68%)}
+#s4 .s4a figure::after,#s4 .fpic .in::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.39),rgba(0,0,0,.2) 34%,rgba(0,0,0,0) 68%)}
 #s4 .s4a img{transform-origin:72% 38%}
 #s4 .s4a .txt{position:relative;z-index:1;box-sizing:border-box;width:calc(800*var(--b) + var(--g));padding:calc(438.6*var(--b)) 0 0 var(--g)}
 #s4 .eye{font-size:max(15px,calc(25*var(--b)));font-weight:400;line-height:1.2;color:#fff;letter-spacing:0;text-transform:none}
@@ -373,7 +373,7 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s4 .fp{position:relative;height:100vh;height:100svh;min-height:calc(640*var(--b));overflow:hidden}
 #s4 .fpic{position:absolute;inset:0;overflow:hidden}
 #s4 .fpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-#s4 .f-a .fpic::after{background:linear-gradient(180deg,rgba(0,0,0,.39),rgba(0,0,0,.2) 30%,rgba(0,0,0,0) 61%)}
+#s4 .f-a .fpic .in::after{background:linear-gradient(180deg,rgba(0,0,0,.39),rgba(0,0,0,.2) 30%,rgba(0,0,0,0) 61%)}
 #s4 .fsay{position:absolute;z-index:3;font-size:max(16px,calc(22*var(--b)));font-weight:300;line-height:1.2;color:#fff}
 #s4 .f-a .fsay{left:0;right:0;top:calc(149*var(--b));text-align:center}
 #s4 .f-b .fsay,#s4 .f-c .fsay{left:var(--g);top:calc(669/1080*100%)}
@@ -407,8 +407,8 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s4 .g2{width:calc(100% - 2*var(--g));margin:48px var(--g) 0;aspect-ratio:3/2}
 #s4 .s4b p{position:static;width:auto;max-width:560px;margin:28px var(--g) 0;font-size:16px;line-height:1.5}
 #s4 .fpic img{object-position:var(--am) 50%}
-#s4 .fpic::after{background:linear-gradient(0deg,rgba(0,0,0,.62),rgba(0,0,0,.3) 40%,rgba(0,0,0,0) 62%)}
-#s4 .f-a .fpic::after{background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.3) 40%,rgba(0,0,0,0) 62%)}
+#s4 .fpic .in::after{background:linear-gradient(0deg,rgba(0,0,0,.62),rgba(0,0,0,.3) 40%,rgba(0,0,0,0) 62%)}
+#s4 .f-a .fpic .in::after{background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.3) 40%,rgba(0,0,0,0) 62%)}
 #s4 .fsay{font-size:16px;line-height:1.45}
 #s4 .f-a .fsay{top:max(12svh,88px);left:var(--g);right:var(--g);text-align:left}
 #s4 .f-b .fsay,#s4 .f-c .fsay{top:auto;bottom:56px;right:var(--g)}
@@ -459,7 +459,7 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s5 .fp{position:relative;height:100vh;height:100svh;min-height:calc(640*var(--b));overflow:hidden}
 #s5 .fpic{position:absolute;inset:0;overflow:hidden}
 #s5 .fpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-#s5 .fpic::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.39),rgba(0,0,0,.2) 34%,rgba(0,0,0,0) 68%)}
+#s5 .fpic .in::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.39),rgba(0,0,0,.2) 34%,rgba(0,0,0,0) 68%)}
 #s5 .tell{position:absolute;z-index:3;left:var(--g);top:var(--t);width:calc(900*var(--b));color:#fff}
 #s5 .blk{display:block}
 #s5 .blk>span{display:block;clip-path:inset(-.16em -.5em)}
@@ -536,8 +536,8 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s5 .q5 p{margin-top:28px;max-width:640px;font-size:18px;line-height:1.45}
 #s5 .q5 figcaption{margin-top:20px;font-size:19px}
 #s5 .fpic img{object-position:var(--am) 50%}
-#s5 .fpic::after{background:linear-gradient(180deg,rgba(0,0,0,.64),rgba(0,0,0,.34) 46%,rgba(0,0,0,.05) 74%)}
-#s5 .p-d .fpic::after{background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.58) 52%,rgba(0,0,0,.24) 86%)}
+#s5 .fpic .in::after{background:linear-gradient(180deg,rgba(0,0,0,.64),rgba(0,0,0,.34) 46%,rgba(0,0,0,.05) 74%)}
+#s5 .p-d .fpic .in::after{background:linear-gradient(180deg,rgba(0,0,0,.72),rgba(0,0,0,.58) 52%,rgba(0,0,0,.24) 86%)}
 #s5 .tell{top:max(12svh,88px);right:var(--g);width:auto}
 #s5 .tell .e{font-size:15px}
 #s5 .tell .hb,#s5 .tell .hl{font-size:clamp(28px,7.4vw,40px);line-height:1.1}
@@ -562,6 +562,15 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s5 .inc span{text-wrap:balance}
 #s5 .inc span{margin-top:2px}
 }
+
+/* ---- the photo stories */
+.pic>.in,.fpic>.in{position:absolute;inset:0;overflow:hidden}
+.gp.gp.gp{position:absolute;inset:0;opacity:1!important;visibility:visible!important;overflow:visible;will-change:transform;backface-visibility:hidden}
+.gp.gm.gm{top:-62%!important;-webkit-mask:linear-gradient(180deg,rgba(0,0,0,0.000) 0.00%,rgba(0,0,0,0.005) 3.19%,rgba(0,0,0,0.035) 6.38%,rgba(0,0,0,0.104) 9.57%,rgba(0,0,0,0.210) 12.76%,rgba(0,0,0,0.347) 15.95%,rgba(0,0,0,0.500) 19.14%,rgba(0,0,0,0.653) 22.33%,rgba(0,0,0,0.790) 25.51%,rgba(0,0,0,0.896) 28.70%,rgba(0,0,0,0.965) 31.89%,rgba(0,0,0,0.995) 35.08%,rgba(0,0,0,1.000) 38.27%) 0 0/100% 100% no-repeat;mask:linear-gradient(180deg,rgba(0,0,0,0.000) 0.00%,rgba(0,0,0,0.005) 3.19%,rgba(0,0,0,0.035) 6.38%,rgba(0,0,0,0.104) 9.57%,rgba(0,0,0,0.210) 12.76%,rgba(0,0,0,0.347) 15.95%,rgba(0,0,0,0.500) 19.14%,rgba(0,0,0,0.653) 22.33%,rgba(0,0,0,0.790) 25.51%,rgba(0,0,0,0.896) 28.70%,rgba(0,0,0,0.965) 31.89%,rgba(0,0,0,0.995) 35.08%,rgba(0,0,0,1.000) 38.27%) 0 0/100% 100% no-repeat}
+.gp.gm>.in{top:38.2716%}
+.gp>.in{will-change:transform;backface-visibility:hidden}
+.gp img{position:absolute!important;left:0;will-change:transform;backface-visibility:hidden}
+.gp.away,.gp.far{visibility:hidden!important}
 
 /* ---- Section 6: the rest of the page. One grid: 210 margins, the list's two columns 690 + 120 + 690 */
 #s6{--x:calc(100vw/1920);--g:max(24px,calc(210*var(--x)));--c:calc(690*var(--x));--gap:calc(120*var(--x));--hair:rgba(124,124,124,.26);position:relative;color:#7c7c7c;line-height:1.2;background:#fff}
@@ -834,7 +843,7 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 </div></main>
 <div id="peek" inert><div class="pbar">Eupepsia Fall Offers: Special offers and wellness gifts with every stay</div><div class="phead"><button class="pmenu" aria-label="Open menu" aria-controls="nav"><i></i><i></i><i></i></button><a href="https://eupepsia.com/" target="_blank" rel="noopener"><img src="images/logo-blue.svg" alt="Eupepsia Wellness Resort" width="723" height="623"></a><a class="btn" href="https://bookings.eupepsia.com/" target="_blank" rel="noopener">Design my stay</a></div></div>
 <div class="below">
-<section id="story" aria-label="Move, nourish, be cared for"><div id="shot"><article class="panel" style="--sc:rgba(6,24,14,.72);--at:50%;--am:41%"><div class="pic"><img src="images/story1.webp" alt="A guest walking a forest path in morning light" width="2560" height="1440" loading="lazy" decoding="async"></div><h2 aria-label="Some inspire you to move, explore and reconnect with nature."><span aria-hidden="true"><i>Some inspire you</i></span><span aria-hidden="true"><i>to move, explore and</i></span><span aria-hidden="true"><i>reconnect with nature.</i></span></h2></article><article class="panel" style="--sc:rgba(6,22,20,.7);--at:50%;--am:62%"><div class="pic"><img class="wide" src="images/story2.webp" alt="Guests sharing a farm-to-table meal on the terrace" width="2560" height="1440" loading="lazy" decoding="async"></div><h2 aria-label="Some remind you how good nourishing food can taste."><span aria-hidden="true"><i>Some remind you</i></span><span aria-hidden="true"><i>how good nourishing</i></span><span aria-hidden="true"><i>food can taste.</i></span></h2></article><article class="panel" style="--sc:rgba(52,30,18,.66);--at:50%;--am:56%"><div class="pic"><img src="images/story3.webp" alt="A guest receiving a warm-oil massage" width="2560" height="1440" loading="lazy" decoding="async"></div><h2 aria-label="And how wonderful it feels to be genuinely cared for."><span aria-hidden="true"><i>And how wonderful</i></span><span aria-hidden="true"><i>it feels to be</i></span><span aria-hidden="true"><i>genuinely cared for.</i></span></h2></article><div id="veil"></div></div></section>
+<section id="story" aria-label="Move, nourish, be cared for"><div id="shot"><article class="panel" style="--sc:rgba(6,24,14,.72);--at:50%;--am:41%"><div class="pic"><div class="in"><img src="images/story1.webp" alt="A guest walking a forest path in morning light" width="2560" height="1440" loading="lazy" decoding="async"></div></div><h2 aria-label="Some inspire you to move, explore and reconnect with nature."><span aria-hidden="true"><i>Some inspire you</i></span><span aria-hidden="true"><i>to move, explore and</i></span><span aria-hidden="true"><i>reconnect with nature.</i></span></h2></article><article class="panel" style="--sc:rgba(6,22,20,.7);--at:50%;--am:62%"><div class="pic"><div class="in"><img class="wide" src="images/story2.webp" alt="Guests sharing a farm-to-table meal on the terrace" width="2560" height="1440" loading="lazy" decoding="async"></div></div><h2 aria-label="Some remind you how good nourishing food can taste."><span aria-hidden="true"><i>Some remind you</i></span><span aria-hidden="true"><i>how good nourishing</i></span><span aria-hidden="true"><i>food can taste.</i></span></h2></article><article class="panel" style="--sc:rgba(52,30,18,.66);--at:50%;--am:56%"><div class="pic"><div class="in"><img src="images/story3.webp" alt="A guest receiving a warm-oil massage" width="2560" height="1440" loading="lazy" decoding="async"></div></div><h2 aria-label="And how wonderful it feels to be genuinely cared for."><span aria-hidden="true"><i>And how wonderful</i></span><span aria-hidden="true"><i>it feels to be</i></span><span aria-hidden="true"><i>genuinely cared for.</i></span></h2></article><div id="veil"></div></div></section>
 <section class="said"><svg viewBox="2.98 6.9 114.04 73.3" aria-hidden="true"><path d="M30.65 7.9C45.38 7.9 57.32 19.84 57.32 34.57C57.32 55.47 42.96 67.4 27.31 77.95C25.54 79.15 23.33 77.15 24.35 75.26C26.81 70.73 28.49 66.06 28.91 61.18C14.99 60.28 3.98 48.71 3.98 34.57C3.98 19.84 15.92 7.9 30.65 7.9ZM89.35 7.9C104.08 7.9 116.02 19.84 116.02 34.57C116.02 55.47 101.66 67.4 86.02 77.95C84.24 79.15 82.03 77.15 83.05 75.26C85.51 70.73 87.2 66.06 87.61 61.18C73.69 60.28 62.68 48.71 62.68 34.57C62.68 19.84 74.62 7.9 89.35 7.9Z"/></svg><p>I spent a week at Eupepsia Wellness Resort in June, and while I don't say this lightly, it was life changing. I&nbsp;haven't felt this good in ten years. The Eupepsia team immediately makes you feel like part of the family… The&nbsp;surprising thing is that I have carried it home with me.</p><cite>Darlene W. · TripAdvisor</cite></section>
 <section class="duo grow"><div class="stage"><div class="txt"><p class="eye">The heart of Eupepsia</p><h2><b>Feel the balance.</b>Five thousand years old, and startlingly new</h2><p class="run">Ayurveda, the world's oldest science of healing, has guided this place from the beginning. It is practiced here quietly, the way it was meant to be: daily treatments designed and selected around your needs, time-honored therapies handed down through generations, paired with modern ways of understanding the body, each deepening the impact of the other.</p></div><figure><img src="images/heart.webp" alt="Hands holding a marble bowl of fresh Ayurvedic herbs" width="3200" height="2572" loading="lazy" decoding="async"></figure></div></section>
 <section class="treat" data-start="1"><div class="pics"><img src="images/anc-abhyanga.webp" alt="Abhyanga, a warm-oil massage" loading="lazy" decoding="async" draggable="false"><img class=on src="images/ancient.webp" alt="Shirodhara, warm oil poured across the forehead" loading="lazy" decoding="async" draggable="false"><img src="images/anc-bundle.webp" alt="Warm herbal bundles pressed along the back" style="--at:42%" loading="lazy" decoding="async" draggable="false"><img src="images/anc-nasyam.webp" alt="A gentle treatment along the nose and sinuses" style="--at:62%" loading="lazy" decoding="async" draggable="false"></div><div class="side"><p class="eye">The Ancient</p><h3><span>Balance your nervous system. </span><span>Ground your body.</span></h3><p class="run">Rooted in the timeless healing of Ayurveda, our classic treatments soothe the mind, nourish the body, and restore harmony to the nervous system while easing away toxins and stagnation.</p>
@@ -893,9 +902,9 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 <p class="t2">Meals are shared family-style in the open cedar dining hall and, in the warmer months, alfresco on the beautifully lit patio as the evening comes in.</p>
 </div>
 <div class="farm" aria-label="The farm"><div class="fshot">
-<article class="fp f-a" style="--am:58%"><div class="fpic"><img src="images/s4-dinner.webp" alt="Guests raising a toast at a farm-to-table lunch outdoors" width="2560" height="1440" loading="lazy" decoding="async"></div><p class="fsay"><span class="sr">Our farm-to-table concept is rooted in clean, sustainable farming: hand-picked ingredients and herbs from our specialty aeroponic greenhouses, an Einkorn harvest (nature's original wheat), and artisanal cheeses crafted in our micro dairy. Visit the working farm and its friendly animals, our A2/A2 Jersey cows, merino sheep, goats and free-roaming chickens, on one of our farm tours. And in spring, help feed the newborn farm babies.</span><span aria-hidden="true"><i>Our farm-to-table concept is rooted in clean, sustainable farming: hand-picked</i></span><span aria-hidden="true"><i>ingredients and herbs from our specialty aeroponic greenhouses, an Einkorn</i></span><span aria-hidden="true"><i>harvest (nature's original wheat), and artisanal cheeses crafted in our micro dairy.</i></span><span aria-hidden="true"><i>Visit the working farm and its friendly animals, our A2/A2 Jersey cows, merino</i></span><span aria-hidden="true"><i>sheep, goats and free-roaming chickens, on one of our farm tours. And in spring,</i></span><span aria-hidden="true"><i>help feed the newborn farm babies.</i></span></p></article>
-<article class="fp f-b" style="--am:40%"><div class="fpic"><img src="images/s4-tomato.webp" alt="Ripe tomatoes, basil and a courgette fresh from the greenhouse" width="2560" height="1440" loading="lazy" decoding="async"></div><p class="fsay"><span class="sr">Over fifty aeroponic towers grow herbs and vegetables year-round. Wellness starts at the seed level.</span><span aria-hidden="true"><i>Over fifty aeroponic</i></span><span aria-hidden="true"><i>towers grow herbs and</i></span><span aria-hidden="true"><i>vegetables year-round.</i></span><span aria-hidden="true"><i>Wellness starts at the</i></span><span aria-hidden="true"><i>seed level.</i></span></p></article>
-<article class="fp f-c" style="--am:56%"><div class="fpic"><img src="images/s4-lambs.webp" alt="Three young lambs and goats grazing in a green field" width="2560" height="1440" loading="lazy" decoding="async"></div><p class="fsay"><span class="sr">Jersey cows, sheep, goats, chickens and bees: pure milk, eggs and honey, nothing added.</span><span aria-hidden="true"><i>Jersey cows, sheep, goats,</i></span><span aria-hidden="true"><i>chickens and bees: pure</i></span><span aria-hidden="true"><i>milk, eggs and honey,</i></span><span aria-hidden="true"><i>nothing added.</i></span></p></article>
+<article class="fp f-a" style="--am:58%"><div class="fpic"><div class="in"><img src="images/s4-dinner.webp" alt="Guests raising a toast at a farm-to-table lunch outdoors" width="2560" height="1440" loading="lazy" decoding="async"></div></div><p class="fsay"><span class="sr">Our farm-to-table concept is rooted in clean, sustainable farming: hand-picked ingredients and herbs from our specialty aeroponic greenhouses, an Einkorn harvest (nature's original wheat), and artisanal cheeses crafted in our micro dairy. Visit the working farm and its friendly animals, our A2/A2 Jersey cows, merino sheep, goats and free-roaming chickens, on one of our farm tours. And in spring, help feed the newborn farm babies.</span><span aria-hidden="true"><i>Our farm-to-table concept is rooted in clean, sustainable farming: hand-picked</i></span><span aria-hidden="true"><i>ingredients and herbs from our specialty aeroponic greenhouses, an Einkorn</i></span><span aria-hidden="true"><i>harvest (nature's original wheat), and artisanal cheeses crafted in our micro dairy.</i></span><span aria-hidden="true"><i>Visit the working farm and its friendly animals, our A2/A2 Jersey cows, merino</i></span><span aria-hidden="true"><i>sheep, goats and free-roaming chickens, on one of our farm tours. And in spring,</i></span><span aria-hidden="true"><i>help feed the newborn farm babies.</i></span></p></article>
+<article class="fp f-b" style="--am:40%"><div class="fpic"><div class="in"><img src="images/s4-tomato.webp" alt="Ripe tomatoes, basil and a courgette fresh from the greenhouse" width="2560" height="1440" loading="lazy" decoding="async"></div></div><p class="fsay"><span class="sr">Over fifty aeroponic towers grow herbs and vegetables year-round. Wellness starts at the seed level.</span><span aria-hidden="true"><i>Over fifty aeroponic</i></span><span aria-hidden="true"><i>towers grow herbs and</i></span><span aria-hidden="true"><i>vegetables year-round.</i></span><span aria-hidden="true"><i>Wellness starts at the</i></span><span aria-hidden="true"><i>seed level.</i></span></p></article>
+<article class="fp f-c" style="--am:56%"><div class="fpic"><div class="in"><img src="images/s4-lambs.webp" alt="Three young lambs and goats grazing in a green field" width="2560" height="1440" loading="lazy" decoding="async"></div></div><p class="fsay"><span class="sr">Jersey cows, sheep, goats, chickens and bees: pure milk, eggs and honey, nothing added.</span><span aria-hidden="true"><i>Jersey cows, sheep, goats,</i></span><span aria-hidden="true"><i>chickens and bees: pure</i></span><span aria-hidden="true"><i>milk, eggs and honey,</i></span><span aria-hidden="true"><i>nothing added.</i></span></p></article>
 <i class="fveil" aria-hidden="true"></i></div></div>
 </section>
 <section id="s5" aria-label="Feel connected">
@@ -905,13 +914,13 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 <figure class="ph"><img src="images/s5-terrace.webp" alt="Three guests sharing tea on the sunny deck, the valley behind them" width="1400" height="1575" loading="lazy" decoding="async"></figure>
 </div>
 <figure class="q5 q1"><svg viewBox="2.98 6.9 114.04 73.3" aria-hidden="true"><path d="M30.65 7.9C45.38 7.9 57.32 19.84 57.32 34.57C57.32 55.47 42.96 67.4 27.31 77.95C25.54 79.15 23.33 77.15 24.35 75.26C26.81 70.73 28.49 66.06 28.91 61.18C14.99 60.28 3.98 48.71 3.98 34.57C3.98 19.84 15.92 7.9 30.65 7.9Z"/><path d="M89.35 7.9C104.08 7.9 116.02 19.84 116.02 34.57C116.02 55.47 101.66 67.4 86.02 77.95C84.24 79.15 82.03 77.15 83.05 75.26C85.51 70.73 87.2 66.06 87.61 61.18C73.69 60.28 62.68 48.71 62.68 34.57C62.68 19.84 74.62 7.9 89.35 7.9Z"/></svg><blockquote><p>The food… the food was OUTSTANDING. As a foodie and not a vegetarian, I was a little worried about it, but I can't rave enough about the food.</p></blockquote><figcaption>Rhiannon W.</figcaption></figure>
-<div class="stories eve" aria-label="Evening"><div class="fshot"><article class="fp p-a" style="--am:70%;--t:22.102%"><div class="fpic"><img src="images/s5-evening.webp" alt="The sun setting between two old trees beyond the paddock fence" width="2560" height="1440" loading="lazy" decoding="async"></div><div class="sr"><p>One Day Here · Evening</p><h2>Feel connected. Evenings are their own kind of therapy</h2><p>As evening falls, the pace softens. Conversations linger over dinner, the mountain air grows cooler, and the sky begins to fill with stars.</p></div><div class="tell" aria-hidden="true"><span class="blk e" data-l="One Day Here · Evening"><span><i>One Day Here · Evening</i></span></span><span class="blk hb" data-l="Feel connected."><span><i>Feel connected.</i></span></span><span class="blk hl" data-l="Evenings are their|own kind of therapy"><span><i>Evenings are their</i></span><span><i>own kind of therapy</i></span></span><span class="blk r" data-l="As evening falls, the pace softens.|Conversations linger over dinner, the|mountain air grows cooler, and the|sky begins to fill with stars."><span><i>As evening falls, the pace softens.</i></span><span><i>Conversations linger over dinner, the</i></span><span><i>mountain air grows cooler, and the</i></span><span><i>sky begins to fill with stars.</i></span></span></div></article><article class="fp p-b" style="--am:46%;--t:16.194%"><div class="fpic"><img src="images/s5-fire.webp" alt="Guests gathered around the fire pit at night, the lit gazebo behind them" width="2560" height="1440" loading="lazy" decoding="async"></div><div class="sr"><h3>Evening · The Day Gathers</h3><p>After a star-gazing session at the observatory deck, cozy up around the fire with a hot “sleep well” drink in the outdoor gazebo, beside the wood-stone pizza oven. Or drift inside: a movie of your choice in the lounge, a golden milk in hand, the games and puzzle table waiting for a challenger.</p><p>And if your stay holds a birthday or an anniversary, tell us. Celebrating our guests is a house tradition here; by then, you’re part of the family anyway.</p></div><div class="tell" aria-hidden="true"><span class="blk hd" data-l="Evening · The Day Gathers"><span><i>Evening · The Day Gathers</i></span></span><span class="blk r" data-l="After a star-gazing session at the observatory deck, cozy|up around the fire with a hot “sleep well” drink in the|outdoor gazebo, beside the wood-stone pizza oven. Or|drift inside: a movie of your choice in the lounge, a|golden milk in hand, the games and puzzle table waiting|for a challenger."><span><i>After a star-gazing session at the observatory deck, cozy</i></span><span><i>up around the fire with a hot “sleep well” drink in the</i></span><span><i>outdoor gazebo, beside the wood-stone pizza oven. Or</i></span><span><i>drift inside: a movie of your choice in the lounge, a</i></span><span><i>golden milk in hand, the games and puzzle table waiting</i></span><span><i>for a challenger.</i></span></span><span class="blk r" data-l="And if your stay holds a birthday or an anniversary, tell us.|Celebrating our guests is a house tradition here; by then,|you’re part of the family anyway."><span><i>And if your stay holds a birthday or an anniversary, tell us.</i></span><span><i>Celebrating our guests is a house tradition here; by then,</i></span><span><i>you’re part of the family anyway.</i></span></span></div></article><i class="fveil" aria-hidden="true"></i></div></div>
+<div class="stories eve" aria-label="Evening"><div class="fshot"><article class="fp p-a" style="--am:70%;--t:22.102%"><div class="fpic"><div class="in"><img src="images/s5-evening.webp" alt="The sun setting between two old trees beyond the paddock fence" width="2560" height="1440" loading="lazy" decoding="async"></div></div><div class="sr"><p>One Day Here · Evening</p><h2>Feel connected. Evenings are their own kind of therapy</h2><p>As evening falls, the pace softens. Conversations linger over dinner, the mountain air grows cooler, and the sky begins to fill with stars.</p></div><div class="tell" aria-hidden="true"><span class="blk e" data-l="One Day Here · Evening"><span><i>One Day Here · Evening</i></span></span><span class="blk hb" data-l="Feel connected."><span><i>Feel connected.</i></span></span><span class="blk hl" data-l="Evenings are their|own kind of therapy"><span><i>Evenings are their</i></span><span><i>own kind of therapy</i></span></span><span class="blk r" data-l="As evening falls, the pace softens.|Conversations linger over dinner, the|mountain air grows cooler, and the|sky begins to fill with stars."><span><i>As evening falls, the pace softens.</i></span><span><i>Conversations linger over dinner, the</i></span><span><i>mountain air grows cooler, and the</i></span><span><i>sky begins to fill with stars.</i></span></span></div></article><article class="fp p-b" style="--am:46%;--t:16.194%"><div class="fpic"><div class="in"><img src="images/s5-fire.webp" alt="Guests gathered around the fire pit at night, the lit gazebo behind them" width="2560" height="1440" loading="lazy" decoding="async"></div></div><div class="sr"><h3>Evening · The Day Gathers</h3><p>After a star-gazing session at the observatory deck, cozy up around the fire with a hot “sleep well” drink in the outdoor gazebo, beside the wood-stone pizza oven. Or drift inside: a movie of your choice in the lounge, a golden milk in hand, the games and puzzle table waiting for a challenger.</p><p>And if your stay holds a birthday or an anniversary, tell us. Celebrating our guests is a house tradition here; by then, you’re part of the family anyway.</p></div><div class="tell" aria-hidden="true"><span class="blk hd" data-l="Evening · The Day Gathers"><span><i>Evening · The Day Gathers</i></span></span><span class="blk r" data-l="After a star-gazing session at the observatory deck, cozy|up around the fire with a hot “sleep well” drink in the|outdoor gazebo, beside the wood-stone pizza oven. Or|drift inside: a movie of your choice in the lounge, a|golden milk in hand, the games and puzzle table waiting|for a challenger."><span><i>After a star-gazing session at the observatory deck, cozy</i></span><span><i>up around the fire with a hot “sleep well” drink in the</i></span><span><i>outdoor gazebo, beside the wood-stone pizza oven. Or</i></span><span><i>drift inside: a movie of your choice in the lounge, a</i></span><span><i>golden milk in hand, the games and puzzle table waiting</i></span><span><i>for a challenger.</i></span></span><span class="blk r" data-l="And if your stay holds a birthday or an anniversary, tell us.|Celebrating our guests is a house tradition here; by then,|you’re part of the family anyway."><span><i>And if your stay holds a birthday or an anniversary, tell us.</i></span><span><i>Celebrating our guests is a house tradition here; by then,</i></span><span><i>you’re part of the family anyway.</i></span></span></div></article><i class="fveil" aria-hidden="true"></i></div></div>
 <div class="row3">
 <figure><div class="f"><img src="images/s5-oven.webp" alt="A pizza slid into the flames of the wood-stone oven" width="999" height="747" loading="lazy" decoding="async"></div><figcaption>The wood-stone pizza oven, fired for the evening.</figcaption></figure>
 <figure><div class="f"><img src="images/s5-cake.webp" alt="A celebration cake with a lit candle, decorated with fresh flowers" width="999" height="747" loading="lazy" decoding="async"></div><figcaption>Birthdays and anniversaries are a house tradition. Tell us.</figcaption></figure>
 <figure><div class="f"><img src="images/s5-lamp.webp" alt="A bedside lamp glowing beside sunflowers and a cup of tea" width="998" height="747" loading="lazy" decoding="async"></div><figcaption>And then, slowly, the day lets you go.</figcaption></figure>
 </div>
-<div class="stories nite" aria-label="Night"><div class="fshot"><article class="fp p-c" style="--am:58%;--t:36.343%"><div class="fpic"><img src="images/s5-room.webp" alt="A guest room at night, the bedside lamp lit beside a vase of sunflowers" width="2560" height="1440" loading="lazy" decoding="async"></div><div class="sr"><p>One Day Here · Night</p><h2>Feel at home. Rooms built for real rest</h2><p>The fire glows low, pure mountain air drifts into your room, and the deepest sleep of your year finds you.</p></div><div class="tell" aria-hidden="true"><span class="blk e" data-l="One Day Here · Night"><span><i>One Day Here · Night</i></span></span><span class="blk hb" data-l="Feel at home."><span><i>Feel at home.</i></span></span><span class="blk hl" data-l="Rooms built for|real rest"><span><i>Rooms built for</i></span><span><i>real rest</i></span></span><span class="blk r" data-l="The fire glows low, pure mountain air|drifts into your room, and the|deepest sleep of your year finds you."><span><i>The fire glows low, pure mountain air</i></span><span><i>drifts into your room, and the</i></span><span><i>deepest sleep of your year finds you.</i></span></span></div></article><article class="fp p-d" style="--am:62%;--t:38.009%"><div class="fpic"><img src="images/s5-sleep.webp" alt="A guest fast asleep under a soft duvet in the morning light" width="2560" height="1440" loading="lazy" decoding="async"></div><div class="sr"><h3>Night · Rooms Built for Deep Sleep</h3><p>Our cedar-chalet guest rooms were designed around one job: deep, restorative sleep. Beds adjust fully to your body (circulation, reflux, sleep apnea all considered) on custom-designed mattresses made for the coolest, cleanest night. A pillow menu runs from cooling-firm to plush.</p><p>And while you sleep, our fresh-air system draws pure mountain air directly into your room, with a digital fireplace’s calm flame and color-therapy lighting to see you off. You wake fully recharged, and it isn’t a mystery why.</p></div><div class="tell" aria-hidden="true"><span class="blk hd" data-l="Night · Rooms Built for Deep Sleep"><span><i>Night · Rooms Built for Deep Sleep</i></span></span><span class="blk r" data-l="Our cedar-chalet guest rooms were designed around|one job: deep, restorative sleep. Beds adjust fully to your|body (circulation, reflux, sleep apnea all considered) on|custom-designed mattresses made for the coolest,|cleanest night. A pillow menu runs from cooling-firm to|plush."><span><i>Our cedar-chalet guest rooms were designed around</i></span><span><i>one job: deep, restorative sleep. Beds adjust fully to your</i></span><span><i>body (circulation, reflux, sleep apnea all considered) on</i></span><span><i>custom-designed mattresses made for the coolest,</i></span><span><i>cleanest night. A pillow menu runs from cooling-firm to</i></span><span><i>plush.</i></span></span><span class="blk r" data-l="And while you sleep, our fresh-air system draws pure|mountain air directly into your room, with a digital|fireplace’s calm flame and color-therapy lighting to see|you off. You wake fully recharged, and it isn’t a mystery|why."><span><i>And while you sleep, our fresh-air system draws pure</i></span><span><i>mountain air directly into your room, with a digital</i></span><span><i>fireplace’s calm flame and color-therapy lighting to see</i></span><span><i>you off. You wake fully recharged, and it isn’t a mystery</i></span><span><i>why.</i></span></span></div></article><i class="fveil" aria-hidden="true"></i></div></div>
+<div class="stories nite" aria-label="Night"><div class="fshot"><article class="fp p-c" style="--am:58%;--t:36.343%"><div class="fpic"><div class="in"><img src="images/s5-room.webp" alt="A guest room at night, the bedside lamp lit beside a vase of sunflowers" width="2560" height="1440" loading="lazy" decoding="async"></div></div><div class="sr"><p>One Day Here · Night</p><h2>Feel at home. Rooms built for real rest</h2><p>The fire glows low, pure mountain air drifts into your room, and the deepest sleep of your year finds you.</p></div><div class="tell" aria-hidden="true"><span class="blk e" data-l="One Day Here · Night"><span><i>One Day Here · Night</i></span></span><span class="blk hb" data-l="Feel at home."><span><i>Feel at home.</i></span></span><span class="blk hl" data-l="Rooms built for|real rest"><span><i>Rooms built for</i></span><span><i>real rest</i></span></span><span class="blk r" data-l="The fire glows low, pure mountain air|drifts into your room, and the|deepest sleep of your year finds you."><span><i>The fire glows low, pure mountain air</i></span><span><i>drifts into your room, and the</i></span><span><i>deepest sleep of your year finds you.</i></span></span></div></article><article class="fp p-d" style="--am:62%;--t:38.009%"><div class="fpic"><div class="in"><img src="images/s5-sleep.webp" alt="A guest fast asleep under a soft duvet in the morning light" width="2560" height="1440" loading="lazy" decoding="async"></div></div><div class="sr"><h3>Night · Rooms Built for Deep Sleep</h3><p>Our cedar-chalet guest rooms were designed around one job: deep, restorative sleep. Beds adjust fully to your body (circulation, reflux, sleep apnea all considered) on custom-designed mattresses made for the coolest, cleanest night. A pillow menu runs from cooling-firm to plush.</p><p>And while you sleep, our fresh-air system draws pure mountain air directly into your room, with a digital fireplace’s calm flame and color-therapy lighting to see you off. You wake fully recharged, and it isn’t a mystery why.</p></div><div class="tell" aria-hidden="true"><span class="blk hd" data-l="Night · Rooms Built for Deep Sleep"><span><i>Night · Rooms Built for Deep Sleep</i></span></span><span class="blk r" data-l="Our cedar-chalet guest rooms were designed around|one job: deep, restorative sleep. Beds adjust fully to your|body (circulation, reflux, sleep apnea all considered) on|custom-designed mattresses made for the coolest,|cleanest night. A pillow menu runs from cooling-firm to|plush."><span><i>Our cedar-chalet guest rooms were designed around</i></span><span><i>one job: deep, restorative sleep. Beds adjust fully to your</i></span><span><i>body (circulation, reflux, sleep apnea all considered) on</i></span><span><i>custom-designed mattresses made for the coolest,</i></span><span><i>cleanest night. A pillow menu runs from cooling-firm to</i></span><span><i>plush.</i></span></span><span class="blk r" data-l="And while you sleep, our fresh-air system draws pure|mountain air directly into your room, with a digital|fireplace’s calm flame and color-therapy lighting to see|you off. You wake fully recharged, and it isn’t a mystery|why."><span><i>And while you sleep, our fresh-air system draws pure</i></span><span><i>mountain air directly into your room, with a digital</i></span><span><i>fireplace’s calm flame and color-therapy lighting to see</i></span><span><i>you off. You wake fully recharged, and it isn’t a mystery</i></span><span><i>why.</i></span></span></div></article><i class="fveil" aria-hidden="true"></i></div></div>
 <figure class="q5 q2"><svg viewBox="2.98 6.9 114.04 73.3" aria-hidden="true"><path d="M30.65 7.9C45.38 7.9 57.32 19.84 57.32 34.57C57.32 55.47 42.96 67.4 27.31 77.95C25.54 79.15 23.33 77.15 24.35 75.26C26.81 70.73 28.49 66.06 28.91 61.18C14.99 60.28 3.98 48.71 3.98 34.57C3.98 19.84 15.92 7.9 30.65 7.9Z"/><path d="M89.35 7.9C104.08 7.9 116.02 19.84 116.02 34.57C116.02 55.47 101.66 67.4 86.02 77.95C84.24 79.15 82.03 77.15 83.05 75.26C85.51 70.73 87.2 66.06 87.61 61.18C73.69 60.28 62.68 48.71 62.68 34.57C62.68 19.84 74.62 7.9 89.35 7.9Z"/></svg><blockquote><p>I also did the Ayurveda body type assessment. First time hearing about it — it was eye-opening… She took time to ask questions and dug deep. Her remarks made me rethink things. She made several recommendations, which I plan to implement.</p></blockquote><figcaption>Alex G</figcaption></figure>
 <div class="s5i">
 <div class="hd"><p class="eye">Simply Part of your Stay</p><h2>Everything<br class="d"> here is yours.</h2></div><p class="run">Your stay is all-inclusive in the fullest sense: everything below comes with it, shaped to your program.</p>
@@ -1146,7 +1155,8 @@ let idle,below=false,held=false,hold;
 // the header slides back in when scrolling up below the banner (the banner shows its own header, except beside Feel the peace)
 let lastY=scrollY,upBy=0,peekOn=false;
 function peekSet(on){if(on===peekOn)return;peekOn=on;peek.classList.toggle('show',on);peek.inert=!on}
-function peekScroll(){const y=scrollY,dy=y-lastY;lastY=y;
+window.peekSet=peekSet;
+function peekScroll(){const y=scrollY,dy=y-lastY;lastY=y;if(window.Story&&Story.zone()){upBy=0;return}
   if((y<=floor()+H*.3&&!(LAST==4&&at==4&&!trip))||open()){upBy=0;return peekSet(false)}
   if(dy>0){upBy=0;if(dy>2)peekSet(false)}else if(dy<0){upBy-=dy;if(upBy>6)peekSet(true)}}
 addEventListener('scroll',()=>{
@@ -1178,47 +1188,91 @@ const glide={on:false,to(y,ms=1000,done){cancelAnimationFrame(this.id);y=Math.ro
   this.on=true;const f=t=>{const k=clamp(0,1,(t-t0)/ms);scrollTo({top:a+(y-a)*(1-(1-k)**4),behavior:'instant'});if(k<1)this.id=requestAnimationFrame(f);else{this.on=false;done&&done()}};this.id=requestAnimationFrame(f)},
   stop(){if(this.on){cancelAnimationFrame(this.id);this.on=false}}};
 
-// 1. the three photos: a slow dissolve tied to the scroll, text lines lifting out and rising in, and a glide to the nearest photo
-const story=$('#story'),shot=$('#shot'),veil=$('#veil'),panels=[...story.querySelectorAll('.panel')],pics=panels.map(p=>p.querySelector('.pic')),imgs=panels.map(p=>p.querySelector('img')),lines=panels.map(p=>[...p.querySelectorAll('i')]),n=panels.length;
-const top0=()=>story.offsetTop,span=()=>story.offsetHeight-shot.offsetHeight;
-let lastY=scrollY,way=1,touching=false;
-if(!calm){
-  story.classList.add('pin');
-  let shown=0,seen=-1,active=0,settled=0,timer=0,live=false,prev=0;
-  const where=()=>(scrollY-top0())/span();
-  const paint=p=>{const v=p*(n-1);let dark=0;const u=k=>k<1||k>=n?(k<1?1:0):clamp(0,1,(v-(k-.75))/.5);
-    for(let k=0;k<n;k++){const a=u(k),b=u(k+1);const o=k?(a<.5?2*a*a:1-2*(1-a)**2):1;pics[k].style.opacity=o;pics[k].style.visibility=o>0&&!(k+1<n&&b>=1)?'visible':'hidden';imgs[k].style.transform=`scale(${(k?1.1-.1*a:1)+.07*b})`;
-      if(k&&a>0&&a<1)dark=.55*(a<.5?1-Math.cos(Math.PI*a):1-Math.sin(Math.PI*(a-.5)))}
-    veil.style.opacity=dark};
-  const IN='cubic-bezier(.4,0,.8,.3)',OUT='cubic-bezier(.22,1,.36,1)';let moves=[];
-  function swap(from,to){const d=to>from?1:-1,list=k=>d>0?lines[k]:[...lines[k]].reverse(),now=lines.map(l=>l.map(e=>getComputedStyle(e).transform));active=to;moves.forEach(m=>m.cancel());moves=[];
-    const run=(e,a,b,ms,delay,ease)=>moves.push(e.animate([{transform:a},{transform:b}],{duration:ms,delay,easing:ease,fill:'both'}));
-    lines.forEach((l,k)=>l.forEach(e=>e.style.transform=k==to?'none':'translateY(140%)'));
-    list(from).forEach((e,i)=>run(e,now[from][lines[from].indexOf(e)],`translateY(${-140*d}%)`,460,45*i,IN));
-    list(to).forEach((e,i)=>run(e,`translateY(${140*d}%)`,'translateY(0)',1100,620+80*i,OUT))}
-  const loop=t=>{const dt=Math.min(.05,(t-prev)/1000);prev=t;const p=clamp(0,1,where());shown+=(p-shown)*(1-Math.exp(-dt*4.6));if(Math.abs(p-shown)<.0004)shown=p;if(shown!=seen){seen=shown;paint(shown)}if(live)requestAnimationFrame(loop)};
-  const place=()=>{const v=clamp(0,1,where())*(n-1),k=clamp(0,n-1,way>0?Math.ceil(v-.22):Math.floor(v+.22));if(k!=active)swap(active,k)};   // words leave as soon as a move is clearly under way
-  function settle(){if(touching||glide.on)return;const y=scrollY,a=top0(),b=a+span(),H=innerHeight;
-    if(y<=filmEnd()+1)return;
-    const p=(y-a)/span(),from=settled;let k;                                             // settled: the photo at rest, -1 above the story, n below it
-    if(y<a-1){if((from>0&&from<n&&a-y<H*.6)||(way>0&&a-y<H*.3))k=0;else{settled=-1;return}}                // nearly there, or a flick that overshot: land on the first photo
-    else if(y>b+1){if((from>=0&&from<n-1&&y-b<H*.6)||(way<0&&y-b<H*.3))k=n-1;else{settled=n;return}}
-    else{k=Math.round(p*(n-1));
-      if(from<0&&p<.6)k=0;else if(from>=n&&p>.4)k=n-1;                                                     // arriving: never skip the first one
-      else if(k==from&&Math.abs(p-from/(n-1))>.06)k=clamp(0,n-1,from+(p>from/(n-1)?1:-1))}                 // a short flick is enough for the next photo
-    const g=a+k/(n-1)*span();if(Math.abs(g-y)<2){settled=k;return}glide.to(g,1000,()=>settled=k)}
-  const wait=()=>{clearTimeout(timer);timer=setTimeout(settle,150)};
-  addEventListener('scroll',()=>{place();if(!glide.on)wait()},{passive:true});
-  addEventListener('touchstart',()=>{touching=true;glide.stop()},{passive:true});for(const e of['touchend','touchcancel'])addEventListener(e,()=>{touching=false;wait()},{passive:true});
-  addEventListener('resize',()=>{if(where()>0&&where()<1)wait()});
-  addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const d=e.key=='ArrowDown'||e.key=='PageDown'||(e.key==' '&&!e.shiftKey)?1:e.key=='ArrowUp'||e.key=='PageUp'||(e.key==' '&&e.shiftKey)?-1:0,p=where();if(!d||p<-.004||p>1.004||e.target.closest('button,a,input'))return;
-    const k=Math.round(clamp(0,1,p)*(n-1))+d;if(k<0||k>=n)return;e.preventDefault();if(!e.repeat)glide.to(top0()+k/(n-1)*span(),1000,()=>settled=k)});
-  new IntersectionObserver(([e])=>{const was=live;live=e.isIntersecting;if(live&&!was){prev=performance.now();requestAnimationFrame(loop)}},{rootMargin:'20%'}).observe(story);
-  new IntersectionObserver(([e],o)=>{if(e.isIntersecting){imgs.forEach(i=>{i.loading='eager';i.decode().catch(()=>{})});o.disconnect()}},{rootMargin:'150%'}).observe(story);
-  {const q=where(),p=clamp(0,1,q);shown=p;active=Math.round(p*(n-1));settled=q<-.01?-1:q>1.01?n:active;paint(p);if(active){lines.forEach((l,k)=>l.forEach(e=>e.style.transform=k==active?'none':'translateY(140%)'))}}
-}
-addEventListener('scroll',()=>{const y=scrollY;if(y!=lastY)way=Math.sign(y-lastY);lastY=y},{passive:true,capture:true});
+// 1. the three photos
 
+// ---- the photo stories: one gesture, one move
+window.Story=(()=>{
+const FE=0.62,DRIFT=.09,T1=1.55,all=[],clamp=(a,b,v)=>Math.max(a,Math.min(b,v)),W={at:-1e9,dir:0,size:0,used:false,pass:false,sum:0,moved:-1e9,way:0};
+const IN='cubic-bezier(.5,0,.75,.35)',OUT='cubic-bezier(.16,1,.3,1)',menu=()=>document.getElementById('stage')?.classList.contains('open');
+let touching=false,dragged=false,lastY=scrollY,way=1,inputAt=-1e9,idle=0,magnet=0;
+const zone=()=>{const y=scrollY;return all.find(S=>{const a=S.a();return y>=a-1&&y<=a+S.R()+1})};
+// a page glide that starts and stops softly, only used to bring the page the last little way to a photo
+function pull(y){cancelAnimationFrame(magnet);const a=scrollY,ms=clamp(420,900,Math.abs(y-a)*2.4),t0=performance.now();if(Math.abs(y-a)<2)return;
+  const f=t=>{const u=clamp(0,1,(t-t0)/ms);scrollTo({top:a+(y-a)*u*u*u*(u*(6*u-15)+10),behavior:'instant'});magnet=u<1?requestAnimationFrame(f):0};magnet=requestAnimationFrame(f)}
+const drop=()=>{cancelAnimationFrame(magnet);magnet=0};
+function make(sec,o){
+  const {shot,panels,pics,lines}=o,n=panels.length,ins=pics.map(p=>p.querySelector('.in')),imgs=pics.map(p=>p.querySelector('img'));
+  let k=0,pos=0,tw=null,raf=0,intro=!o.opening,moves=[],H=1,up=[],dn=[],near=false;
+  const S={sec,n,get k(){return k},get pos(){return pos},get intro(){return intro},get moving(){return !!tw},lines,
+    a:()=>sec.getBoundingClientRect().top+scrollY,R:()=>sec.offsetHeight-shot.offsetHeight,rest:j=>S.a()+S.R()*j/(n-1),
+    tf:j=>j==k&&(j>0||intro)?'none':'translateY(140%)'};
+  // the photo is laid out at its full height, so its hidden top and bottom are there to drift through; where it has none it grows just enough to cover
+  function measure(){H=shot.offsetHeight;imgs.forEach((i,j)=>{i.style.top='0';i.style.height='100%';const w=i.offsetWidth,c=getComputedStyle(i).objectPosition.split(' '),py=(parseFloat(c[1])||50)/100,ih=Math.max(H,w*(+i.getAttribute('height'))/(+i.getAttribute('width')));
+      const t=(H-ih)*py;i.style.top=t+'px';i.style.height=ih+'px';up[j]=-t;dn[j]=ih-H+t});paint()}
+  function paint(){for(let j=0;j<n;j++){const e=j?clamp(0,1,pos-j+1):1,b=j+1<n?clamp(0,1,pos-j):0,Y=(1-e)*(1+FE)*H,d=DRIFT*H*((1-e)-b),m=Math.max(0,d>0?d-up[j]:-d-dn[j]);
+      if(j){pics[j].style.transform=`translate3d(0,${Y.toFixed(2)}px,0)`;ins[j].style.transform=`translate3d(0,${(-Y).toFixed(2)}px,0)`}
+      imgs[j].style.transform=`translate3d(0,${d.toFixed(2)}px,0) scale(${(1+2*m/H).toFixed(5)})`;
+      pics[j].classList.toggle('away',b>=1);pics[j].classList.toggle('far',!near&&j>0&&e<=0)}}
+  // from wherever it is, at whatever speed it has, to rest on photo j
+  function tween(j,ms){const x0=pos,v0=tw?tw.v:0,T=ms/1000,D=j-x0,c3=(10*D-6*v0*T)/T**3,c4=(-15*D+8*v0*T)/T**4,c5=(6*D-3*v0*T)/T**5;
+    tw={t0:0,T,v:v0,at:t=>x0+v0*t+c3*t**3+c4*t**4+c5*t**5,sp:t=>v0+3*c3*t*t+4*c4*t**3+5*c5*t**4,j};if(!raf)raf=requestAnimationFrame(step)}
+  function step(now){raf=0;if(!tw)return;if(!tw.t0)tw.t0=now-8;const t=(now-tw.t0)/1000;if(t>=tw.T){pos=tw.j;tw=null;paint();later();return}
+    pos=clamp(0,n-1,tw.at(t));tw.v=tw.sp(t);paint();raf=requestAnimationFrame(step)}
+  // the words lift out as the photo leaves and rise in, line by line, as the next one arrives
+  function swap(from,to,ms){intro=true;const d=to>from?1:-1,list=j=>d>0?lines[j]:[...lines[j]].reverse(),now=lines.map(l=>l.map(e=>getComputedStyle(e).transform));moves.forEach(m=>m.cancel());moves=[];
+    const run=(e,a,b,dur,delay,ease)=>moves.push(e.animate([{transform:a},{transform:b}],{duration:dur,delay,easing:ease,fill:'both'}));
+    lines.forEach((l,j)=>l.forEach(e=>e.style.transform=j==to?'none':'translateY(140%)'));
+    list(from).forEach((e,i)=>run(e,now[from][lines[from].indexOf(e)],`translateY(${-140*d}%)`,.36*ms,Math.min(45*i,300),IN));
+    list(to).forEach((e,i)=>run(e,`translateY(${140*d}%)`,'translateY(0)',1200,.5*ms+Math.min(75*i,640),OUT))}
+  S.go=(j,quick)=>{j=clamp(0,n-1,j);if(j==k)return;const from=k,ms=(quick||Math.min(1,.42+.58*Math.abs(j-pos)))*T1*1000;k=j;swap(from,j,ms);tween(j,ms);window.peekSet&&peekSet(j<from)};
+  S.set=j=>{if(j==k&&!tw)return;tw=null;k=j;pos=j;moves.forEach(m=>m.cancel());moves=[];if(j)intro=true;lines.forEach((l,q)=>l.forEach(e=>e.style.transform=S.tf(q)));paint()};   // out of sight: just be there
+  S.show=p=>{pos=p;paint()};
+  S.leaves=d=>(d>0?k==n-1:k==0)&&Math.abs(pos-k)<.03;
+  S.step=d=>{const j=k+d;if(tw&&Math.sign(k-pos)==d&&Math.abs(k-pos)>.3){const t=tw;tween(k,Math.max(420,(t.T-(t.t0?(performance.now()-t.t0)/1000:0))*620));return}   // the same way again while it is moving: hurry up
+    if(j>=0&&j<n)S.go(j)};
+  S.open=()=>{if(intro)return;intro=true;lines[0].forEach((e,i)=>{e.style.transform='none';moves.push(e.animate([{transform:'translateY(140%)'},{transform:'none'}],{duration:1200,delay:Math.min(75*i,700),easing:OUT,fill:'both'}))})};
+  // fingers: a swipe is one move, except the one that leaves
+  let ty=0,mode='';
+  shot.addEventListener('touchstart',e=>{ty=e.touches[0].clientY;mode=e.touches.length>1||zone()!==S?'free':''},{passive:true});
+  shot.addEventListener('touchmove',e=>{if(mode=='free')return;const dy=ty-e.touches[0].clientY,d=Math.sign(dy);if(!d)return;if(!mode&&S.leaves(d)){edge(S,d);mode='free';return}
+    if(e.cancelable)e.preventDefault();else{mode='free';return}if(mode!='done'){mode='hold';if(Math.abs(dy)>16){mode='done';S.step(d)}}},{passive:false});
+  sec.classList.add(o.cls);pics.forEach((p,j)=>p.classList.add('gp',...(j?['gm']:[])));
+  new IntersectionObserver(([e])=>{near=e.isIntersecting;if(near)imgs.forEach(i=>{i.loading='eager';i.decode().catch(()=>{})});paint()},{rootMargin:'120%'}).observe(sec);
+  new ResizeObserver(measure).observe(shot);
+  {const y=scrollY,a=S.a(),r=S.R();k=pos=y<=a?0:y>=a+r?n-1:Math.round((y-a)/r*(n-1));if(k||sec.getBoundingClientRect().top<innerHeight*.42)intro=true;lines.forEach((l,q)=>l.forEach(e=>e.style.transform=S.tf(q)));measure()}
+  all.push(S);return S}
+// inside a story the page itself stands still: its place only matters when it leaves
+const edge=(S,d)=>{const y=S.rest(d>0?S.n-1:0);if(Math.abs(scrollY-y)>1)scrollTo({top:y,behavior:'instant'})};
+const later=()=>{clearTimeout(idle);idle=setTimeout(rest,170)};
+function rest(){if(touching||magnet||menu())return;if(performance.now()-inputAt<150)return later();const S=zone(),y=scrollY;
+  if(S){if(W.pass&&S.leaves(W.dir))return;const g=S.rest(S.k);if(Math.abs(g-y)>1)scrollTo({top:g,behavior:'instant'});return}
+  for(const S of all){const a=S.a(),b=a+S.R(),h=innerHeight;if(way>0&&y<a&&a-y<h*.3)return pull(a);if(way<0&&y>b&&y-b<h*.3)return pull(b)}}
+addEventListener('wheel',e=>{
+  if(e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX)||menu())return;const d=Math.sign(e.deltaY);if(!d)return;
+  const now=e.timeStamp,big=Math.abs(e.deltaY)*(e.deltaMode==1?30:1),S=zone(),t=performance.now(),fresh=(now-W.at>150||d!=W.dir||(big>W.size*2+14&&!(S&&S.moving)))&&!(S&&d==W.way&&t-W.moved<520);
+  W.at=now;W.dir=d;W.size=big;inputAt=t;
+  if(magnet){if(way!=d)drop();else{if(e.cancelable)e.preventDefault();return}}
+  if(!S){W.used=true;W.pass=false;W.moved=t;W.way=d;return}   // arriving counts as a move of its own: the photo is always seen first
+  if(fresh){W.used=false;W.sum=0;W.pass=S.leaves(d);if(W.pass)edge(S,d)}
+  if(W.pass)return;
+  if(e.cancelable)e.preventDefault();later();if(W.used)return;W.sum+=big;if(W.sum>=4){W.used=true;W.moved=t;W.way=d;S.step(d)}},{passive:false});
+addEventListener('touchstart',()=>{touching=true;dragged=false;drop()},{passive:true});
+for(const t of['touchend','touchcancel'])addEventListener(t,()=>{touching=false;inputAt=performance.now();later()},{passive:true});
+addEventListener('scroll',()=>{const y=scrollY,from=lastY;if(y!=lastY)way=Math.sign(y-lastY);lastY=y;
+  for(const S of all){const a=S.a(),b=a+S.R();if(y<a-1)S.set(0);else if(y>b+1)S.set(S.n-1);if(!S.intro&&a-y<innerHeight*.42)S.open()}
+  later();if(magnet)return;const S=zone();if(!S||W.pass)return;const a=S.a(),r=S.R(),h=innerHeight;
+  if(touching){   // a finger that carries on into the story: the next photo after a good push
+    if(!dragged&&((S.k==0&&way>0&&y-a>h*.3)||(S.k==S.n-1&&way<0&&a+r-y>h*.3))){dragged=true;S.step(way)}return}
+  if(performance.now()-inputAt<260){if(y-a>r*.8||y-a<r*.2&&S.k&&way<0)scrollTo({top:a+r*.5,behavior:'instant'});return}   // the tail of a flick runs out unseen
+  const j=Math.round((y-a)/r*(S.n-1));if(j!=S.k&&Math.abs(y-from)>1&&Math.abs(y-S.rest(S.k))>r/(S.n-1)*.55)S.go(j)},{passive:true});   // the scrollbar, or a link that passes through
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||menu())return;const d=e.key=='ArrowDown'||e.key=='PageDown'||(e.key==' '&&!e.shiftKey)?1:e.key=='ArrowUp'||e.key=='PageUp'||(e.key==' '&&e.shiftKey)?-1:0,S=d&&zone();
+  if(d&&!S){W.pass=false;inputAt=performance.now()+350}
+  if(!S||e.target.closest('button,a,input,textarea,select'))return;if(S.leaves(d)){W.pass=true;W.dir=d;return}e.preventDefault();if(!e.repeat)S.step(d)});
+addEventListener('scrollend',()=>{if(performance.now()-inputAt>400)W.pass=false});
+make.all=all;make.zone=zone;return make})();
+
+const story=$('#story');
+if(!calm){const panels=[...story.querySelectorAll('.panel')];Story(story,{cls:'pin',shot:$('#shot'),panels,pics:panels.map(p=>p.querySelector('.pic')),lines:panels.map(p=>[...p.querySelectorAll('i')])})}
 // 2. treatments: an endless list that turns under a fixed line. Wheel, drag, swipe, arrows, click or keys
 function list(sec){
   const ring=sec.querySelector('.wheel'),rows=[...ring.querySelectorAll('li')],photos=[...sec.querySelectorAll('.pics img')],says=[...sec.querySelectorAll('.say>div')],box=sec.querySelector('.pics'),N=rows.length;
@@ -1441,15 +1495,8 @@ window.__s3={draw,measure,words}}}
 <script>
 // ---- Section 4, the farm: the three photos behave like the three at the top of the page (same timing, same easing)
 {const sec=document.querySelector('#s4 .farm');if(sec){
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(a,b,v)=>Math.max(a,Math.min(b,v));
-const glide={on:false,to(y,ms=1000,done){cancelAnimationFrame(this.id);y=Math.round(clamp(0,document.documentElement.scrollHeight-innerHeight,y));const a=scrollY,t0=performance.now();if(calm||Math.abs(a-y)<1){scrollTo(0,y);done&&done();return}
-  this.on=true;const f=t=>{const k=clamp(0,1,(t-t0)/ms);scrollTo({top:a+(y-a)*(1-(1-k)**4),behavior:'instant'});if(k<1)this.id=requestAnimationFrame(f);else{this.on=false;done&&done()}};this.id=requestAnimationFrame(f)},
-  stop(){if(this.on){cancelAnimationFrame(this.id);this.on=false}}};
-const shot=sec.querySelector('.fshot'),veil=sec.querySelector('.fveil'),panels=[...sec.querySelectorAll('.fp')],pics=panels.map(p=>p.querySelector('.fpic')),imgs=panels.map(p=>p.querySelector('img')),lines=panels.map(p=>[...p.querySelectorAll('.fsay i')]),n=panels.length;
-const top0=()=>sec.getBoundingClientRect().top+scrollY,span=()=>sec.offsetHeight-shot.offsetHeight;
-let lastY=scrollY,way=1,touching=false;
-addEventListener('scroll',()=>{const y=scrollY;if(y!=lastY)way=Math.sign(y-lastY);lastY=y},{passive:true,capture:true});
-// the words keep the designer's line breaks wherever they fit; on a narrower screen they are broken again to its width, still one moving line at a time
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const shot=sec.querySelector('.fshot'),panels=[...sec.querySelectorAll('.fp')],pics=panels.map(p=>p.querySelector('.fpic')),lines=panels.map(p=>[...p.querySelectorAll('.fsay i')]);
 const orig=lines.map(l=>l.map(e=>e.textContent)),ctx=document.createElement('canvas').getContext('2d');let tf=()=>'';
 function fit(){panels.forEach((p,k)=>{const say=p.querySelector('.fsay'),W=say.clientWidth;if(!W)return;const c=getComputedStyle(say);ctx.font=`${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;const m=t=>ctx.measureText(t).width;
   let want=orig[k];if(want.some(t=>m(t)>W)){want=[];let cur='';for(const w of orig[k].join(' ').split(' ')){const t=cur?cur+' '+w:w;if(cur&&m(t)>W){want.push(cur);cur=w}else cur=t}if(cur)want.push(cur)}
@@ -1457,47 +1504,8 @@ function fit(){panels.forEach((p,k)=>{const say=p.querySelector('.fsay'),W=say.c
   say.querySelectorAll('span[aria-hidden]').forEach(e=>e.remove());lines[k].length=0;
   for(const t of want){const sp=document.createElement('span'),i=document.createElement('i');sp.setAttribute('aria-hidden','true');i.textContent=t;i.style.transform=tf(k);sp.append(i);say.append(sp);lines[k].push(i)}})}
 fit();document.fonts?.ready.then(fit);let fitT=0;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fit,120)});
-if(!calm){
-  sec.classList.add('pinned');
-  let shown=0,seen=-1,active=0,settled=0,timer=0,live=false,prev=0,intro=false;
-  const where=()=>(scrollY-top0())/span();
-  const paint=p=>{const v=p*(n-1);let dark=0;const u=k=>k<1||k>=n?(k<1?1:0):clamp(0,1,(v-(k-.75))/.5);
-    for(let k=0;k<n;k++){const a=u(k),b=u(k+1);const o=k?(a<.5?2*a*a:1-2*(1-a)**2):1;pics[k].style.opacity=o;pics[k].style.visibility=o>0&&!(k+1<n&&b>=1)?'visible':'hidden';imgs[k].style.transform=`scale(${(k?1.1-.1*a:1)+.07*b})`;
-      if(k&&a>0&&a<1)dark=.55*(a<.5?1-Math.cos(Math.PI*a):1-Math.sin(Math.PI*(a-.5)))}
-    veil.style.opacity=dark};
-  const IN='cubic-bezier(.4,0,.8,.3)',OUT='cubic-bezier(.22,1,.36,1)';let moves=[];
-  function swap(from,to){intro=true;const d=to>from?1:-1,list=k=>d>0?lines[k]:[...lines[k]].reverse(),now=lines.map(l=>l.map(e=>getComputedStyle(e).transform));active=to;moves.forEach(m=>m.cancel());moves=[];
-    const run=(e,a,b,ms,delay,ease)=>moves.push(e.animate([{transform:a},{transform:b}],{duration:ms,delay,easing:ease,fill:'both'}));
-    lines.forEach((l,k)=>l.forEach(e=>e.style.transform=k==to?'none':'translateY(140%)'));
-    list(from).forEach((e,i)=>run(e,now[from][lines[from].indexOf(e)],`translateY(${-140*d}%)`,460,45*i,IN));
-    list(to).forEach((e,i)=>run(e,`translateY(${140*d}%)`,'translateY(0)',1100,620+80*i,OUT))}
-  // the first photo's words rise in, line by line, as the farm table fills the screen
-  const opening=()=>{if(intro)return;intro=true;lines[0].forEach((e,i)=>{e.style.transform='none';moves.push(e.animate([{transform:'translateY(140%)'},{transform:'none'}],{duration:1100,delay:80*i,easing:OUT,fill:'both'}))})};
-  const loop=t=>{const dt=Math.min(.05,(t-prev)/1000);prev=t;const p=clamp(0,1,where());shown+=(p-shown)*(1-Math.exp(-dt*4.6));if(Math.abs(p-shown)<.0004)shown=p;if(shown!=seen){seen=shown;paint(shown)}if(live)requestAnimationFrame(loop)};
-  const place=()=>{if(!intro&&active==0&&sec.getBoundingClientRect().top<innerHeight*.42)opening();const v=clamp(0,1,where())*(n-1),k=clamp(0,n-1,way>0?Math.ceil(v-.22):Math.floor(v+.22));if(k!=active)swap(active,k)};
-  function settle(){if(touching||glide.on)return;const y=scrollY,a=top0(),b=a+span(),H=innerHeight;
-    const p=(y-a)/span(),from=settled;let k;
-    if(y<a-1){if((from>0&&from<n&&a-y<H*.6)||(way>0&&a-y<H*.3))k=0;else{settled=-1;return}}
-    else if(y>b+1){if((from>=0&&from<n-1&&y-b<H*.6)||(way<0&&y-b<H*.3))k=n-1;else{settled=n;return}}
-    else{k=Math.round(p*(n-1));
-      if(from<0&&p<.6)k=0;else if(from>=n&&p>.4)k=n-1;
-      else if(k==from&&Math.abs(p-from/(n-1))>.06)k=clamp(0,n-1,from+(p>from/(n-1)?1:-1))}
-    const g=a+k/(n-1)*span();if(Math.abs(g-y)<2){settled=k;return}glide.to(g,1000,()=>settled=k)}
-  const wait=()=>{clearTimeout(timer);timer=setTimeout(settle,150)};
-  addEventListener('scroll',()=>{place();if(!glide.on)wait()},{passive:true});
-  addEventListener('wheel',e=>{if(glide.on)e.preventDefault()},{passive:false});
-  addEventListener('touchstart',()=>{touching=true;glide.stop()},{passive:true});for(const e of['touchend','touchcancel'])addEventListener(e,()=>{touching=false;wait()},{passive:true});
-  addEventListener('resize',()=>{if(where()>0&&where()<1)wait()});
-  addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const d=e.key=='ArrowDown'||e.key=='PageDown'||(e.key==' '&&!e.shiftKey)?1:e.key=='ArrowUp'||e.key=='PageUp'||(e.key==' '&&e.shiftKey)?-1:0,p=where();if(!d||p<-.004||p>1.004||e.target.closest('button,a,input'))return;
-    const k=Math.round(clamp(0,1,p)*(n-1))+d;if(k<0||k>=n)return;e.preventDefault();if(!e.repeat)glide.to(top0()+k/(n-1)*span(),1000,()=>settled=k)});
-  new IntersectionObserver(([e])=>{const was=live;live=e.isIntersecting;if(live&&!was){prev=performance.now();requestAnimationFrame(loop)}},{rootMargin:'20%'}).observe(sec);
-  new IntersectionObserver(([e],o)=>{if(e.isIntersecting){imgs.forEach(i=>{i.loading='eager';i.decode().catch(()=>{})});o.disconnect()}},{rootMargin:'150%'}).observe(sec);
-  {const q=where(),p=clamp(0,1,q);shown=p;active=Math.round(p*(n-1));settled=q<-.01?-1:q>1.01?n:active;paint(p);
-   if(sec.getBoundingClientRect().top<innerHeight*.42||active){intro=true;lines.forEach((l,k)=>l.forEach(e=>e.style.transform=k==active?'none':'translateY(140%)'))}
-   else lines[0].forEach(e=>e.style.transform='translateY(140%)')}
-  tf=k=>(k==active&&(k>0||intro))?'none':'translateY(140%)';fit();
-  window.__farm={where,get active(){return active},glide,lines};
-}}}
+if(!calm){const S=Story(sec,{cls:'pinned',shot,panels,pics,lines,opening:true});tf=S.tf;fit();window.__farm=S}
+}}
 // ---- Section 4, the garden and the two dishes
 {const S=document.getElementById('s4');if(S&&MOVES){
 const q=x=>S.querySelector(x),qa=x=>[...S.querySelectorAll(x)],cl=x=>Math.max(0,Math.min(1,x)),out=x=>1-Math.pow(1-cl(x),3);
@@ -1526,20 +1534,12 @@ addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);d
 </script>
 <script>
 // ---- Section 5: Evening and Night, two photos each, with the behaviour of the three photos at the top of the page
-{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(a,b,v)=>Math.max(a,Math.min(b,v));
-const glide={on:false,to(y,ms=1000,done){cancelAnimationFrame(this.id);y=Math.round(clamp(0,document.documentElement.scrollHeight-innerHeight,y));const a=scrollY,t0=performance.now();if(calm||Math.abs(a-y)<1){scrollTo(0,y);done&&done();return}
-  this.on=true;const f=t=>{const k=clamp(0,1,(t-t0)/ms);scrollTo({top:a+(y-a)*(1-(1-k)**4),behavior:'instant'});if(k<1)this.id=requestAnimationFrame(f);else{this.on=false;done&&done()}};this.id=requestAnimationFrame(f)},
-  stop(){if(this.on){cancelAnimationFrame(this.id);this.on=false}}};
-let lastY=scrollY,way=1,touching=false;
-addEventListener('scroll',()=>{const y=scrollY;if(y!=lastY)way=Math.sign(y-lastY);lastY=y},{passive:true,capture:true});
-addEventListener('wheel',e=>{if(glide.on)e.preventDefault()},{passive:false});
-addEventListener('touchstart',()=>{touching=true;glide.stop()},{passive:true});
+{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ctx=document.createElement('canvas').getContext('2d');
 const all=[];
 function photos(sec){
-  const shot=sec.querySelector('.fshot'),veil=sec.querySelector('.fveil'),panels=[...sec.querySelectorAll('.fp')],pics=panels.map(p=>p.querySelector('.fpic')),imgs=panels.map(p=>p.querySelector('img')),n=panels.length;
+  const shot=sec.querySelector('.fshot'),panels=[...sec.querySelectorAll('.fp')],pics=panels.map(p=>p.querySelector('.fpic'));
   const lines=panels.map(p=>[...p.querySelectorAll('.tell i')]);
-  const top0=()=>sec.getBoundingClientRect().top+scrollY,span=()=>sec.offsetHeight-shot.offsetHeight;
   // each block keeps the designer's line breaks wherever they fit; on a narrower screen it is broken again to the screen's width
   let tf=()=>'';
   const fit=()=>panels.forEach((p,k)=>{let changed=false;p.querySelectorAll('.blk').forEach(b=>{const W=b.clientWidth;if(!W)return;const c=getComputedStyle(b);ctx.font=`${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;const m=t=>ctx.measureText(t).width;
@@ -1549,43 +1549,7 @@ function photos(sec){
     if(changed){const now=[...p.querySelectorAll('.tell i')];lines[k].length=0;now.forEach(e=>{e.style.transform=tf(k);lines[k].push(e)})}});
   fit();document.fonts?.ready.then(fit);let fitT=0;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fit,120)});
   if(calm)return;
-  sec.classList.add('pinned');
-  let shown=0,seen=-1,active=0,settled=0,timer=0,live=false,prev=0,intro=false;
-  const where=()=>(scrollY-top0())/span();
-  const paint=p=>{const v=p*(n-1);let dark=0;const u=k=>k<1||k>=n?(k<1?1:0):clamp(0,1,(v-(k-.75))/.5);
-    for(let k=0;k<n;k++){const a=u(k),b=u(k+1);const o=k?(a<.5?2*a*a:1-2*(1-a)**2):1;pics[k].style.opacity=o;pics[k].style.visibility=o>0&&!(k+1<n&&b>=1)?'visible':'hidden';imgs[k].style.transform=`scale(${(k?1.1-.1*a:1)+.07*b})`;
-      if(k&&a>0&&a<1)dark=.55*(a<.5?1-Math.cos(Math.PI*a):1-Math.sin(Math.PI*(a-.5)))}
-    veil.style.opacity=dark};
-  const IN='cubic-bezier(.4,0,.8,.3)',OUT='cubic-bezier(.22,1,.36,1)';let moves=[];
-  function swap(from,to){intro=true;const d=to>from?1:-1,list=k=>d>0?lines[k]:[...lines[k]].reverse(),now=lines.map(l=>l.map(e=>getComputedStyle(e).transform));active=to;moves.forEach(m=>m.cancel());moves=[];
-    const run=(e,a,b,ms,delay,ease)=>moves.push(e.animate([{transform:a},{transform:b}],{duration:ms,delay,easing:ease,fill:'both'}));
-    lines.forEach((l,k)=>l.forEach(e=>e.style.transform=k==to?'none':'translateY(140%)'));
-    list(from).forEach((e,i)=>run(e,now[from][lines[from].indexOf(e)],`translateY(${-140*d}%)`,460,Math.min(45*i,360),IN));
-    list(to).forEach((e,i)=>run(e,`translateY(${140*d}%)`,'translateY(0)',1100,620+Math.min(70*i,700),OUT))}
-  // the first photo's words rise in, line by line, as it fills the screen
-  const opening=()=>{if(intro)return;intro=true;lines[0].forEach((e,i)=>{e.style.transform='none';moves.push(e.animate([{transform:'translateY(140%)'},{transform:'none'}],{duration:1100,delay:Math.min(70*i,700),easing:OUT,fill:'both'}))})};
-  const loop=t=>{const dt=Math.min(.05,(t-prev)/1000);prev=t;const p=clamp(0,1,where());shown+=(p-shown)*(1-Math.exp(-dt*4.6));if(Math.abs(p-shown)<.0004)shown=p;if(shown!=seen){seen=shown;paint(shown)}if(live)requestAnimationFrame(loop)};
-  const place=()=>{if(!intro&&active==0&&sec.getBoundingClientRect().top<innerHeight*.42)opening();const v=clamp(0,1,where())*(n-1),k=clamp(0,n-1,way>0?Math.ceil(v-.22):Math.floor(v+.22));if(k!=active)swap(active,k)};
-  function settle(){if(touching||glide.on)return;const y=scrollY,a=top0(),b=a+span(),H=innerHeight;
-    const p=(y-a)/span(),from=settled;let k;
-    if(y<a-1){if((from>0&&from<n&&a-y<H*.6)||(way>0&&a-y<H*.3))k=0;else{settled=-1;return}}
-    else if(y>b+1){if((from>=0&&from<n-1&&y-b<H*.6)||(way<0&&y-b<H*.3))k=n-1;else{settled=n;return}}
-    else{k=Math.round(p*(n-1));
-      if(from<0&&p<.6)k=0;else if(from>=n&&p>.4)k=n-1;
-      else if(k==from&&Math.abs(p-from/(n-1))>.06)k=clamp(0,n-1,from+(p>from/(n-1)?1:-1))}
-    const g=a+k/(n-1)*span();if(Math.abs(g-y)<2){settled=k;return}glide.to(g,1000,()=>settled=k)}
-  const wait=()=>{clearTimeout(timer);timer=setTimeout(settle,150)};
-  addEventListener('scroll',()=>{place();if(!glide.on)wait()},{passive:true});
-  for(const e of['touchend','touchcancel'])addEventListener(e,()=>{touching=false;wait()},{passive:true});
-  addEventListener('resize',()=>{if(where()>0&&where()<1)wait()});
-  addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const d=e.key=='ArrowDown'||e.key=='PageDown'||(e.key==' '&&!e.shiftKey)?1:e.key=='ArrowUp'||e.key=='PageUp'||(e.key==' '&&e.shiftKey)?-1:0,p=where();if(!d||p<-.004||p>1.004||e.target.closest('button,a,input'))return;
-    const k=Math.round(clamp(0,1,p)*(n-1))+d;if(k<0||k>=n)return;e.preventDefault();if(!e.repeat)glide.to(top0()+k/(n-1)*span(),1000,()=>settled=k)});
-  new IntersectionObserver(([e])=>{const was=live;live=e.isIntersecting;if(live&&!was){prev=performance.now();requestAnimationFrame(loop)}},{rootMargin:'20%'}).observe(sec);
-  new IntersectionObserver(([e],o)=>{if(e.isIntersecting){imgs.forEach(i=>{i.loading='eager';i.decode().catch(()=>{})});o.disconnect()}},{rootMargin:'150%'}).observe(sec);
-  {const q=where(),p=clamp(0,1,q);shown=p;active=Math.round(p*(n-1));settled=q<-.01?-1:q>1.01?n:active;paint(p);
-   if(sec.getBoundingClientRect().top<innerHeight*.42||active)intro=true;}
-  tf=k=>(k==active&&(k>0||intro))?'none':'translateY(140%)';lines.forEach((l,k)=>l.forEach(e=>e.style.transform=tf(k)));
-  all.push({sec,where,get active(){return active},lines});
+  const S=Story(sec,{cls:'pinned',shot,panels,pics,lines,opening:true});tf=S.tf;fit();all.push(S);
 }
 document.querySelectorAll('#s5 .stories').forEach(photos);
 window.__s5=all;}
