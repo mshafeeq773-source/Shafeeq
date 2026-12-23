@@ -1287,7 +1287,7 @@ function fade(el,delay=0,y=14){el.style.opacity='';if(MOVES)el.animate([{opacity
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const peek=$('#peek'),track=$('#track'),stage=$('#stage'),film=$('#film'),reel=$('#reel'),sky=$('#sky'),topw=$('#top'),copy=all('.copy'),peace=$('#peace'),ptxt=$('#peace .txt'),box=$('#box'),shade=$('#shade'),fade_=[$('header'),$('#bar'),shade];
 const calm=CALM,FPS=60;
-const FXP=[.42,.2,.72,.72],FXL=[.5,.5,.5,.5],RATE=[1.4,1,1];let FX=FXL;   // where the screen looks when it is narrower than the film: upright phones, and the butterfly kept clear of the words
+const FXP=[.42,.2,.72,.72],FXL=[.5,.5,.5,.5],RATE=[2.8,2,1];let FX=FXL;   // where the screen looks when it is narrower than the film: upright phones, and the butterfly kept clear of the words
 const SKY=[[1,.5,.5,0,1]];                               // the first camera move, per frame: zoom, centre x, centre y, defocus, how much of the mountain is left
 const STILL=['images/q1.webp','images/q2.webp','images/q3.webp','images/p5.webp'];
 const vid=(src,loop,poster)=>{const v=document.createElement('video');v.muted=v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.disablePictureInPicture=true;v.loop=!!loop;v.preload='none';if(poster)v.poster=poster;v.dataset.src=src;return v};
