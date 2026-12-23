@@ -199,6 +199,15 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 @media(max-width:700px){.copy{top:max(18svh,150px)}.copy h1,.copy h2{font-size:clamp(24px,7vw,34px)}}
 </style>
 <style>
+/* banner v3: the sky is in the pictures themselves, and the resort is front-lit, so the cloud overlay and the sun glow are off */
+#sky,#flare{display:none!important}
+#shade{background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,0) 35%),linear-gradient(rgba(0,0,0,0) 38%,rgba(0,0,0,.3) 76%,rgba(0,0,0,.26)),linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,0) 58%)}
+.copy p{margin:0;text-shadow:0 1px 18px rgba(0,0,0,.14)}
+#c2 p{margin-top:max(12px,calc(24*var(--b)));font-size:max(16px,calc(28*var(--b)));font-weight:400;line-height:1.3}
+#peace.flow #box video{object-position:80% 50%}
+@media(min-width:701px) and (min-aspect-ratio:1/1){#c2{--y:662}}
+</style>
+<style>
 /* ---- the Wellness Spa. Sizes follow the 1920 x 1080 artboard through --b */
 #spa{position:relative;height:calc(100svh + 400svh);background:#fff;color:#7c7c7c}
 #spa .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:calc(28*var(--b)) 0 calc(28*var(--b));box-sizing:border-box}
@@ -1092,12 +1101,11 @@ html.phone #mh .call{margin-top:10px}
 </style>
 </head><body>
 <main id="track"><div id="stage">
-<div id="film"><div id="reel" role="img" aria-label="Film of Eupepsia: the wooded Blue Ridge mountain, a butterfly on a thistle in the meadow, the resort in the valley and the stone labyrinth by the stream"></div><div id="sky" aria-hidden="true"><div id="strip"></div></div><div id="flare" aria-hidden="true"></div></div>
+<div id="film"><div id="reel" role="img" aria-label="Film of Eupepsia: the wooded Blue Ridge mountain under drifting clouds, the resort in the valley beyond it, and the stone labyrinth by the stream"></div><div id="sky" aria-hidden="true"><div id="strip"></div></div><div id="flare" aria-hidden="true"></div></div>
 <div id="top" aria-hidden="true"></div>
 <div id="shade"></div>
 <section class="copy" id="c1"><h1>There are places that <br>change how you feel</h1></section>
-<section class="copy" id="c2"><h2>A wellness resort and <br>working farm in Virginia's <br>Blue Ridge Mountains</h2></section>
-<section class="copy" id="c3"><h2>Guided by Ayurveda and <br>modern wellness science.</h2></section>
+<section class="copy" id="c2"><h2>A wellness resort and <br>working farm in Virginia's <br>Blue Ridge Mountains</h2><p>Guided by Ayurveda and modern wellness science.</p></section>
 <section class="copy" id="c4"><h2>Start designing your stay</h2><div><a class="btn solid" href="https://bookings.eupepsia.com/" target="_blank" rel="noopener">Design my stay</a><a class="btn line" href="tel:+12767220584">Speak with a wellness advisor</a></div><p>Or call us at <a href="tel:+12767220584">(276) 722-0584</a>, <span>9am–9pm&nbsp;ET</span></p></section>
 <section id="peace" aria-label="Feel the peace"><div class="txt"><p class="eye">Arrive. Exhale. Let go.</p><h2><b>Feel the peace.</b>Nature, ancient wisdom and wellness science, together</h2><p class="run">Nestled in Virginia's beautiful Blue Ridge Mountains, Eupepsia is an award-winning, pioneering wellness destination where nature, ancient wisdom and the latest advances in wellness science come together to restore balance and support lifelong vitality.</p><p class="run">Welcoming up to 18 guests at a time, you settle in quickly. Life moves at a gentler pace, and behind the scenes our team is always there, quietly caring for you while allowing you the space to simply be.</p></div><div id="box"></div></section>
 <div id="bar">Eupepsia Fall Offers: Special offers and wellness gifts with every stay</div>
@@ -1280,31 +1288,31 @@ function fade(el,delay=0,y=14){el.style.opacity='';if(MOVES)el.animate([{opacity
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const peek=$('#peek'),track=$('#track'),stage=$('#stage'),film=$('#film'),reel=$('#reel'),sky=$('#sky'),topw=$('#top'),copy=all('.copy'),peace=$('#peace'),ptxt=$('#peace .txt'),box=$('#box'),shade=$('#shade'),fade_=[$('header'),$('#bar'),shade];
 const calm=CALM,FPS=60;
-const FXP=[.4,.45,.22,.46,.52],FXL=[.5,0,.5,.5,.5];let FX=FXL;   // where the screen looks when it is narrower than the film: upright phones, and the butterfly kept clear of the words
-const SKY=[[1.0,0.5,0.5,0.0,1.0],[1.0,0.5,0.5,0.0,1.0],[1.0,0.50001,0.50001,0.0,1.0],[1.0001,0.50003,0.50002,0.0,1.0],[1.0001,0.50007,0.50006,0.0,1.0],[1.0003,0.50014,0.50011,0.0,1.0],[1.0005,0.50024,0.50019,0.0,1.0],[1.0008,0.50037,0.50031,0.0,1.0],[1.0011,0.50056,0.50046,0.0,1.0],[1.0016,0.50079,0.50065,0.0,1.0],[1.0022,0.50109,0.50089,0.0,1.0],[1.0029,0.50144,0.50119,0.0,1.0],[1.0038,0.50187,0.50154,0.0,1.0],[1.0048,0.50237,0.50195,0.0,1.0],[1.0059,0.50295,0.50242,0.0,1.0],[1.0073,0.50362,0.50297,0.0,1.0],[1.0088,0.50438,0.50359,0.0,1.0],[1.0106,0.50523,0.50429,0.0,1.0],[1.0125,0.50619,0.50507,0.0,1.0],[1.0147,0.50725,0.50593,0.0,1.0],[1.0171,0.50841,0.50689,0.0,1.0],[1.0198,0.50969,0.50793,0.0,1.0],[1.0227,0.51109,0.50906,0.0,1.0],[1.0259,0.5126,0.51029,0.0,1.0],[1.0293,0.51424,0.51161,0.0,1.0],[1.033,0.51599,0.51303,0.0,1.0],[1.0371,0.51788,0.51455,0.0,1.0],[1.0414,0.51989,0.51617,0.0,1.0],[1.0461,0.52203,0.51789,0.0,1.0],[1.0511,0.5243,0.51971,0.0,1.0],[1.0564,0.5267,0.52162,0.0,1.0],[1.0621,0.52923,0.52364,0.0,1.0],[1.0681,0.53188,0.52575,0.0,1.0],[1.0745,0.53467,0.52796,0.0,1.0],[1.0813,0.53759,0.53026,0.0,1.0],[1.0884,0.54063,0.53265,0.0,1.0],[1.096,0.54379,0.53513,0.0,1.0],[1.1039,0.54708,0.5377,0.0,1.0],[1.1123,0.55049,0.54035,0.0,1.0],[1.1211,0.55401,0.54308,0.0,1.0],[1.1303,0.55764,0.54588,0.0,1.0],[1.14,0.56139,0.54876,0.0,1.0],[1.1501,0.56524,0.5517,0.0,1.0],[1.1606,0.5692,0.5547,0.0,1.0],[1.1716,0.57325,0.55777,0.0,1.0],[1.1831,0.57739,0.56089,0.0,1.0],[1.1951,0.58162,0.56405,0.0,1.0],[1.2075,0.58593,0.56726,0.0,1.0],[1.2205,0.59032,0.57051,0.0,1.0],[1.2339,0.59479,0.57379,0.0,1.0],[1.2479,0.59931,0.57711,0.0,1.0],[1.2623,0.6039,0.58044,0.0,1.0],[1.2773,0.60855,0.58379,0.03,1.0],[1.2928,0.61324,0.58715,0.09,1.0],[1.3088,0.61797,0.59052,0.17,1.0],[1.3254,0.62275,0.59389,0.28,1.0],[1.3425,0.62755,0.59726,0.41,1.0],[1.3601,0.63238,0.60063,0.56,1.0],[1.3783,0.63723,0.60398,0.74,1.0],[1.397,0.64209,0.60731,0.93,1.0],[1.4163,0.64696,0.61062,1.15,1.0],[1.4361,0.65183,0.6139,1.39,1.0],[1.4564,0.65669,0.61716,1.65,1.0],[1.4773,0.66155,0.62038,1.93,1.0],[1.4988,0.6664,0.62356,2.22,1.0],[1.5208,0.67122,0.6267,2.53,1.0],[1.5433,0.67602,0.6298,2.86,1.0],[1.5664,0.68079,0.63285,3.21,1.0],[1.59,0.68553,0.63585,3.57,1.0],[1.6141,0.69023,0.6388,3.95,1.0],[1.6387,0.69489,0.64169,4.34,1.0],[1.6639,0.6995,0.64453,4.74,1.0],[1.6895,0.70406,0.6473,5.15,1.0],[1.7157,0.70857,0.65002,5.58,1.0],[1.7423,0.71301,0.65267,6.02,1.0],[1.7693,0.7174,0.65526,6.47,1.0],[1.7968,0.72173,0.65779,6.92,1.0],[1.8248,0.72599,0.66026,7.39,1.0],[1.8531,0.73018,0.66267,7.87,1.0],[1.8819,0.73432,0.66502,8.35,1.0],[1.9112,0.73838,0.6673,8.84,1.0],[1.9409,0.74239,0.66953,9.33,1.0],[1.9711,0.74625,0.6717,9.83,1.0],[2.0017,0.74927,0.67381,10.33,1.0],[2.0328,0.75222,0.67587,10.84,0.9989],[2.0644,0.75508,0.67786,11.35,0.9962],[2.0965,0.75786,0.6798,11.87,0.9921],[2.1289,0.76056,0.68168,12.38,0.9865],[2.1618,0.76317,0.6835,12.9,0.9796],[2.1951,0.76571,0.68527,13.41,0.9713],[2.2288,0.76816,0.68699,13.93,0.9617],[2.2628,0.77054,0.68864,14.44,0.951],[2.2972,0.77284,0.69025,14.95,0.939],[2.3319,0.77506,0.6918,15.46,0.9259],[2.367,0.77721,0.6933,15.97,0.9118],[2.4023,0.77929,0.69474,16.47,0.8966],[2.4378,0.78129,0.69614,16.97,0.8805],[2.4736,0.78322,0.69748,17.46,0.8635],[2.5096,0.78508,0.69878,17.94,0.8456],[2.5458,0.78687,0.70003,18.42,0.8269],[2.5822,0.7886,0.70123,18.89,0.8074],[2.6186,0.79026,0.70239,19.35,0.7873],[2.6552,0.79185,0.7035,19.8,0.7665],[2.6918,0.79338,0.70457,20.24,0.7451],[2.7284,0.79486,0.7056,20.68,0.7231],[2.765,0.79627,0.70658,21.1,0.7007],[2.8017,0.79763,0.70753,21.5,0.6778],[2.8382,0.79893,0.70844,21.9,0.6546],[2.8746,0.80017,0.70931,22.28,0.631],[2.9109,0.80137,0.71014,22.65,0.6071],[2.947,0.80251,0.71093,23.0,0.583],[2.983,0.8036,0.7117,23.34,0.5587],[3.0187,0.80465,0.71242,23.66,0.5343],[3.0541,0.80564,0.71312,23.96,0.5098],[3.0892,0.8066,0.71378,24.24,0.4853],[3.1239,0.8075,0.71442,24.51,0.4608],[3.1583,0.80837,0.71502,24.76,0.4364],[3.1923,0.8092,0.7156,24.98,0.4122],[3.2258,0.80998,0.71614,25.19,0.3881],[3.2589,0.81073,0.71667,25.37,0.3643],[3.2914,0.81144,0.71716,25.53,0.3407],[3.3235,0.81212,0.71763,25.67,0.3176],[3.3549,0.81276,0.71808,25.79,0.2948],[3.3858,0.81337,0.7185,25.88,0.2724],[3.416,0.81394,0.71891,25.95,0.2506],[3.4456,0.81449,0.71929,25.99,0.2293],[3.4745,0.81501,0.71965,26.0,0.2086],[3.5027,0.81549,0.71999,26.0,0.1886],[3.5302,0.81595,0.72031,26.0,0.1693],[3.5569,0.81639,0.72061,26.0,0.1508],[3.5829,0.8168,0.7209,26.0,0.133],[3.6081,0.81718,0.72116,26.0,0.1162],[3.6324,0.81754,0.72142,26.0,0.1003],[3.656,0.81788,0.72165,26.0,0.0853],[3.6788,0.8182,0.72187,26.0,0.0714],[3.7007,0.81849,0.72208,26.0,0.0585],[3.7218,0.81877,0.72227,26.0,0.0468],[3.742,0.81903,0.72245,26.0,0.0363],[3.7614,0.81927,0.72262,26.0,0.027],[3.7799,0.81949,0.72277,26.0,0.0189],[3.7976,0.81969,0.72292,26.0,0.0123],[3.8144,0.81988,0.72305,26.0,0.007],[3.8304,0.82006,0.72317,26.0,0.0031],[3.8455,0.82022,0.72328,26.0,0.0008],[3.8598,0.82036,0.72338,26.0,0.0],[3.8732,0.82049,0.72347,26.0,0.0],[3.8859,0.82061,0.72356,26.0,0.0],[3.8977,0.82072,0.72363,26.0,0.0],[3.9087,0.82082,0.7237,26.0,0.0],[3.919,0.82091,0.72376,26.0,0.0],[3.9285,0.82098,0.72381,26.0,0.0],[3.9372,0.82105,0.72386,26.0,0.0],[3.9453,0.82111,0.7239,26.0,0.0],[3.9526,0.82116,0.72394,26.0,0.0],[3.9593,0.8212,0.72397,26.0,0.0],[3.9654,0.82124,0.72399,26.0,0.0],[3.9708,0.82127,0.72401,26.0,0.0],[3.9757,0.82129,0.72403,26.0,0.0],[3.9799,0.82131,0.72404,26.0,0.0],[3.9837,0.82133,0.72405,26.0,0.0],[3.987,0.82134,0.72406,26.0,0.0],[3.9898,0.82134,0.72407,26.0,0.0],[3.9921,0.82135,0.72407,26.0,0.0],[3.9941,0.82135,0.72407,26.0,0.0],[3.9957,0.82135,0.72407,26.0,0.0],[3.997,0.82135,0.72407,26.0,0.0],[3.998,0.82135,0.72407,26.0,0.0],[3.9988,0.82135,0.72407,26.0,0.0],[3.9993,0.82135,0.72407,26.0,0.0],[3.9997,0.82135,0.72407,26.0,0.0],[3.9999,0.82135,0.72407,26.0,0.0],[4.0,0.82135,0.72407,26.0,0.0],[4.0,0.82135,0.72407,26.0,0.0],[4.0,0.82135,0.72407,26.0,0.0],[4.0,0.82135,0.72407,26.0,0.0],[4.0,0.82135,0.72407,26.0,0.0],[4.0,0.82135,0.72407,26.0,0.0],[4.0,0.82135,0.72407,26.0,0.0],[4.0,0.82135,0.72407,26.0,0.0],[4.0,0.82135,0.72407,26.0,0.0],[4.0,0.82135,0.72407,26.0,0.0]];                               // the first camera move, per frame: zoom, centre x, centre y, defocus, how much of the mountain is left
-const STILL=['images/p1.webp','images/p2.webp','images/p3.webp','images/p4.webp','images/p5.webp'];
+const FXP=[.42,.2,.72,.72],FXL=[.5,.5,.5,.5],RATE=[1.4,1,1];let FX=FXL;   // where the screen looks when it is narrower than the film: upright phones, and the butterfly kept clear of the words
+const SKY=[[1,.5,.5,0,1]];                               // the first camera move, per frame: zoom, centre x, centre y, defocus, how much of the mountain is left
+const STILL=['images/q1.webp','images/q2.webp','images/q3.webp','images/q3.webp'];
 const vid=(src,loop,poster)=>{const v=document.createElement('video');v.muted=v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.disablePictureInPicture=true;v.loop=!!loop;v.preload='none';if(poster)v.poster=poster;v.dataset.src=src;return v};
 // four places that keep moving gently and the moves between them (and the same moves backwards).
 // The banner ends on the labyrinth. Scrolling on, the camera turns to look straight down while the film shrinks into the frame of the next section
-const L=['images/loop1.mp4','images/loop2.mp4','images/loop3.mp4','images/loop4.mp4'].map((f,k)=>vid(f,1,calm||!k?STILL[k]:null)),X=['images/m1.mp4','images/m2.mp4','images/m3.mp4','images/m4.mp4'].map(f=>vid(f)),XR=['images/m1r.mp4','images/m2r.mp4','images/m3r.mp4','images/m4r.mp4'].map(f=>vid(f)),D=vid('images/dji.mp4',1,calm?STILL[4]:null);
-[...L,...X.slice(0,3),...XR.slice(0,3)].forEach(v=>reel.append(v));topw.append(X[3],XR[3],D);
-let W=1,H=1,fw=1,fh=1,at=0,trip=null,landed=0,Z=1,wide=true,LAST=4,shown=true,fx=FX[0],mm=-1;
+const L=['images/r1.mp4','images/r2.mp4','images/r3.mp4'].map((f,k)=>vid(f,1,calm||!k?STILL[k]:null)),X=['images/v1.mp4','images/v2.mp4','images/v3.mp4'].map(f=>vid(f)),XR=['images/v1r.mp4','images/v2r.mp4','images/v3.mp4'].map(f=>vid(f)),D=vid('images/r3.mp4',1,STILL[3]);
+[...L,...X.slice(0,2),...XR.slice(0,2)].forEach(v=>reel.append(v));topw.append(X[2],XR[2],D);
+let W=1,H=1,fw=1,fh=1,at=0,trip=null,landed=0,Z=1,wide=true,LAST=3,shown=true,fx=FX[0],mm=-1;
 const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},smoother=x=>{x=Math.max(0,Math.min(1,x));return x*x*x*(x*(6*x-15)+10)};
 // ---- loading: the first place at once, then each next move and place in the order they are met
 const want=v=>{if(!v||v.src)return;v.src=v.dataset.src;v.preload='auto';v.load()};
-const has=v=>v.readyState>=3,shrinks=v=>v===X[3]||v===XR[3]||v===D;
+const has=v=>v.readyState>=3,shrinks=v=>v===X[2]||v===XR[2]||v===D;
 let queue=[];
 function feed(){const v=queue.find(v=>!v.src);if(!v)return;want(v);let t;const next=()=>{clearTimeout(t);v.removeEventListener('canplaythrough',next);feed()};t=setTimeout(next,7000);v.addEventListener('canplaythrough',next)}
-function need(k){const first=[X[k],L[k+1],XR[k-1],L[k],L[k-1],k>=3?D:null].filter(v=>v&&(wide||!shrinks(v)));first.slice(0,3).forEach(want);queue=[...first,...queue.filter(v=>!first.includes(v))]}
+function need(k){const first=[X[k],L[k+1],XR[k-1],L[k],L[k-1],k>=2?D:null].filter(v=>v&&(wide||!shrinks(v)));first.slice(0,3).forEach(want);queue=[...first,...queue.filter(v=>!first.includes(v))]}
 // ---- what is on screen
 const inTop=v=>v.parentNode===topw;
 function front(v,soft){v.classList.toggle('now',!soft);v.style.zIndex=++Z;v.classList.add('on');if(inTop(v))topw.classList.add('on');else film.style.visibility=''}
 function hide(v){v.classList.add('now');v.classList.remove('on');if(!v.paused)v.pause();if(inTop(v)&&![...topw.children].some(c=>c.classList.contains('on')))topw.classList.remove('on')}
 const later=f=>requestAnimationFrame(()=>requestAnimationFrame(f));
-function restOn(k){return k<4?L[k]:D}
+function restOn(k){return k<3?L[k]:D}
 function run(v){if(calm)return;want(v);const p=v.play();if(p)p.catch(()=>{if(trip&&trip.v===v){const t=trip;trip=null;at=t.from;jump(t.to)}})}   // a browser that will not play (power saving): a short dip instead
 // the words for each place
-function words(k){if(k>3)k=-1;copy.forEach((c,i)=>{const was=c.classList.contains('on');c.classList.toggle('on',i==k);if(i==k&&!was){rise(c.firstElementChild);[...c.children].slice(1).forEach((e,n)=>fade(e,420+110*n))}})}
+function words(k){if(k>2)k=-1;copy.forEach((c,i)=>{const was=c.classList.contains('on');c.classList.toggle('on',i==k);if(i==k&&!was){rise(c.firstElementChild);[...c.children].slice(1).forEach((e,n)=>fade(e,420+110*n))}})}
 // ---- the clouds over the mountain follow the first camera move exactly, frame by frame
 function skyAt(i){
   if(i<0){sky.style.transform='';sky.style.opacity='';sky.style.filter='';return}
@@ -1319,7 +1327,7 @@ function skyFollow(v,back){
 function place(){
   W=stage.clientWidth;H=stage.clientHeight;fw=Math.max(W,H*16/9);fh=fw*9/16;FX=W/H<1?FXP:FXL;if(!trip)fx=FX[at];
   film.style.width=fw+'px';film.style.height=fh+'px';
-  const was=wide;wide=!calm&&W/H>1.05&&W>=900;LAST=PHONE?0:(wide?4:3);track.style.height=((LAST+1)*H)+'px';
+  const was=wide;wide=!calm&&W/H>1.05&&W>=900;LAST=PHONE?0:(wide?3:2);track.style.height=((LAST+1)*H)+'px';
   if(was!==wide||!peace.dataset.set){setPeace();if(at>LAST)jump(LAST)}
   frame();sizeTop()}
 function frame(){film.style.transform=`translate(${(W-fw)*fx}px,${(H-fh)/2}px)`}
@@ -1332,15 +1340,15 @@ function setPeace(){peace.dataset.set=1;
   if(wide){if(peace.parentNode!==stage)stage.insertBefore(peace,$('#bar'));peace.classList.remove('flow');for(const v of[pv,pv4])if(v){v.pause();v.remove()}pv=pv4=null}
   else{const below=$('.below');if(peace.parentNode!==below)below.insertBefore(peace,below.firstChild);peace.classList.add('flow');ptxt.style.opacity='';ptxt.style.transform='';
     fade_.forEach(x=>{x.style.opacity='';x.style.visibility=''});
-    if(!pv){pv=vid('images/dji.mp4',1,STILL[4]);box.append(pv);
-      if(!calm){pv4=vid('images/m4.mp4',0,STILL[3]);box.append(pv4);pv4.addEventListener('ended',()=>{pv.currentTime=0;run(pv);later(()=>pv4.style.opacity=0)})}
+    if(!pv){pv=vid('images/r3.mp4',1,STILL[3]);box.append(pv);
+      if(!calm){pv4=vid('images/v3.mp4',0,STILL[3]);box.append(pv4);pv4.addEventListener('ended',()=>{pv.currentTime=0;run(pv);later(()=>pv4.style.opacity=0)})}
       new IntersectionObserver(([e])=>{if(!pv)return;if(e.isIntersecting){if(pv4&&pv4.style.opacity!=='0'){want(pv);run(pv4)}else run(pv)}else{pv.pause();if(pv4)pv4.pause()}},{threshold:.55}).observe(box)}}}
 let rect0=[0,0,1],rect1=[0,0,1],clip1=[0,0,0,0];
 function sizeTop(){
-  for(const v of topw.children){v.style.width=fw+'px';v.style.height=fh+'px'}rect0=[(W-fw)*FX[3],(H-fh)/2,fw];
+  for(const v of topw.children){v.style.width=fw+'px';v.style.height=fh+'px'}rect0=[(W-fw)*FX[2],(H-fh)/2,fw];
   if(wide){const s=stage.getBoundingClientRect(),b=box.getBoundingClientRect(),h=Math.max(b.height,b.width*9/16),w=h*16/9;   // the film covers the frame, labyrinth in the middle
-    rect1=[b.left-s.left+(b.width-w)*.52,b.top-s.top+(b.height-h)/2,w];clip1=[b.top-s.top,s.right-b.right,s.bottom-b.bottom,b.left-s.left]}
-  mm=-1;morph(trip&&trip.k==3&&trip.m!=null?trip.m:at==4?1:0)}
+    rect1=[b.left-s.left+(b.width-w)*.8,b.top-s.top+(b.height-h)/2,w];clip1=[b.top-s.top,s.right-b.right,s.bottom-b.bottom,b.left-s.left]}
+  mm=-1;morph(trip&&trip.k==2&&trip.m!=null?trip.m:at==3?1:0)}
 // m: 0 = the labyrinth fills the banner, 1 = the drone film sits in its frame beside the words
 function morph(m){
   if(!wide)m=0;if(m===mm)return;mm=m;
@@ -1350,14 +1358,14 @@ function morph(m){
   const f=1-ease(m/.35);fade_.forEach(x=>{x.style.opacity=f<1?f:'';x.style.visibility=f<.02?'hidden':''})}
 // ---- a move between two neighbouring places. It starts from whatever is on screen, can be reversed half way, and lands on the next place
 function go(to){
-  if(trip){if(to==trip.to){trip.v.playbackRate=1.8;return}if(to==trip.from)return turn();return}
+  if(trip){if(to==trip.to){trip.v.playbackRate=1.8*(RATE[trip.k]||1);return}if(to==trip.from)return turn();return}
   if(to==at||to<0||to>LAST)return;if(calm||Math.abs(to-at)>1)return jump(to);
   const d=to>at?1:-1,k=d>0?at:to,v=d>0?X[k]:XR[k];need(to);
   trip={from:at,to,k,d,v,prev:restOn(at),phase:'wait',seek:0,soft:true};at=to;peekSet(false);landed=performance.now();words(-1);film.classList.remove('sun');sync();
   const n=restOn(to);if(n.src){n.pause();if(n.currentTime)n.currentTime=0}else want(n);
   if(trip.k==0&&d<0)sky.classList.remove('off');
   prime(trip)}
-function prime(t){const v=t.v;want(v);v.playbackRate=1;if(Math.abs(v.currentTime-t.seek)>.001)v.currentTime=t.seek;t.asked=performance.now()}
+function prime(t){const v=t.v;want(v);v.playbackRate=RATE[t.k]||1;if(Math.abs(v.currentTime-t.seek)>.001)v.currentTime=t.seek;t.asked=performance.now()}
 function turn(){   // scrolled back while moving: carry on from the same picture in the film that runs the other way
   const t=trip,v=t.v,k=t.k,back=v===X[k]?XR[k]:X[k],dur=v.duration||1,pos=Math.min(dur,v.currentTime);
   if(!has(back)){t.after=t.from;want(back);return}               // not loaded yet: finish this move, then come straight back
@@ -1367,9 +1375,9 @@ function turn(){   // scrolled back while moving: carry on from the same picture
 function jump(to){  // far jumps (scrollbar, keys, reduced motion): a short dip between two places
   if(trip){const v=trip.v;trip=null;hide(v)}const from=at;at=to;words(-1);film.classList.remove('sun');sync();
   const old=restOn(from),n=restOn(to);if(!n.poster)n.poster=STILL[to];stage.classList.add('dip');
-  setTimeout(()=>{if(old!==n)hide(old);if(!calm&&n.src)n.currentTime=0;front(n,false);run(n);film.style.visibility=to==4?'hidden':'';mm=-1;morph(to==4?1:0);
+  setTimeout(()=>{if(old!==n)hide(old);if(!calm&&n.src)n.currentTime=0;front(n,false);run(n);film.style.visibility=to==3?'hidden':'';mm=-1;morph(to==3?1:0);
     sky.classList.toggle('off',to!=0);skyAt(-1);fx=FX[to];frame();stage.classList.remove('dip');
-    words(to);film.classList.toggle('sun',to==2);landed=performance.now()},240)}
+    words(to);landed=performance.now()},240)}
 function tick(){
   requestAnimationFrame(tick);if(!shown||document.hidden)return;
   const t=trip;if(t){const v=t.v;
@@ -1379,19 +1387,19 @@ function tick(){
       else if(performance.now()-t.asked>2600&&!has(v)){trip=null;at=t.from;return jump(t.to)}}     // the file is not there: a short dip instead
     else{
       if(!t.on&&!v.paused&&v.currentTime>t.seek+.001){t.on=1;front(v,t.soft);if(t.k==0)skyFollow(v,v===XR[0]);const p=t.prev;
-        later(()=>setTimeout(()=>{if(p!==restOn(at)&&!(trip&&trip.v===p))hide(p);if(t.k==3&&trip===t)film.style.visibility='hidden'},t.soft?(t.k==3?220:430):0))}
+        later(()=>setTimeout(()=>{if(p!==restOn(at)&&!(trip&&trip.v===p))hide(p);if(t.k==2&&trip===t)film.style.visibility='hidden'},t.soft?(t.k==2?220:430):0))}
       const dur=v.duration||1,q=Math.min(1,v.currentTime/dur),e=smoother(q);
       fx=FX[t.from]+(FX[t.to]-FX[t.from])*e;frame();
-      if(t.k==3&&t.on){t.m=smoother(v===X[3]?q:1-q);morph(t.m)}
+      if(t.k==2&&t.on){t.m=smoother(v===X[2]?q:1-q);morph(t.m)}
       if(t.k==0&&!v.requestVideoFrameCallback){const i=Math.round(v.currentTime*FPS);skyAt(v===XR[0]?SKY.length-1-i:i)}
-      if((dur-v.currentTime)/v.playbackRate<.8&&!t.said){t.said=1;words(t.to)}
+      if((dur-v.currentTime)/v.playbackRate<(t.k==0&&t.d>0?1.5:.8)&&!t.said){t.said=1;words(t.to)}
       if(v.ended||v.currentTime>=dur-.04)land(t)}}}
 function land(t){
   const n=restOn(t.to),v=t.v;trip=null;
   const melt=!(inTop(v)&&!inTop(n));
   const show=()=>{front(n,melt);run(n);const gone=()=>{if(trip&&trip.v===v)return;hide(v);v.currentTime=0};melt?setTimeout(gone,inTop(n)?240:430):later(gone);sky.classList.toggle('off',t.to!=0);if(t.to==0)skyAt(-1);
-    if(t.k==3){mm=-1;morph(t.to==4?1:0);film.style.visibility=t.to==4?'hidden':''}
-    film.classList.toggle('sun',t.to==2);if(!t.said)words(t.to);fx=FX[t.to];frame();landed=performance.now();if(t.after!=null)setTimeout(()=>go(t.after),40)};
+    if(t.k==2){mm=-1;morph(t.to==3?1:0);film.style.visibility=t.to==3?'hidden':''}
+    if(!t.said)words(t.to);fx=FX[t.to];frame();landed=performance.now();if(t.after!=null)setTimeout(()=>go(t.after),40)};
   if(n.readyState>=2&&!n.seeking)show();else{const f=()=>{n.removeEventListener('loadeddata',f);n.removeEventListener('seeked',f);if(!trip)show()};n.addEventListener('loadeddata',f);n.addEventListener('seeked',f);want(n);setTimeout(f,900)}}
 function step(d){
   if(trip){go(trip.d===d?trip.to:trip.from);return}
@@ -1430,7 +1438,7 @@ let lastY=scrollY,upBy=0,peekOn=false;
 function peekSet(on){if(on===peekOn)return;peekOn=on;peek.classList.toggle('show',on);peek.inert=!on}
 window.peekSet=peekSet;
 function peekScroll(){const y=scrollY,dy=y-lastY;lastY=y;if(window.Story&&Story.zone()){upBy=0;return}
-  if((y<=floor()+H*.3&&!(LAST==4&&at==4&&!trip))||open()){upBy=0;return peekSet(false)}
+  if((y<=floor()+H*.3&&!(LAST==3&&at==3&&!trip))||open()){upBy=0;return peekSet(false)}
   if(dy>0){upBy=0;if(dy>2)peekSet(false)}else if(dy<0){upBy-=dy;if(upBy>6)peekSet(true)}}
 addEventListener('scroll',()=>{
   peekScroll();const y=scrollY,f=floor();if(y>f+1){below=true;if(at!=LAST||trip)jump(LAST);return}
@@ -1438,9 +1446,9 @@ addEventListener('scroll',()=>{
   clearTimeout(idle);if(Math.abs(y-anchor(at))<2)return;if(performance.now()-wheelAt<200&&!pass)return sync();idle=setTimeout(()=>{if(scrollY>floor()+1)return;const k=Math.max(0,Math.min(LAST,Math.round((scrollY-track.offsetTop)/H)));if(k!=at)go(k);sync()},140)},{passive:true});
 // ---- start
 {place();const y=scrollY-track.offsetTop;at=Math.max(0,Math.min(LAST,Math.round(y/H)||0));below=scrollY>floor()+1}
-queue=calm?[]:[L[0],X[0],L[1],X[1],L[2],X[2],L[3],...(wide?[X[3],D]:[]),XR[0],XR[1],XR[2],...(wide?[XR[3]]:[])];
+queue=calm?[]:[L[0],X[0],L[1],X[1],L[2],...(wide?[X[2],D]:[]),XR[0],XR[1],...(wide?[XR[2]]:[])];
 sky.classList.toggle('off',at!=0);fx=FX[at];frame();words(at);
-{const n=restOn(at);front(n,false);if(!calm){need(at);run(n)}if(at==4)film.style.visibility='hidden';mm=-1;morph(at==4?1:0);film.classList.toggle('sun',at==2)}
+{const n=restOn(at);front(n,false);if(!calm){need(at);run(n)}if(at==3)film.style.visibility='hidden';mm=-1;morph(at==3?1:0)}
 feed();new ResizeObserver(()=>{place();if(!trip)sync()}).observe(stage);
 new IntersectionObserver(([e])=>{shown=e.isIntersecting;const n=trip?trip.v:restOn(at);if(shown){if(n.paused&&(!trip||trip.phase=='go'))run(n)}else if(!n.paused)n.pause()}).observe(stage);
 document.addEventListener('visibilitychange',()=>{const n=trip?trip.v:restOn(at);if(document.hidden)n.pause();else if(shown)run(n)});
