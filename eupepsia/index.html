@@ -204,7 +204,6 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #shade{background:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,0) 35%),linear-gradient(rgba(0,0,0,0) 38%,rgba(0,0,0,.3) 76%,rgba(0,0,0,.26)),linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,0) 58%)}
 .copy p{margin:0;text-shadow:0 1px 18px rgba(0,0,0,.14)}
 #c2 p{margin-top:max(12px,calc(24*var(--b)));font-size:max(16px,calc(28*var(--b)));font-weight:400;line-height:1.3}
-#peace.flow #box video{object-position:80% 50%}
 @media(min-width:701px) and (min-aspect-ratio:1/1){#c2{--y:662}}
 </style>
 <style>
@@ -1290,11 +1289,11 @@ const peek=$('#peek'),track=$('#track'),stage=$('#stage'),film=$('#film'),reel=$
 const calm=CALM,FPS=60;
 const FXP=[.42,.2,.72,.72],FXL=[.5,.5,.5,.5],RATE=[1.4,1,1];let FX=FXL;   // where the screen looks when it is narrower than the film: upright phones, and the butterfly kept clear of the words
 const SKY=[[1,.5,.5,0,1]];                               // the first camera move, per frame: zoom, centre x, centre y, defocus, how much of the mountain is left
-const STILL=['images/q1.webp','images/q2.webp','images/q3.webp','images/q3.webp'];
+const STILL=['images/q1.webp','images/q2.webp','images/q3.webp','images/p5.webp'];
 const vid=(src,loop,poster)=>{const v=document.createElement('video');v.muted=v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.disablePictureInPicture=true;v.loop=!!loop;v.preload='none';if(poster)v.poster=poster;v.dataset.src=src;return v};
 // four places that keep moving gently and the moves between them (and the same moves backwards).
 // The banner ends on the labyrinth. Scrolling on, the camera turns to look straight down while the film shrinks into the frame of the next section
-const L=['images/r1.mp4','images/r2.mp4','images/r3.mp4'].map((f,k)=>vid(f,1,calm||!k?STILL[k]:null)),X=['images/v1.mp4','images/v2.mp4','images/v3.mp4'].map(f=>vid(f)),XR=['images/v1r.mp4','images/v2r.mp4','images/v3.mp4'].map(f=>vid(f)),D=vid('images/r3.mp4',1,STILL[3]);
+const L=['images/r1.mp4','images/r2.mp4','images/r3.mp4'].map((f,k)=>vid(f,1,calm||!k?STILL[k]:null)),X=['images/v1.mp4','images/v2.mp4','images/v3.mp4'].map(f=>vid(f)),XR=['images/v1r.mp4','images/v2r.mp4','images/v3r.mp4'].map(f=>vid(f)),D=vid('images/dji.mp4',1,calm?STILL[3]:null);
 [...L,...X.slice(0,2),...XR.slice(0,2)].forEach(v=>reel.append(v));topw.append(X[2],XR[2],D);
 let W=1,H=1,fw=1,fh=1,at=0,trip=null,landed=0,Z=1,wide=true,LAST=3,shown=true,fx=FX[0],mm=-1;
 const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},smoother=x=>{x=Math.max(0,Math.min(1,x));return x*x*x*(x*(6*x-15)+10)};
@@ -1340,14 +1339,14 @@ function setPeace(){peace.dataset.set=1;
   if(wide){if(peace.parentNode!==stage)stage.insertBefore(peace,$('#bar'));peace.classList.remove('flow');for(const v of[pv,pv4])if(v){v.pause();v.remove()}pv=pv4=null}
   else{const below=$('.below');if(peace.parentNode!==below)below.insertBefore(peace,below.firstChild);peace.classList.add('flow');ptxt.style.opacity='';ptxt.style.transform='';
     fade_.forEach(x=>{x.style.opacity='';x.style.visibility=''});
-    if(!pv){pv=vid('images/r3.mp4',1,STILL[3]);box.append(pv);
-      if(!calm){pv4=vid('images/v3.mp4',0,STILL[3]);box.append(pv4);pv4.addEventListener('ended',()=>{pv.currentTime=0;run(pv);later(()=>pv4.style.opacity=0)})}
+    if(!pv){pv=vid('images/dji.mp4',1,STILL[3]);box.append(pv);
+      if(!calm){pv4=vid('images/v3.mp4',0,STILL[2]);box.append(pv4);pv4.addEventListener('ended',()=>{pv.currentTime=0;run(pv);later(()=>pv4.style.opacity=0)})}
       new IntersectionObserver(([e])=>{if(!pv)return;if(e.isIntersecting){if(pv4&&pv4.style.opacity!=='0'){want(pv);run(pv4)}else run(pv)}else{pv.pause();if(pv4)pv4.pause()}},{threshold:.55}).observe(box)}}}
 let rect0=[0,0,1],rect1=[0,0,1],clip1=[0,0,0,0];
 function sizeTop(){
   for(const v of topw.children){v.style.width=fw+'px';v.style.height=fh+'px'}rect0=[(W-fw)*FX[2],(H-fh)/2,fw];
   if(wide){const s=stage.getBoundingClientRect(),b=box.getBoundingClientRect(),h=Math.max(b.height,b.width*9/16),w=h*16/9;   // the film covers the frame, labyrinth in the middle
-    rect1=[b.left-s.left+(b.width-w)*.8,b.top-s.top+(b.height-h)/2,w];clip1=[b.top-s.top,s.right-b.right,s.bottom-b.bottom,b.left-s.left]}
+    rect1=[b.left-s.left+(b.width-w)*.52,b.top-s.top+(b.height-h)/2,w];clip1=[b.top-s.top,s.right-b.right,s.bottom-b.bottom,b.left-s.left]}
   mm=-1;morph(trip&&trip.k==2&&trip.m!=null?trip.m:at==3?1:0)}
 // m: 0 = the labyrinth fills the banner, 1 = the drone film sits in its frame beside the words
 function morph(m){
