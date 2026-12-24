@@ -283,13 +283,16 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 #s3 .rb:hover,#s3 .rb:focus-visible{color:#fff}
 #s3 .rb:hover::before,#s3 .rb:focus-visible::before{transform:none;transform-origin:0 50%}
 /* the arrows: next sits on the card that peeks in at the right, previous appears on the first card once the row has moved */
-#s3 .rn{position:absolute;top:0;z-index:3;display:grid;place-items:center;height:calc(345*var(--x));margin:0;padding:0;border:0;color:#fff;cursor:pointer;transition:opacity .4s,background .3s}
+#s3 .rn{--d:max(52px,calc(76*var(--x)));position:absolute;top:calc(208*var(--x) - var(--d)/2);z-index:3;display:grid;place-items:center;width:var(--d);height:var(--d);margin:0;padding:0;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer;transition:opacity .4s}
+#s3 .rn::before,#s3 .rn::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(rgba(0,0,0,.52),rgba(0,0,0,.02))}
+#s3 .rn::after{opacity:0;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.34));transition:opacity .3s}
+#s3 .rn:hover::after,#s3 .rn:focus-visible::after{opacity:1}
 #s3 .rn[hidden]{display:none}
-#s3 .rn svg{width:calc(30*var(--x));min-width:20px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
-#s3 .rn.nx{left:calc(var(--g) + 3*370*var(--x));width:calc(110*var(--x));background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-#s3 .rn.nx:hover{background:rgba(0,172,224,.72)}#s3 .rn.nx:hover svg{transform:translateX(4px)}
-#s3 .rn.pv{left:calc(var(--g) - 105*var(--x));width:calc(64*var(--x));background:rgba(20,22,21,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-#s3 .rn.pv:hover{background:rgba(0,172,224,.72)}#s3 .rn.pv:hover svg{transform:translateX(-4px)}
+#s3 .rn svg{position:relative;z-index:1;width:calc(var(--d)*.51);fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
+#s3 .rn.nx{left:calc(var(--g) + 1069*var(--x) + 99*var(--x) - var(--d)/2)}
+#s3 .rn.nx:hover svg{transform:translateX(3px)}
+#s3 .rn.pv{left:calc(var(--g) - 82*var(--x) - var(--d)/2)}
+#s3 .rn.pv:hover svg{transform:translateX(-3px)}
 /* b. the mountains at first light, the words in the sky */
 #s3 .s3b{position:relative;z-index:1;height:100svh;min-height:calc(720*var(--b));overflow:hidden;background:#d9d2c4}
 #s3 .s3b figure{position:absolute;inset:0}
