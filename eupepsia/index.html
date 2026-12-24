@@ -1098,6 +1098,7 @@ html.phone #mh .cta .btn{height:46px}
 html.phone #mh .call{margin-top:10px}
 }
 </style>
+<style>/* banner v4 */#live0{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;opacity:1}#reel>video{z-index:0}</style>
 </head><body>
 <main id="track"><div id="stage">
 <div id="film"><div id="reel" role="img" aria-label="Film of Eupepsia: the wooded Blue Ridge mountain under drifting clouds, the resort in the valley beyond it, and the stone labyrinth by the stream"></div><div id="sky" aria-hidden="true"><div id="strip"></div></div><div id="flare" aria-hidden="true"></div></div>
@@ -1287,14 +1288,16 @@ function fade(el,delay=0,y=14){el.style.opacity='';if(MOVES)el.animate([{opacity
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const peek=$('#peek'),track=$('#track'),stage=$('#stage'),film=$('#film'),reel=$('#reel'),sky=$('#sky'),topw=$('#top'),copy=all('.copy'),peace=$('#peace'),ptxt=$('#peace .txt'),box=$('#box'),shade=$('#shade'),fade_=[$('header'),$('#bar'),shade];
 const calm=CALM,FPS=60;
-const FXP=[.42,.2,.72,.72],FXL=[.5,.5,.5,.5],RATE=[2.8,2,1];let FX=FXL;   // where the screen looks when it is narrower than the film: upright phones, and the butterfly kept clear of the words
+const FXP=[.42,.2,.72,.72],FXL=[.5,.5,.5,.5],RATE=[1,1,1];let FX=FXL;   // where the screen looks when it is narrower than the film: upright phones, and the butterfly kept clear of the words
 const SKY=[[1,.5,.5,0,1]];                               // the first camera move, per frame: zoom, centre x, centre y, defocus, how much of the mountain is left
-const STILL=['images/q1.webp','images/q2.webp','images/q3.webp','images/p5.webp'];
+const STILL=['images/b4-q1.webp','images/b4-q2.webp','images/b4-q3.webp','images/p5.webp'];
 const vid=(src,loop,poster)=>{const v=document.createElement('video');v.muted=v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.disablePictureInPicture=true;v.loop=!!loop;v.preload='none';if(poster)v.poster=poster;v.dataset.src=src;return v};
 // four places that keep moving gently and the moves between them (and the same moves backwards).
 // The banner ends on the labyrinth. Scrolling on, the camera turns to look straight down while the film shrinks into the frame of the next section
-const L=['images/r1.mp4','images/r2.mp4','images/r3.mp4'].map((f,k)=>vid(f,1,calm||!k?STILL[k]:null)),X=['images/v1.mp4','images/v2.mp4','images/v3.mp4'].map(f=>vid(f)),XR=['images/v1r.mp4','images/v2r.mp4','images/v3r.mp4'].map(f=>vid(f)),D=vid('images/dji.mp4',1,calm?STILL[3]:null);
+const L=calm?[0,1,2].map(k=>vid('',1,STILL[k])):[],X=['images/b4-v1.mp4','images/b4-v2.mp4','images/b4-v3.mp4'].map(f=>vid(f)),XR=['images/b4-v1r.mp4','images/b4-v2r.mp4','images/b4-v3r.mp4'].map(f=>vid(f)),D=vid('images/dji.mp4',1,calm?STILL[3]:null);
 [...L,...X.slice(0,2),...XR.slice(0,2)].forEach(v=>reel.append(v));topw.append(X[2],XR[2],D);
+const CV=calm?null:document.createElement('canvas');if(CV){CV.width=1920;CV.height=1080;CV.readyState=4;CV.seeking=false;CV.paused=true;CV.pause=()=>{};CV.id='live0';reel.append(CV)}
+const flat=v=>CV&&(v===CV||v.parentNode===reel);   // everything that is drawn on the canvas
 let W=1,H=1,fw=1,fh=1,at=0,trip=null,landed=0,Z=1,wide=true,LAST=3,shown=true,fx=FX[0],mm=-1;
 const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},smoother=x=>{x=Math.max(0,Math.min(1,x));return x*x*x*(x*(6*x-15)+10)};
 // ---- loading: the first place at once, then each next move and place in the order they are met
@@ -1302,14 +1305,68 @@ const want=v=>{if(!v||v.src)return;v.src=v.dataset.src;v.preload='auto';v.load()
 const has=v=>v.readyState>=3,shrinks=v=>v===X[2]||v===XR[2]||v===D;
 let queue=[];
 function feed(){const v=queue.find(v=>!v.src);if(!v)return;want(v);let t;const next=()=>{clearTimeout(t);v.removeEventListener('canplaythrough',next);feed()};t=setTimeout(next,7000);v.addEventListener('canplaythrough',next)}
-function need(k){const first=[X[k],L[k+1],XR[k-1],L[k],L[k-1],k>=2?D:null].filter(v=>v&&(wide||!shrinks(v)));first.slice(0,3).forEach(want);queue=[...first,...queue.filter(v=>!first.includes(v))]}
+function need(k){const first=[X[k],XR[k-1],k>=2?D:null].filter(v=>v&&(wide||!shrinks(v)));first.slice(0,3).forEach(want);queue=[...first,...queue.filter(v=>!first.includes(v))]}
 // ---- what is on screen
 const inTop=v=>v.parentNode===topw;
-function front(v,soft){v.classList.toggle('now',!soft);v.style.zIndex=++Z;v.classList.add('on');if(inTop(v))topw.classList.add('on');else film.style.visibility=''}
-function hide(v){v.classList.add('now');v.classList.remove('on');if(!v.paused)v.pause();if(inTop(v)&&![...topw.children].some(c=>c.classList.contains('on')))topw.classList.remove('on')}
+function front(v,soft){if(flat(v)){film.style.visibility='';CV.classList.add('on','now');if(v===CV)LIVE.rest(at);return}v.classList.toggle('now',!soft);v.style.zIndex=++Z;v.classList.add('on');if(inTop(v))topw.classList.add('on');else film.style.visibility=''}
+// ---- the live picture. Coordinates are those of one tall photograph (1920 wide): Frame 1's sky on top, the resort and the labyrinth below.
+// The clouds are moved by swapping the sky, wherever the picture shows sky, for the same sky a little further along; the water by a small ripple
+const LIVE=CV&&(()=>{
+const path={"a":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.001,0.001,0.002,0.003,0.004,0.007,0.01,0.015,0.021,0.03,0.041,0.056,0.074,0.096,0.124,0.156,0.195,0.241,0.293,0.353,0.421,0.498,0.584,0.679,0.785,0.901,1.028,1.166,1.316,1.478,1.652,1.839,2.038,2.25,2.475,2.714,2.965,3.23,3.507,3.797,4.1,4.415,4.742,5.081,5.431,5.792,6.164,6.545,6.936,7.335,7.743,8.158,8.579,9.007,9.441,9.879,10.321,10.767,11.215,11.666,12.119,12.573,13.027,13.482,13.936,14.39,14.843,15.295,15.745,16.194,16.642,17.087,17.531,17.973,18.414,18.854,19.292,19.73,20.167,20.604,21.041,21.479,21.917,22.358,22.8,23.246,23.695,24.148,24.606,25.069,25.539,26.016,26.501,26.995,27.499,28.013,28.54,29.081,29.635,30.205,30.791,31.395,32.019,32.663,33.329,34.017,34.731,35.47,36.236,37.03,37.854,38.708,39.595,40.514,41.468,42.456,43.48,44.541,45.639,46.775,47.949,49.163,50.416,51.708,53.041,54.414,55.828,57.282,58.778,60.316,61.895,63.517,65.182,66.891,68.644,70.443,72.289,74.182,76.126,78.12,80.167,82.269,84.428,86.646,88.926,91.27,93.681,96.162,98.714,101.342,104.047,106.832,109.7,112.652,115.692,118.821,122.041,125.354,128.762,132.264,135.862,139.557,143.349,147.238,151.223,155.304,159.48,163.75,168.111,172.563,177.103,181.729,186.438,191.227,196.093,201.034,206.044,211.121,216.261,221.459,226.712,232.014,237.361,242.748,248.17,253.623,259.1,264.596,270.107,275.626,281.148,286.668,292.178,297.675,303.152,308.603,314.023,319.406,324.748,330.041,335.283,340.467,345.589,350.644,355.629,360.538,365.368,370.116,374.779,379.353,383.837,388.227,392.523,396.721,400.822,404.823,408.725,412.526,416.227,419.827,423.327,426.728,430.029,433.232,436.338,439.348,442.263,445.085,447.815,450.454,453.004,455.468,457.845,460.139,462.35,464.48,466.532,468.506,470.404,472.227,473.978,475.658,477.268,478.81,480.285,481.695,483.041,484.325,485.548,486.711,487.816,488.864,489.857,490.795,491.68,492.513,493.293,494.022,494.7,495.328,495.904,496.43,496.906,497.333,497.711,498.044,498.332,498.578,498.787,498.961,499.104,499.22,499.313,499.386,499.443,499.487,499.519,499.544,499.561,499.574,499.583],"b":[0.0,499.612,1920.0,0.001,499.613,1919.999,0.004,499.616,1919.996,0.014,499.625,1919.986,0.034,499.644,1919.966,0.066,499.673,1919.934,0.113,499.718,1919.887,0.18,499.78,1919.82,0.268,499.863,1919.732,0.381,499.969,1919.619,0.522,500.101,1919.478,0.694,500.262,1919.306,0.9,500.455,1919.1,1.142,500.682,1918.858,1.424,500.947,1918.576,1.748,501.251,1918.252,2.118,501.597,1917.882,2.535,501.988,1917.465,3.002,502.427,1916.998,3.522,502.915,1916.478,4.098,503.455,1915.902,4.732,504.05,1915.268,5.425,504.702,1914.575,6.181,505.412,1913.819,7.002,506.183,1912.998,7.889,507.018,1912.111,8.845,507.917,1911.155,9.871,508.883,1910.129,10.969,509.918,1909.031,12.142,511.023,1907.858,13.39,512.199,1906.61,14.715,513.45,1905.285,16.118,514.775,1903.882,17.601,516.177,1902.399,19.165,517.656,1900.835,20.81,519.213,1899.19,22.539,520.851,1897.461,24.351,522.57,1895.649,26.247,524.37,1893.753,28.228,526.252,1891.772,30.295,528.218,1889.705,32.447,530.268,1887.553,34.685,532.402,1885.315,37.009,534.621,1882.991,39.419,536.924,1880.581,41.915,539.313,1878.085,44.496,541.787,1875.504,47.163,544.346,1872.837,49.914,546.99,1870.086,52.75,549.72,1867.25,55.669,552.533,1864.331,58.67,555.431,1861.33,61.753,558.413,1858.247,64.916,561.477,1855.084,68.159,564.624,1851.841,71.48,567.853,1848.52,74.877,571.161,1845.123,78.35,574.55,1841.65,81.896,578.017,1838.104,85.515,581.561,1834.485,89.203,585.181,1830.797,92.96,588.875,1827.04,96.783,592.643,1823.217,100.67,596.482,1819.33,104.619,600.39,1815.381,108.629,604.367,1811.371,112.696,608.411,1807.304,116.819,612.518,1803.181,120.994,616.688,1799.006,125.221,620.919,1794.779,129.495,625.207,1790.505,133.815,629.552,1786.185,138.177,633.95,1781.823,142.58,638.4,1777.42,147.021,642.899,1772.979,151.496,647.445,1768.504,156.003,652.035,1763.997,160.539,656.666,1759.461,165.102,661.337,1754.898,169.688,666.044,1750.312,174.295,670.784,1745.705,178.92,675.555,1741.08,183.56,680.355,1736.44,188.212,685.18,1731.788,192.873,690.027,1727.127,197.54,694.894,1722.46,202.21,699.778,1717.79,206.882,704.676,1713.118,211.55,709.585,1708.45,216.214,714.501,1703.786,220.87,719.423,1699.13,225.516,724.347,1694.485,230.157,729.271,1689.852,234.81,734.195,1685.232,239.487,739.119,1680.625,244.201,744.043,1676.031,248.964,748.967,1671.448,253.786,753.891,1666.879,258.678,758.815,1662.322,263.646,763.739,1657.777,268.699,768.664,1653.245,273.843,773.588,1648.725,279.084,778.512,1644.218,284.427,783.436,1639.722,289.875,788.36,1635.24,295.431,793.284,1630.769,301.098,798.208,1626.311,306.877,803.132,1621.864,312.768,808.056,1617.43,318.772,812.98,1613.009,324.888,817.904,1608.599,331.114,822.828,1604.201,337.449,827.752,1599.815,343.89,832.677,1595.441,350.433,837.601,1591.08,357.076,842.525,1586.73,363.814,847.449,1582.392,370.642,852.373,1578.066,377.555,857.297,1573.751,384.549,862.221,1569.449,391.616,867.145,1565.158,398.751,872.069,1560.879,405.947,876.993,1556.612,413.197,881.917,1552.356,420.495,886.841,1548.112,427.833,891.765,1543.88,435.202,896.689,1539.659,442.594,901.611,1535.452,449.995,906.528,1531.26,457.393,911.436,1527.087,464.775,916.334,1522.935,472.13,921.218,1518.805,479.445,926.085,1514.701,486.708,930.932,1510.624,493.908,935.757,1506.577,501.034,940.557,1502.563,508.074,945.328,1498.582,515.019,950.069,1494.637,521.859,954.775,1490.731,528.584,959.446,1486.865,535.187,964.077,1483.042,541.66,968.667,1479.262,547.996,973.213,1475.528,554.189,977.712,1471.842,560.233,982.162,1468.205,566.123,986.56,1464.619,571.856,990.905,1461.086,577.429,995.194,1457.606,582.839,999.424,1454.182,588.084,1003.594,1450.814,593.163,1007.702,1447.505,598.077,1011.745,1444.255,602.825,1015.722,1441.065,607.407,1019.631,1437.937,611.827,1023.47,1434.871,616.084,1027.237,1431.868,620.183,1030.932,1428.93,624.124,1034.552,1426.057,627.912,1038.096,1423.25,631.55,1041.562,1420.51,635.041,1044.951,1417.836,638.389,1048.26,1415.23,641.598,1051.488,1412.692,644.673,1054.635,1410.223,647.616,1057.699,1407.822,650.433,1060.681,1405.49,653.128,1063.579,1403.228,655.704,1066.393,1401.034,658.166,1069.122,1398.91,660.518,1071.766,1396.855,662.763,1074.325,1394.869,664.906,1076.799,1392.951,666.951,1079.188,1391.103,668.9,1081.492,1389.322,670.757,1083.71,1387.61,672.525,1085.844,1385.964,674.208,1087.894,1384.386,675.809,1089.86,1382.874,677.329,1091.742,1381.427,678.772,1093.543,1380.045,680.141,1095.261,1378.727,681.437,1096.899,1377.472,682.664,1098.457,1376.28,683.822,1099.936,1375.148,684.916,1101.337,1374.077,685.945,1102.663,1373.065,686.913,1103.913,1372.111,687.821,1105.09,1371.214,688.672,1106.195,1370.372,689.466,1107.229,1369.584,690.207,1108.195,1368.848,690.894,1109.094,1368.164,691.532,1109.929,1367.529,692.12,1110.7,1366.943,692.661,1111.41,1366.403,693.157,1112.062,1365.909,693.609,1112.657,1365.457,694.02,1113.197,1365.047,694.391,1113.686,1364.676,694.724,1114.124,1364.343,695.02,1114.515,1364.047,695.283,1114.862,1363.784,695.514,1115.166,1363.554,695.714,1115.43,1363.353,695.886,1115.657,1363.181,696.032,1115.85,1363.035,696.154,1116.011,1362.913,696.255,1116.143,1362.813,696.335,1116.249,1362.732,696.397,1116.332,1362.67,696.445,1116.394,1362.623,696.478,1116.439,1362.589,696.501,1116.469,1362.566,696.515,1116.487,1362.552,696.522,1116.496,1362.545,696.525,1116.5,1362.543,696.525,1116.5,1362.542]},N1=path.a.length,N2=path.b.length/3,LAG=60;
+const at1=f=>{f=Math.max(0,Math.min(N1-1,f));const i=Math.min(N1-2,f|0),u=f-i;return[0,path.a[i]*(1-u)+path.a[i+1]*u,1920]},at2=f=>{f=Math.max(0,Math.min(N2-1,f));const i=Math.min(N2-2,f|0),u=f-i,b=path.b;return[0,1,2].map(j=>b[3*i+j]*(1-u)+b[3*i+3+j]*u)};
+const PLACE=[at1(0),at2(0),at2(N2-1)],img=src=>{const i=new Image();i.decoding='async';i.src=src;return i},ST=['images/b4-q1.webp','images/b4-q2.webp','images/b4-q3.webp'].map(img),SK=img('images/b4-sky.webp'),WA=img('images/b4-water.png');
+let gl=CV.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true,powerPreference:'high-performance'}),c2=gl?null:CV.getContext('2d'),U={},tex={},have={},prog;
+// every film frame carries its own camera position in a strip under the picture, so picture and position can never be a frame apart
+const VS=`precision highp float;attribute vec2 p;varying vec2 u;varying vec3 A;uniform vec3 C;uniform float b;uniform sampler2D V;
+float num(float o){float n=0.;for(int i=0;i<16;i++)n=n*2.+step(.5,texture2DLod(V,vec2((o+float(i)+.5)*40./1920.,1096./1104.),0.).g);return n/31.;}
+void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);A=C;if(b>.5)A=vec3(num(0.),num(16.),num(32.));gl_Position=vec4(p,0.,1.);}`;
+const FS=`precision highp float;varying vec2 u;varying vec3 A;uniform sampler2D S,V,K,M;uniform float d,t,m,w,k;
+void main(){vec2 q=u,P=A.xy+u*vec2(A.z,A.z*.5625);float a=0.,g=0.;
+ if(w>0.&&P.y>900.){a=texture2D(M,P/vec2(2080.,1890.)).r*w;if(a>.01){
+  float r=sin(P.y*.62+P.x*.05-t*2.1)+.7*sin(P.y*.33-P.x*.11+t*1.5)+.5*sin(P.x*.23+P.y*.9-t*2.7);
+  q+=vec2(r*.75,sin(P.x*.17+P.y*.27+t*1.9)*.55)*a/vec2(A.z,A.z*.5625);g=a*.022*r;}}
+ vec2 r=vec2(q.x,min(q.y,1.)*1080./1104.);
+ vec3 c=m<=0.?texture2D(S,q).rgb:m>=1.?texture2D(V,r).rgb:mix(texture2D(S,q).rgb,texture2D(V,r).rgb,m);
+ c*=1.+g;
+ if(k>0.&&P.y<735.){vec3 a0=texture2D(K,P/vec2(1920.,760.)).rgb,a1=texture2D(K,vec2(abs(P.x-d),P.y)/vec2(1920.,760.)).rgb,e=abs(c-a0);
+  c+=(1.-smoothstep(.04,.12,max(e.r,max(e.g,e.b))))*(1.-smoothstep(690.,735.,P.y))*k*(a1-a0);}
+ gl_FragColor=vec4(c,1.);}`;
+const VT=gl&&gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS)>0;
+function make(){if(!gl)return;const sh=(t,x)=>{const o=gl.createShader(t);gl.shaderSource(o,x);gl.compileShader(o);return o};prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(prog));return}
+  gl.useProgram(prog);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const l=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+  for(const n of['S','V','K','M','C','b','d','t','m','w','k'])U[n]=gl.getUniformLocation(prog,n);
+  ['S','V','K','M'].forEach((n,i)=>{const t=tex[n]=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,1,1,0,gl.RGB,gl.UNSIGNED_BYTE,new Uint8Array([128,150,160]));gl.uniform1i(U[n],i)});have={}}
+const put=(n,src)=>{gl.activeTexture(gl.TEXTURE0+'SVKM'.indexOf(n));gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src)},ok=i=>i.complete&&i.naturalWidth>0;
+make();CV.addEventListener('webglcontextlost',e=>{e.preventDefault();have={}});CV.addEventListener('webglcontextrestored',()=>{make();mix=0;goal=0});
+let F_=0,Fd=0,Ad=[0,0,0],A=PLACE[Math.min(at,2)],mix=0,goal=0,want_=Math.min(at,2),wa=want_?1:0,last=performance.now(),clock=0,odd=0,film_=null,fresh=false,seen=-1,drawn=false;
+// a new picture of the running move has arrived: keep it together with the camera position that belongs to it
+function take(v,time){const k=X.indexOf(v),r=XR.indexOf(v),i=k>=0?k:r;if(i<0||i>1)return;const n=i?N2:N1;let f=time*LAG;if(r>=0)f=n-1-f;F_=Math.round(f);A=i?at2(f):at1(f);wa=i?1:Math.max(0,Math.min(1,(f-215)/70));if(gl)put('V',v);film_=v;have.V=1;goal=1;fresh=true;
+  if(!mix&&have.S!==trip.from)mix=1}
+for(const v of[X[0],X[1],XR[0],XR[1]])if(v.requestVideoFrameCallback){const f=(n,md)=>{if(trip&&trip.v===v&&trip.phase=='go')take(v,md.mediaTime);v.requestVideoFrameCallback(f)};v.requestVideoFrameCallback(f)}
+return{get state(){return{f:Fd,A:Ad,mix,want:want_,S:have.S,wa,gl:!!gl,drift:drift()}},
+rest(k){k=Math.min(k,2);want_=k;goal=0;if(!drawn)CV.style.background=`url(${ST[k].src}) 0 0/100% 100%`;if(!film_||Math.abs(A[1]-PLACE[k][1])>1||Math.abs(A[2]-PLACE[k][2])>1){A=PLACE[k];mix=0;film_=null}wa=k?1:0;fresh=true},
+draw(){const now=performance.now(),dt=Math.min(.1,(now-last)/1000);last=now;const t=trip;
+  if(film.style.visibility=='hidden')return;
+  if(t&&t.phase=='go'&&flat(t.v)&&!t.v.requestVideoFrameCallback&&t.v.readyState>=2&&t.v.currentTime!==seen){seen=t.v.currentTime;take(t.v,seen)}
+  // the still and the video show the very same picture here: this only trades the video's sharpness for the still's
+  if(goal>mix)mix=Math.min(1,mix+dt/.15);else if(goal<mix&&have.S===want_)mix=Math.max(0,mix-dt/.3);
+  if(!goal&&!mix)film_=null;
+  if(gl){if(!prog||gl.isContextLost())return;
+    if(have.S!==want_&&ok(ST[want_])&&(mix>=1||!mix)){put('S',ST[want_]);have.S=want_;fresh=true}
+    if(!have.K&&ok(SK)){put('K',SK);have.K=1}if(!have.M&&ok(WA)){put('M',WA);have.M=1}
+    if(have.S===undefined&&!have.V)return;
+    if(have.K&&have.M)clock+=dt;odd^=1;if(!t&&!fresh&&mix===goal&&odd)return;fresh=false;   // at rest half the frames are enough
+    Fd=F_;Ad=A;gl.uniform3f(U.C,...A);gl.uniform1f(U.b,film_&&VT?1:0);gl.uniform1f(U.d,drift());gl.uniform1f(U.t,clock%6283.1853);gl.uniform1f(U.m,mix);gl.uniform1f(U.w,have.M?wa:0);gl.uniform1f(U.k,have.K?1:0);gl.viewport(0,0,1920,1080);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+  else{if(!goal&&ok(ST[want_])){film_=null;mix=0}const p=film_||ST[want_];if(film_)c2.drawImage(p,0,0,1920,1080,0,0,1920,1080);else if(ok(p))c2.drawImage(p,0,0,1920,1080)}
+  if(!drawn){drawn=true;CV.style.background=''}}};
+function drift(){return 45*(1-Math.cos(clock*Math.PI*2/64))}})();
+
+function hide(v){if(flat(v)){if(v!==CV&&!v.paused)v.pause();return}v.classList.add('now');v.classList.remove('on');if(!v.paused)v.pause();if(inTop(v)&&![...topw.children].some(c=>c.classList.contains('on')))topw.classList.remove('on')}
 const later=f=>requestAnimationFrame(()=>requestAnimationFrame(f));
-function restOn(k){return k<3?L[k]:D}
-function run(v){if(calm)return;want(v);const p=v.play();if(p)p.catch(()=>{if(trip&&trip.v===v){const t=trip;trip=null;at=t.from;jump(t.to)}})}   // a browser that will not play (power saving): a short dip instead
+function restOn(k){return k<3?(CV||L[k]):D}
+function run(v){if(calm||v===CV)return;want(v);const p=v.play();if(p)p.catch(()=>{if(trip&&trip.v===v){const t=trip;trip=null;at=t.from;jump(t.to)}})}   // a browser that will not play (power saving): a short dip instead
 // the words for each place
 function words(k){if(k>2)k=-1;copy.forEach((c,i)=>{const was=c.classList.contains('on');c.classList.toggle('on',i==k);if(i==k&&!was){rise(c.firstElementChild);[...c.children].slice(1).forEach((e,n)=>fade(e,420+110*n))}})}
 // ---- the clouds over the mountain follow the first camera move exactly, frame by frame
@@ -1340,7 +1397,7 @@ function setPeace(){peace.dataset.set=1;
   else{const below=$('.below');if(peace.parentNode!==below)below.insertBefore(peace,below.firstChild);peace.classList.add('flow');ptxt.style.opacity='';ptxt.style.transform='';
     fade_.forEach(x=>{x.style.opacity='';x.style.visibility=''});
     if(!pv){pv=vid('images/dji.mp4',1,STILL[3]);box.append(pv);
-      if(!calm){pv4=vid('images/v3.mp4',0,STILL[2]);box.append(pv4);pv4.addEventListener('ended',()=>{pv.currentTime=0;run(pv);later(()=>pv4.style.opacity=0)})}
+      if(!calm){pv4=vid('images/b4-v3.mp4',0,STILL[2]);box.append(pv4);pv4.addEventListener('ended',()=>{pv.currentTime=0;run(pv);later(()=>pv4.style.opacity=0)})}
       new IntersectionObserver(([e])=>{if(!pv)return;if(e.isIntersecting){if(pv4&&pv4.style.opacity!=='0'){want(pv);run(pv4)}else run(pv)}else{pv.pause();if(pv4)pv4.pause()}},{threshold:.55}).observe(box)}}}
 let rect0=[0,0,1],rect1=[0,0,1],clip1=[0,0,0,0];
 function sizeTop(){
@@ -1360,8 +1417,8 @@ function go(to){
   if(trip){if(to==trip.to){trip.v.playbackRate=1.8*(RATE[trip.k]||1);return}if(to==trip.from)return turn();return}
   if(to==at||to<0||to>LAST)return;if(calm||Math.abs(to-at)>1)return jump(to);
   const d=to>at?1:-1,k=d>0?at:to,v=d>0?X[k]:XR[k];need(to);
-  trip={from:at,to,k,d,v,prev:restOn(at),phase:'wait',seek:0,soft:true};at=to;peekSet(false);landed=performance.now();words(-1);film.classList.remove('sun');sync();
-  const n=restOn(to);if(n.src){n.pause();if(n.currentTime)n.currentTime=0}else want(n);
+  trip={from:at,to,k,d,v,prev:restOn(at),phase:'wait',seek:0,soft:v===XR[2]};at=to;peekSet(false);landed=performance.now();words(-1);film.classList.remove('sun');sync();
+  const n=restOn(to);if(n!==CV){if(n.src){n.pause();if(n.currentTime)n.currentTime=0}else want(n)}
   if(trip.k==0&&d<0)sky.classList.remove('off');
   prime(trip)}
 function prime(t){const v=t.v;want(v);v.playbackRate=RATE[t.k]||1;if(Math.abs(v.currentTime-t.seek)>.001)v.currentTime=t.seek;t.asked=performance.now()}
@@ -1374,11 +1431,11 @@ function turn(){   // scrolled back while moving: carry on from the same picture
 function jump(to){  // far jumps (scrollbar, keys, reduced motion): a short dip between two places
   if(trip){const v=trip.v;trip=null;hide(v)}const from=at;at=to;words(-1);film.classList.remove('sun');sync();
   const old=restOn(from),n=restOn(to);if(!n.poster)n.poster=STILL[to];stage.classList.add('dip');
-  setTimeout(()=>{if(old!==n)hide(old);if(!calm&&n.src)n.currentTime=0;front(n,false);run(n);film.style.visibility=to==3?'hidden':'';mm=-1;morph(to==3?1:0);
+  setTimeout(()=>{if(old!==n)hide(old);if(!calm&&n!==CV&&n.src)n.currentTime=0;front(n,false);run(n);film.style.visibility=to==3?'hidden':'';mm=-1;morph(to==3?1:0);
     sky.classList.toggle('off',to!=0);skyAt(-1);fx=FX[to];frame();stage.classList.remove('dip');
     words(to);landed=performance.now()},240)}
 function tick(){
-  requestAnimationFrame(tick);if(!shown||document.hidden)return;
+  requestAnimationFrame(tick);if(!shown||document.hidden)return;if(CV)LIVE.draw();
   const t=trip;if(t){const v=t.v;
     if(t.phase=='go'&&!t.on&&performance.now()-t.goAt>2500){trip=null;at=t.from;return jump(t.to)}
     if(t.phase=='wait'){
@@ -1395,7 +1452,7 @@ function tick(){
       if(v.ended||v.currentTime>=dur-.04)land(t)}}}
 function land(t){
   const n=restOn(t.to),v=t.v;trip=null;
-  const melt=!(inTop(v)&&!inTop(n));
+  const melt=!CV;
   const show=()=>{front(n,melt);run(n);const gone=()=>{if(trip&&trip.v===v)return;hide(v);v.currentTime=0};melt?setTimeout(gone,inTop(n)?240:430):later(gone);sky.classList.toggle('off',t.to!=0);if(t.to==0)skyAt(-1);
     if(t.k==2){mm=-1;morph(t.to==3?1:0);film.style.visibility=t.to==3?'hidden':''}
     if(!t.said)words(t.to);fx=FX[t.to];frame();landed=performance.now();if(t.after!=null)setTimeout(()=>go(t.after),40)};
@@ -1445,14 +1502,14 @@ addEventListener('scroll',()=>{
   clearTimeout(idle);if(Math.abs(y-anchor(at))<2)return;if(performance.now()-wheelAt<200&&!pass)return sync();idle=setTimeout(()=>{if(scrollY>floor()+1)return;const k=Math.max(0,Math.min(LAST,Math.round((scrollY-track.offsetTop)/H)));if(k!=at)go(k);sync()},140)},{passive:true});
 // ---- start
 {place();const y=scrollY-track.offsetTop;at=Math.max(0,Math.min(LAST,Math.round(y/H)||0));below=scrollY>floor()+1}
-queue=calm?[]:[L[0],X[0],L[1],X[1],L[2],...(wide?[X[2],D]:[]),XR[0],XR[1],...(wide?[XR[2]]:[])];
+queue=calm?[]:[X[0],X[1],...(wide?[X[2],D]:[]),XR[0],XR[1],...(wide?[XR[2]]:[])];
 sky.classList.toggle('off',at!=0);fx=FX[at];frame();words(at);
 {const n=restOn(at);front(n,false);if(!calm){need(at);run(n)}if(at==3)film.style.visibility='hidden';mm=-1;morph(at==3?1:0)}
 feed();new ResizeObserver(()=>{place();if(!trip)sync()}).observe(stage);
 new IntersectionObserver(([e])=>{shown=e.isIntersecting;const n=trip?trip.v:restOn(at);if(shown){if(n.paused&&(!trip||trip.phase=='go'))run(n)}else if(!n.paused)n.pause()}).observe(stage);
 document.addEventListener('visibilitychange',()=>{const n=trip?trip.v:restOn(at);if(document.hidden)n.pause();else if(shown)run(n)});
 requestAnimationFrame(tick);
-window.__film={get at(){return at},get trip(){return trip&&{from:trip.from,to:trip.to,phase:trip.phase,t:trip.v.currentTime,src:trip.v.dataset.src}},go,L,X,XR,D,step,get last(){return LAST}};
+window.__film={get live(){return LIVE&&LIVE.state},get at(){return at},get trip(){return trip&&{from:trip.from,to:trip.to,phase:trip.phase,t:trip.v.currentTime,src:trip.v.dataset.src}},go,L,X,XR,D,step,get last(){return LAST}};
 
 const burger=$('#menu'),pburger=$('#peek .pmenu'),shut=$('#nav button');let opener=burger;
 let lift;const menu=on=>{clearTimeout(lift);if(on)stage.style.zIndex=100;else lift=setTimeout(()=>{if(!open())stage.style.zIndex=''},650);stage.classList.toggle('open',on);document.documentElement.style.overflow=on?'hidden':'';if(on)peekSet(false);[burger,pburger].forEach(b=>b.setAttribute('aria-expanded',on));(on?shut:opener).focus({preventScroll:true})};
