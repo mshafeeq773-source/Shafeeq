@@ -285,7 +285,9 @@ header .btn{width:max(150px,calc(259.4*var(--b)));height:max(34px,calc(45.4*var(
 /* the arrows: next sits on the card that peeks in at the right, previous appears on the first card once the row has moved */
 #s3 .rn{--d:max(52px,calc(76*var(--x)));position:absolute;top:calc(208*var(--x) - var(--d)/2);z-index:3;display:grid;place-items:center;width:var(--d);height:var(--d);margin:0;padding:0;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer;transition:opacity .4s}
 #s3 .rn::before,#s3 .rn::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(rgba(0,0,0,.52),rgba(0,0,0,.02))}
-#s3 .rn::after{opacity:0;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.34));transition:opacity .3s}
+#s3 .rn::before{border:max(1px,calc(1.5*var(--x))) solid rgba(255,255,255,.8);box-sizing:border-box;background-origin:border-box;transition:border-color .3s}
+#s3 .rn:hover::before{border-color:#fff}
+#s3 .rn::after{inset:max(1px,calc(1.5*var(--x)));opacity:0;background:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.34));transition:opacity .3s}
 #s3 .rn:hover::after,#s3 .rn:focus-visible::after{opacity:1}
 #s3 .rn[hidden]{display:none}
 #s3 .rn svg{position:relative;z-index:1;width:calc(var(--d)*.51);fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
